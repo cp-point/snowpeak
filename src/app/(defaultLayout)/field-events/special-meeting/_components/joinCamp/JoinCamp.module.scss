@@ -1,0 +1,282 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-wrap {
+    max-width: 140rem;
+    margin: 6rem auto 0;
+
+    @include breakpoint('pc') {
+      margin: 20rem auto 0;
+    }
+  }
+
+  .content-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 6rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      margin-bottom: 18rem;
+    }
+  }
+
+  .content-title {
+    margin-bottom: 2rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2.4rem;
+    @include breakpoint('pc') {
+      padding-top: 0.5rem;
+      margin-bottom: 0;
+      font-size: 3.4rem;
+    }
+  }
+
+  .cont {
+    border-top: 1px solid var(--gray-700-color);
+    @include breakpoint('pc') {
+      width: 100rem;
+      margin-left: auto;
+    }
+
+    &.row {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      @include breakpoint('pc') {
+        justify-content: baseline;
+      }
+    }
+  }
+
+  .grade {
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+    padding-top: 3rem;
+    text-transform: uppercase;
+    @include breakpoint('pc') {
+      gap: 4rem;
+      padding-top: 6rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .img-progress {
+    margin-top: 3rem;
+    @include breakpoint('pc') {
+      margin-top: 8rem;
+      margin-left: 4rem;
+    }
+  }
+
+  .process-list {
+    margin-top: 4rem;
+    margin-left: 1.6rem;
+    @include breakpoint('pc') {
+      display: flex;
+      flex-direction: row;
+      margin-top: 2.5rem;
+      margin-left: 0;
+    }
+
+    .process-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 12.5rem;
+      margin-bottom: 4rem;
+      letter-spacing: -0.05rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      @include breakpoint('pc') {
+        flex-shrink: 0;
+        justify-content: unset;
+        width: 30rem;
+        height: unset;
+        margin-top: 0;
+        margin-bottom: 0;
+        margin-left: 0;
+        text-align: center;
+
+        &:nth-child(1) {
+          margin-right: 7.5rem;
+        }
+
+        &:nth-child(2) {
+          margin-right: 5rem;
+        }
+      }
+    }
+  }
+
+  .process-title {
+    font-size: 1.8rem;
+  }
+
+  .process-text {
+    margin-top: 1rem;
+    font-size: 1.6rem;
+    font-weight: 300;
+  }
+
+  .process-desc {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+  }
+
+  .circle {
+    display: inline-block;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-right: 1rem;
+    vertical-align: bottom;
+    border-radius: 100%;
+
+    &.black {
+      background-color: #000;
+    }
+
+    &.sapphire {
+      background-color: #354277;
+    }
+
+    &.diamond {
+      background: linear-gradient(190deg, #e6e6e6 30%, rgb(0 0 0 / 0.7) 100%);
+    }
+  }
+
+  .process {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .process-img-wrap {
+    position: relative;
+    width: 12.6rem;
+    height: 12.6rem;
+    aspect-ratio: 1;
+  }
+
+  .arrow {
+    position: relative;
+    display: block;
+    width: 0.1rem;
+    height: 4rem;
+    border-left: 1px dashed var(--gray-700-color);
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: -0.55rem;
+      display: block;
+      width: 0;
+      height: 0;
+      content: '';
+      border-top: 7px solid #484848;
+      border-right: 5px solid transparent;
+      border-left: 5px solid transparent;
+      transform: translateY(-50%);
+    }
+  }
+
+  .process01 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url('/img/fieldEvents/content-process-img01.webp') no-repeat 50%
+      50%;
+    background-size: contain;
+  }
+
+  .process02 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url('/img/fieldEvents/content-process-img02.webp') no-repeat 50%
+      50%;
+    background-size: contain;
+  }
+
+  .process03 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url('/img/fieldEvents/content-process-img03.webp') no-repeat 50%
+      50%;
+    background-size: contain;
+  }
+
+  .program-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 6rem;
+      margin-top: 6rem;
+    }
+
+    &:first-child {
+      margin-top: 8rem;
+    }
+  }
+
+  .program-text-wrap {
+    width: 100%;
+    @include breakpoint('pc') {
+      width: 52rem;
+    }
+  }
+
+  .program-img {
+    width: 100%;
+    height: auto;
+    max-height: 30rem;
+    aspect-ratio: 850/520;
+    object-fit: cover;
+    object-position: center 30%;
+
+    @include breakpoint('pc') {
+      width: 42rem;
+      height: 26rem;
+    }
+  }
+
+  .program-title {
+    font-size: 1.8rem;
+    @include breakpoint('pc') {
+      font-size: 2.2rem;
+    }
+  }
+
+  .program-text {
+    margin-top: 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+      font-size: 1.8rem;
+    }
+  }
+}

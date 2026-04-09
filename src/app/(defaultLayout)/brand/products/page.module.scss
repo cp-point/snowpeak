@@ -1,0 +1,69 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .breadcrumb {
+    & > li {
+      a,
+      svg {
+        color: var(--white-color);
+      }
+    }
+  }
+
+  .main {
+    padding: 0;
+    background-color: var(--black-color);
+
+    @include breakpoint('pc') {
+      padding: 0;
+    }
+  }
+
+  .title {
+    position: relative;
+    z-index: 5;
+    max-width: 140rem;
+    padding: 0 var(--main-padding-inline);
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 5rem;
+    color: var(--white-color);
+  }
+
+  .tabs {
+    margin: 6rem auto 0;
+    background-color: transparent;
+  }
+
+  .tab-list {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    max-width: 140rem;
+    padding: 0 var(--main-padding-inline);
+    margin: 0 auto;
+    border-color: var(--white-color);
+    mix-blend-mode: difference;
+    translate: 0 var(--header-translate-y);
+    transition: translate var(--ui-transition-duration);
+
+    @include breakpoint('pc') {
+      padding: 0;
+    }
+  }
+
+  .tab-trigger {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--white-color);
+    background-color: transparent;
+
+    &[data-state='active'] {
+      font-weight: 600;
+
+      &::after {
+        background-color: var(--white-color);
+      }
+    }
+  }
+}

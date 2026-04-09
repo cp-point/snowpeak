@@ -1,0 +1,15 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .description {
+    margin: 2rem 0;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+}

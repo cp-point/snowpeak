@@ -1,0 +1,866 @@
+@use '@/styles/helpers/index.scss' as *;
+
+/* 주석을 해제한 스타일은 BO 미리보기용도의 스타일 */
+
+// @font-face {
+//   font-family: 'NotoSansCJKKR';
+//   font-style: normal;
+//   font-weight: 200;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSansCJKkr/NotoSansCJKkr-Light.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSansCJKKR';
+//   font-style: normal;
+//   font-weight: 400;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSansCJKkr/NotoSansCJKkr-Regular.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSansCJKKR';
+//   font-style: normal;
+//   font-weight: 500;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSansCJKkr/NotoSansCJKkr-Medium.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSansCJKKR';
+//   font-style: normal;
+//   font-weight: 600;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSansCJKkr/NotoSansCJKkr-Bold.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 200;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-ExtraLight.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 300;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-Light.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 400;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-Regular.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 500;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-Medium.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 600;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-SemiBold.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 700;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-Bold.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+// @font-face {
+//   font-family: 'NotoSerifKR';
+//   font-style: normal;
+//   font-weight: 900;
+//   src: url('https://new.snowpeak.co.kr/fonts/NotoSerifKR/NotoSerifKR-Black.woff2')
+//     format('woff2');
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: 'AdobeGaramondPro';
+//   font-style: normal;
+//   font-weight: 400;
+//   src: url('https://new.snowpeak.co.kr/fonts/Adobe-Garamond-Pro/AGaramondPro-Regular.woff2')
+//     format('woff2');
+//   font-display: swap;
+//   unicode-range: U+0041-005A, U+0061-007A;
+// }
+// @font-face {
+//   font-family: 'AdobeGaramondPro';
+//   font-style: italic;
+//   font-weight: 400;
+//   src: url('https://new.snowpeak.co.kr/fonts/Adobe-Garamond-Pro/AGaramondPro-Italic.woff2')
+//     format('woff2');
+//   font-display: swap;
+//   unicode-range: U+0041-005A, U+0061-007A;
+// }
+// @font-face {
+//   font-family: 'AdobeGaramondPro';
+//   font-style: normal;
+//   font-weight: 600;
+//   src: url('https://new.snowpeak.co.kr/fonts/Adobe-Garamond-Pro/AGaramondPro-Semibold.woff2')
+//     format('woff2');
+//   font-display: swap;
+//   unicode-range: U+0041-005A, U+0061-007A;
+// }
+// @font-face {
+//   font-family: 'AdobeGaramondPro';
+//   font-style: italic;
+//   font-weight: 600;
+//   src: url('https://new.snowpeak.co.kr/fonts/Adobe-Garamond-Pro/AGaramondPro-SemiboldItalic.woff2')
+//     format('woff2');
+//   font-display: swap;
+//   unicode-range: U+0041-005A, U+0061-007A;
+// }
+// @font-face {
+//   font-family: 'AdobeGaramondPro';
+//   font-style: normal;
+//   font-weight: 700;
+//   src: url('https://new.snowpeak.co.kr/fonts/Adobe-Garamond-Pro/AGaramondPro-Bold.woff2')
+//     format('woff2');
+//   font-display: swap;
+//   unicode-range: U+0041-005A, U+0061-007A;
+// }
+// @font-face {
+//   font-family: 'AdobeGaramondPro';
+//   font-style: italic;
+//   font-weight: 700;
+//   src: url('https://new.snowpeak.co.kr/fonts/Adobe-Garamond-Pro/AGaramondPro-BoldItalic.woff2')
+//     format('woff2');
+//   font-display: swap;
+//   unicode-range: U+0041-005A, U+0061-007A;
+// }
+
+.product-detail-template {
+  all: initial;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+
+  // display: block;
+  // max-width: 800px;
+  // margin: 0 auto;
+
+  @media (width >= 1200px) {
+    font-size: 16px;
+  }
+
+  & > * {
+    box-sizing: border-box;
+  }
+
+  & > .title {
+    position: relative;
+    z-index: 1;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 50px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: #000;
+  }
+
+  .split-section {
+    margin-top: 50px;
+
+    .item {
+      & > .title {
+        margin-bottom: 16px;
+        font-size: 30px;
+        color: #000;
+      }
+
+      & > .desc {
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 1.75;
+        color: #000;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+
+        &:first-child {
+          margin-bottom: 36px;
+        }
+
+        &:not(:first-child) {
+          margin-top: 36px;
+        }
+      }
+    }
+  }
+
+  .specs {
+    margin-top: 30px;
+    font-size: 16px;
+    color: #000;
+
+    .title {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .content {
+      padding-top: 16px;
+      border-top: 1px solid #000;
+
+      & > div {
+        display: flex;
+
+        &:not(:first-child) {
+          margin-top: 25px;
+        }
+      }
+    }
+
+    dt {
+      width: 95px;
+    }
+
+    dd {
+      width: calc(100% - 95px);
+      line-height: 1.75;
+    }
+  }
+
+  .default-section {
+    margin-top: 120px;
+
+    & > .title {
+      margin-bottom: 20px;
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: #000;
+
+      span {
+        display: block;
+        margin-top: 26px;
+        font-family: 'NotoSansCJKKR', sans-serif;
+        font-size: 22px;
+      }
+    }
+
+    & > .desc {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #000;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      margin-top: 60px;
+    }
+  }
+
+  .figure-caption {
+    margin-top: 80px;
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .content {
+      margin-top: 40px;
+    }
+
+    .title {
+      flex-shrink: 0;
+      width: 180px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      line-height: 1.56;
+    }
+
+    .desc {
+      flex-grow: 1;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+  }
+
+  .detail-image {
+    margin-top: 120px;
+
+    img {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  .detail-info {
+    margin-top: 30px;
+
+    .row {
+      gap: 40px;
+      padding: 40px 0;
+
+      &:not(:first-child) {
+        border-top: 0.1px solid #000;
+      }
+    }
+
+    .item {
+      flex: 1;
+
+      &:not(:first-child) {
+        margin-top: 30px;
+      }
+    }
+
+    dt {
+      margin-bottom: 10px;
+      font-size: 18px;
+      line-height: 1.56;
+      color: #000;
+
+      span {
+        display: block;
+        font-family: 'AdobeGaramondPro', sans-serif;
+        font-size: 14px;
+      }
+    }
+
+    dd {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #000;
+
+      &:has(img) {
+        text-align: center;
+      }
+    }
+
+    .item.main {
+      dt {
+        font-size: 22px;
+
+        span {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    margin-top: 120px;
+
+    @include breakpoint('pc') {
+      &.half {
+        flex-flow: row wrap;
+        gap: 30px;
+
+        .item {
+          width: calc((100% - 30px) / 2);
+        }
+      }
+
+      &.width-562 {
+        .item {
+          max-width: 562px;
+        }
+      }
+
+      &.width-400 {
+        .item {
+          max-width: 400px;
+        }
+      }
+    }
+
+    .img {
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .content {
+      margin-top: 40px;
+    }
+
+    .title {
+      margin-bottom: 10px;
+      font-size: 22px;
+      line-height: 1.56;
+    }
+
+    .desc {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+  }
+}
+
+@media (width >= 1200px) {
+  .product-detail-template {
+    all: initial;
+    font-family: 'NotoSansCJKKR', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #000;
+
+    @media (width >= 1200px) {
+      font-size: 16px;
+    }
+
+    & > .title {
+      font-size: 66px;
+
+      & + .split-section {
+        margin-top: -66px;
+      }
+    }
+
+    .split-section {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 100px;
+
+      .item {
+        &.big {
+          width: calc(410 / 800 * 100%);
+        }
+
+        &:not(.big) {
+          width: calc(310 / 800 * 100%);
+        }
+      }
+    }
+
+    .default-section {
+      & > .title {
+        font-size: 50px;
+      }
+    }
+
+    .figure-caption {
+      .content {
+        display: flex;
+      }
+
+      .title {
+        flex-shrink: 0;
+        width: 180px;
+        margin-bottom: 0;
+      }
+
+      .desc {
+        flex-grow: 1;
+      }
+    }
+
+    .detail-info {
+      .row {
+        display: flex;
+      }
+
+      .item {
+        &:not(:first-child) {
+          margin-top: 0;
+        }
+      }
+    }
+  }
+}
+
+.character-template {
+  all: initial;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+
+  // display: block;
+  // max-width: 800px;
+  // margin: 0 auto;
+
+  @media (width >= 1200px) {
+    font-size: 16px;
+  }
+
+  & > * {
+    box-sizing: border-box;
+  }
+
+  h3 {
+    margin: 1.6666em 0 0.8333em;
+    font-size: 26px;
+    font-weight: 400;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    margin-top: 1.4285em;
+    margin-bottom: 1.4285em;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 32px 0 30px;
+
+    li {
+      font-size: 18px;
+      color: #000;
+    }
+  }
+}
+
+.spec-template {
+  all: initial;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+
+  // display: block;
+  // max-width: 800px;
+  // margin: 0 auto;
+
+  @media (width >= 1200px) {
+    font-size: 16px;
+  }
+
+  & > * {
+    box-sizing: border-box;
+  }
+
+  table {
+    font-size: 14px;
+    font-weight: 300;
+
+    &:not(:first-child) {
+      margin-top: 10px;
+    }
+
+    :is(th, td) {
+      padding: 10px;
+      border-top: 0.1px solid #e0e0e0;
+    }
+
+    th {
+      padding: 10px 5px;
+    }
+
+    th {
+      font-weight: 400;
+      text-align: center;
+      background-color: #fafafa;
+    }
+
+    td {
+      color: #424242;
+      text-align: left;
+    }
+
+    tr {
+      &:last-child {
+        :is(th, td) {
+          border-bottom: 0.1px solid #e0e0e0;
+        }
+      }
+    }
+
+    @media (width >= 1200px) {
+      font-size: 16px;
+    }
+  }
+}
+
+.delivery-template {
+  all: initial;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+
+  // display: block;
+  // max-width: 800px;
+  // margin: 0 auto;
+
+  @media (width >= 1200px) {
+    font-size: 16px;
+  }
+
+  & > * {
+    box-sizing: border-box;
+  }
+
+  input {
+    display: none;
+  }
+
+  dt {
+    font-size: 16px;
+
+    @media (width >= 1200px) {
+      font-size: 18px;
+    }
+  }
+
+  dl {
+    & > div {
+      border-bottom: 0.1px solid #e0e0e0;
+    }
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    padding: 1.1px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  label::after {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    font-size: 18px;
+    content: '+';
+    transform: translateY(-50%);
+  }
+
+  dd {
+    max-height: 0;
+    padding: 0 15px;
+    overflow: hidden;
+  }
+
+  input:checked + div label::after {
+    content: '-';
+  }
+
+  input:checked + div dd {
+    max-height: 500px;
+    padding: 15px;
+  }
+
+  :is(ol, ul) {
+    font-size: 12px;
+    font-weight: 300;
+    color: #424242;
+    list-style: none;
+
+    @media (width >= 1200px) {
+      font-size: 16px;
+    }
+
+    li {
+      padding-left: 12px;
+      text-indent: -12px;
+
+      &:not(:first-child) {
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+.snowpeak-go-note-template {
+  all: initial;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+
+  // display: block;
+  // max-width: 800px;
+  // margin: 0 auto;
+
+  @media (width >= 1200px) {
+    font-size: 16px;
+  }
+
+  & > * {
+    box-sizing: border-box;
+  }
+
+  input {
+    display: none;
+  }
+
+  dt {
+    font-size: 16px;
+
+    @media (width >= 1200px) {
+      font-size: 18px;
+    }
+  }
+
+  dl {
+    & > div {
+      border-bottom: 0.1px solid #e0e0e0;
+    }
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    padding: 1.1px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  label::after {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    font-size: 18px;
+    content: '+';
+    transform: translateY(-50%);
+  }
+
+  dd {
+    max-height: 0;
+    padding: 0 15px;
+    overflow: hidden;
+    font-weight: 300;
+    color: #424242;
+  }
+
+  input:checked + div label::after {
+    content: '-';
+  }
+
+  input:checked + div dd {
+    max-height: 500px;
+    padding: 15px;
+  }
+
+  :is(ol, ul) {
+    font-size: 12px;
+    font-weight: 300;
+    color: #424242;
+    list-style: none;
+
+    @media (width >= 1200px) {
+      font-size: 16px;
+    }
+
+    li {
+      padding-left: 12px;
+      text-indent: -12px;
+
+      &:not(:first-child) {
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+.snowpeak-go-delivery-template {
+  all: initial;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+
+  // display: block;
+  // max-width: 800px;
+  // margin: 0 auto;
+
+  @media (width >= 1200px) {
+    font-size: 16px;
+  }
+
+  & > * {
+    box-sizing: border-box;
+  }
+
+  h4 {
+    margin-bottom: 18px;
+    font-size: 18px;
+    color: #000;
+  }
+
+  table {
+    font-size: 14px;
+    font-weight: 300;
+
+    :is(th, td) {
+      padding: 10px 20px;
+      border-top: 0.1px solid #e0e0e0;
+    }
+
+    th {
+      font-weight: 300;
+      text-align: center;
+      background-color: #fafafa;
+    }
+
+    td {
+      color: #424242;
+      text-align: left;
+    }
+
+    tr {
+      &:last-child {
+        :is(th, td) {
+          border-bottom: 0.1px solid #e0e0e0;
+        }
+      }
+    }
+
+    @media (width >= 1200px) {
+      font-size: 16px;
+    }
+  }
+
+  ul {
+    margin-top: 20px;
+
+    li {
+      font-size: 14px;
+      font-weight: 300;
+      color: #000;
+    }
+  }
+}

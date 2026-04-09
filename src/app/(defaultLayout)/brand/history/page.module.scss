@@ -1,0 +1,515 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .breadcrumb {
+    & > li {
+      a,
+      svg {
+        color: var(--white-color);
+      }
+    }
+  }
+
+  .main {
+    --z-index-fixed-container: -1;
+    --z-index-dim: 0;
+    --z-index-flow-container: 1;
+    --z-index-sticky-container: 2;
+    --padding-mobile: 4rem;
+    --text-width: 29rem;
+
+    padding: 0 0 9rem;
+
+    @include breakpoint('sm') {
+      --text-width: 45rem;
+    }
+
+    @include breakpoint('lg') {
+      --text-width: 58rem;
+    }
+
+    @include breakpoint('pc') {
+      --text-width: 70rem;
+
+      padding: 0 0 14rem;
+    }
+  }
+
+  .fixed-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-fixed-container);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    & > img {
+      object-fit: cover;
+      opacity: 0;
+    }
+  }
+
+  .dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-dim);
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 0.7);
+    opacity: 0;
+  }
+
+  .title {
+    max-width: 140rem;
+    padding: 0 var(--main-padding-inline);
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 5rem;
+    color: var(--white-color);
+  }
+
+  .sticky-container {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-sticky-container);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0 var(--padding-mobile);
+
+    @include breakpoint('pc') {
+      position: relative;
+      top: unset;
+      padding: 0;
+    }
+  }
+
+  .sticky-content {
+    width: var(--text-width);
+    margin: 0 auto;
+
+    h3 {
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 3.6rem;
+      color: var(--white-color);
+      word-break: keep-all;
+
+      @include breakpoint('pc') {
+        font-size: 3.8rem;
+        line-height: 6rem;
+      }
+    }
+
+    p {
+      margin-top: 4rem;
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 200;
+      line-height: 2.4rem;
+      color: var(--white-color);
+      word-break: keep-all;
+
+      @include breakpoint('pc') {
+        margin-top: 9rem;
+        font-size: 1.8rem;
+        line-height: 3.2rem;
+      }
+    }
+  }
+
+  .section01 {
+    position: relative;
+    height: 250vh;
+    height: 250dvh;
+    padding-top: 30vh;
+    padding-top: 30dvh;
+
+    @include breakpoint('pc') {
+      height: auto;
+      padding-top: 0;
+      margin-top: 20vh;
+    }
+  }
+
+  .section02 {
+    padding: 8rem var(--padding-mobile) 11.3rem;
+    background-color: var(--white-color);
+
+    @include breakpoint('pc') {
+      padding: 20rem 0 23rem;
+    }
+  }
+
+  .section02-text01 {
+    width: var(--text-width);
+    margin: 0 auto;
+    margin-bottom: 8rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.6rem;
+    line-height: 3rem;
+    color: var(--black-color);
+    text-align: center;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      max-width: 100%;
+      margin-bottom: 20rem;
+      font-size: 2.6rem;
+      line-height: 5rem;
+    }
+  }
+
+  .section02-bg {
+    width: calc(100% + var(--padding-mobile) * 2);
+    height: 14rem;
+    margin-left: calc(var(--padding-mobile) * -1);
+    background: url('/img/brand/history/content-1.webp') no-repeat center
+      center / cover;
+
+    @include breakpoint('pc') {
+      width: 100%;
+      height: 48rem;
+      margin-left: 0;
+      background-image: url('/img/brand/history/content-1-pc.webp');
+      background-attachment: fixed;
+    }
+  }
+
+  .section02-text02 {
+    width: var(--text-width);
+    margin: 0 auto;
+    margin-top: 8rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--black-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-top: 20rem;
+      font-size: 1.8rem;
+      line-height: 3.2rem;
+    }
+  }
+
+  .section03 {
+    --flow-content-height: 80rem;
+
+    position: relative;
+    padding-top: 100vh;
+    padding-top: 100dvh;
+
+    @include breakpoint('pc') {
+      --flow-content-height: 190rem;
+
+      padding-top: 0;
+    }
+  }
+
+  .section03-flow-container {
+    position: relative;
+    z-index: var(--z-index-flow-container);
+    width: 100%;
+    height: calc(var(--flow-content-height) + 100vh);
+    margin: 0 auto;
+
+    @include breakpoint('pc') {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      max-width: 192rem;
+      height: var(--flow-content-height);
+      transform: translateX(-50%);
+    }
+  }
+
+  .section03-flow-img01 {
+    position: absolute;
+    top: 0;
+    right: calc(4rem / 37.5rem * 100vw);
+    width: 13.4rem;
+    height: 15rem;
+    object-fit: cover;
+
+    @include breakpoint('pc') {
+      top: 0;
+      right: clamp(4rem, calc(34.8rem / 192rem * 100vw), 34.8rem);
+      width: 36rem;
+      height: 36rem;
+    }
+  }
+
+  .section03-flow-img02 {
+    position: absolute;
+    top: 21.4rem;
+    left: calc(7.5rem / 37.5rem * 100vw);
+    width: 13rem;
+    height: 13.7rem;
+    object-fit: cover;
+
+    @include breakpoint('pc') {
+      top: 60rem;
+      left: clamp(7.5rem, calc(24.7rem / 192rem * 100vw), 24.7rem);
+      width: 47.7rem;
+      height: 33rem;
+    }
+  }
+
+  .section03-flow-img03 {
+    position: absolute;
+    top: 41.5rem;
+    right: calc(4rem / 37.5rem * 100vw);
+    width: 14.7rem;
+    height: 16.5rem;
+    object-fit: cover;
+
+    @include breakpoint('pc') {
+      top: 106.8rem;
+      right: clamp(4rem, calc(54.2rem / 192rem * 100vw), 54.2rem);
+      width: 35.3rem;
+      height: 40rem;
+    }
+  }
+
+  .section03-flow-img04 {
+    position: absolute;
+    top: 64.3rem;
+    left: 0;
+    width: 13.1rem;
+    height: 13.8rem;
+    object-fit: cover;
+
+    @include breakpoint('pc') {
+      top: 153.7rem;
+      left: 0;
+      width: 36rem;
+      height: 36rem;
+    }
+  }
+
+  .section04 {
+    padding: 14rem var(--padding-mobile);
+    background-color: var(--white-color);
+
+    @include breakpoint('pc') {
+      padding: 26rem 0 20rem;
+    }
+  }
+
+  .section04-text01 {
+    width: var(--text-width);
+    margin: 0 auto 6rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--black-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-bottom: 10rem;
+      font-size: 1.8rem;
+      line-height: 3.2rem;
+    }
+  }
+
+  .section04-img-box {
+    width: 29rem;
+    height: 33rem;
+    margin: 0 auto;
+    overflow: hidden;
+
+    & > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include breakpoint('pc') {
+      width: 70rem;
+      height: 80rem;
+    }
+  }
+
+  .section04-text02 {
+    width: var(--text-width);
+    margin: 0 auto;
+    margin-top: 6rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 200;
+    line-height: 3rem;
+    color: var(--black-color);
+    text-align: center;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-top: 15rem;
+      font-size: 2.6rem;
+      line-height: 5rem;
+    }
+  }
+
+  .section05 {
+    position: relative;
+    height: 250vh;
+    height: 250dvh;
+    padding-top: 100vh;
+    padding-top: 100dvh;
+
+    @include breakpoint('pc') {
+      height: auto;
+      padding-top: 0;
+    }
+  }
+
+  .section06 {
+    padding: 10rem var(--padding-mobile);
+    background-color: var(--white-color);
+
+    @include breakpoint('pc') {
+      padding: 24.4rem 0 26.1rem;
+    }
+  }
+
+  .section06-text01 {
+    width: var(--text-width);
+    margin: 0 auto;
+    margin-bottom: 8rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--black-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-bottom: 25rem;
+      font-size: 1.8rem;
+      line-height: 3.2rem;
+    }
+  }
+
+  .section06-bg {
+    width: calc(100% + var(--padding-mobile) * 2);
+    height: 14rem;
+    margin-left: calc(var(--padding-mobile) * -1);
+    background: url('/img/brand/history/content-3.webp') no-repeat center
+      center / cover;
+
+    @include breakpoint('pc') {
+      width: 100%;
+      height: 48rem;
+      margin-left: 0;
+      background-image: url('/img/brand/history/content-3-pc.webp');
+      background-attachment: fixed;
+    }
+  }
+
+  .section06-text02 {
+    width: var(--text-width);
+    margin: 10rem auto 0;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 3.6rem;
+    color: var(--black-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-top: 29rem;
+      font-size: 3.4rem;
+      line-height: 6rem;
+    }
+  }
+
+  .section06-text03 {
+    width: var(--text-width);
+    margin: 4rem auto 0;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--black-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-top: 8rem;
+      font-size: 1.8rem;
+      line-height: 3.4rem;
+    }
+  }
+
+  .section06-img-box {
+    width: 29rem;
+    height: 33rem;
+    margin: 8rem auto 0;
+    overflow: hidden;
+
+    & > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include breakpoint('pc') {
+      width: 70rem;
+      height: 80rem;
+    }
+  }
+
+  .section07 {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    height: 46rem;
+    padding: 0 var(--main-padding-inline);
+    background: url('/img/brand/history/content-5.webp') no-repeat center
+      center / cover;
+
+    @include breakpoint('pc') {
+      height: 61rem;
+      background-image: url('/img/brand/history/content-5-pc.webp');
+      background-attachment: fixed;
+    }
+  }
+
+  .section07-text01 {
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 2rem;
+    line-height: 2.6rem;
+    color: var(--white-color);
+    text-align: center;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      font-size: 2.6rem;
+      line-height: 3.4rem;
+    }
+  }
+
+  .section07-text02 {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--white-color);
+    text-align: center;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+      line-height: 3.2rem;
+    }
+  }
+}

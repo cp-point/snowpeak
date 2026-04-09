@@ -1,0 +1,67 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .cafe-dining-menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 1.2rem;
+    margin-top: 3rem;
+
+    @include breakpoint('pc') {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6rem 3.2rem;
+    }
+  }
+
+  .item {
+    position: relative;
+    width: 100%;
+  }
+
+  .image {
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .content {
+    margin-top: 1rem;
+  }
+
+  .title {
+    font-size: 1.4rem;
+    line-height: 1.4;
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+  }
+
+  .description {
+    margin-top: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.5;
+
+    @include ellipsis(2);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .detail-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 3rem;
+
+    @include breakpoint('pc') {
+      top: 0.2rem;
+      right: 1rem;
+      font-size: 5rem;
+    }
+  }
+}

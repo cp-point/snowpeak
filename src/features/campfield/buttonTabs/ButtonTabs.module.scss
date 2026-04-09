@@ -1,0 +1,62 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .tabs {
+    --tabs-trigger-font-size: 1.3rem;
+    --tabs-trigger-height: 3.3rem;
+    --tabs-trigger-padding: 0 1.4rem;
+    --tabs-trigger-border-radius: 1.65rem;
+    --tabs-trigger-font-color: var(--gray-700-color);
+    --tabs-trigger-bg-color: var(--white-color);
+    --tabs-trigger-border-color: var(--gray-700-color);
+  }
+
+  .list {
+    display: flex;
+    margin-bottom: 1.4rem;
+    overflow-x: auto;
+    @include breakpoint('pc') {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .trigger {
+    display: flex;
+    align-items: center;
+    height: var(--tabs-trigger-height);
+    padding: var(--tabs-trigger-padding);
+    font-size: var(--tabs-trigger-font-size);
+    color: var(--tabs-trigger-font-color);
+    white-space: nowrap;
+    background-color: var(--tabs-trigger-bg-color);
+    border: 1px solid var(--tabs-trigger-border-color);
+    border-radius: var(--tabs-trigger-border-radius);
+    transition: all var(--ui-transition-duration);
+
+    &:hover {
+      --tabs-trigger-font-color: var(--black-color);
+    }
+
+    &[data-state='active'] {
+      --tabs-trigger-bg-color: var(--black-color);
+      --tabs-trigger-font-color: var(--white-color);
+      --tabs-trigger-border-color: var(--black-color);
+    }
+    @include breakpoint(pc) {
+      gap: 0.8rem;
+      height: 3.8rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .content {
+    padding-right: 4rem;
+    font-size: 1.4rem;
+    line-height: 1.71;
+    color: var(--gray-900-color);
+    word-break: keep-all;
+    @include breakpoint(pc) {
+      font-size: 1.6rem;
+    }
+  }
+}

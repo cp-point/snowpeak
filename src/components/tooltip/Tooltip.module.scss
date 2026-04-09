@@ -1,0 +1,26 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .tooltip {
+    z-index: var(--z-index-tooltip);
+    padding: 1.4rem 2rem;
+    background-color: var(--white-color);
+    border: 0.1rem solid var(--gray-400-color);
+  }
+
+  .title {
+    margin-bottom: 0.8rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.43;
+  }
+
+  .description {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--gray-900-color);
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
+}

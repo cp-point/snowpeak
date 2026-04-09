@@ -1,0 +1,26 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .horizontal-form {
+    margin-top: 2rem;
+  }
+
+  .payment-form {
+    @include breakpoint('pc') {
+      padding: 0 1rem;
+    }
+  }
+
+  .table {
+    th {
+      font-weight: 300;
+    }
+  }
+
+  .text-heading {
+    margin-top: 3rem;
+    margin-bottom: -0.6rem;
+    font-size: 1.4rem;
+    color: var(--black-color);
+  }
+}

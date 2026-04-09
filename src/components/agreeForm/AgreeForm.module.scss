@@ -1,0 +1,66 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .agree-form-all {
+    padding: 2rem 0;
+  }
+
+  .agree-form-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    padding: 2rem 0;
+    border-top: 1px solid #ddd;
+  }
+
+  .agree-form-item {
+    display: flex;
+    flex-wrap: wrap;
+
+    & > label {
+      flex: 1;
+      font-size: 1.4rem;
+
+      @include breakpoint('pc') {
+        font-size: 1.6rem;
+      }
+
+      &.agree-form-label {
+        flex: none;
+        width: 100%;
+        margin-bottom: 0.6rem;
+        font-size: 1.4rem;
+        line-height: 1.14;
+
+        @include breakpoint(pc) {
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+
+  .agree-form-description {
+    width: 100%;
+    padding-left: 2.7rem;
+    margin-top: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-600-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .agree-form-field {
+    width: 100%;
+  }
+
+  .agree-form-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-bottom: 1.6rem;
+    background-color: #ddd;
+  }
+}

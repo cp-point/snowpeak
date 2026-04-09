@@ -1,0 +1,20 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer layouts {
+  .main {
+    --main-max-width: 140rem;
+
+    flex-grow: 1;
+    padding: 0 var(--main-padding-inline) 6rem;
+    view-transition-name: page-transition;
+
+    @include breakpoint('pc') {
+      padding-bottom: 15rem;
+    }
+  }
+
+  .container {
+    width: min(100%, var(--main-max-width));
+    margin: 0 auto;
+  }
+}

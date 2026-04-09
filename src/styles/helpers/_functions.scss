@@ -1,0 +1,12 @@
+@use 'sass:math';
+
+/// HEX컬러값과 투명도를 받아서 color-mix 속성을 반환하는 함수
+///
+/// @param {string} $color
+/// dd
+/// @param {number} $opacity
+/// dd
+/// @return {string} mix `$color` and `$opacity`
+@function color-mi($color: hex, $opacity: number) {
+  @return color-mix(in srgb, #{$color}, transparent #{(1 - $opacity) * 100%});
+}

@@ -1,0 +1,54 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .apply-company {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 54.3rem;
+    background-image: url('/img/company/recruit/bg-2-pc.webp');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .sub-title {
+    margin-bottom: 4.5rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--white-color);
+  }
+
+  .title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 300;
+    line-height: 1.67;
+    color: var(--white-color);
+    text-align: center;
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 4.8rem;
+
+    button,
+    a {
+      color: var(--black-color);
+      background-color: var(--white-color);
+
+      &:first-child {
+        padding: 0 5.2rem;
+
+        & + a,
+        button {
+          padding: 0 3rem;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .field-list {
+    width: 100%;
+  }
+
+  .list-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    padding: 1.4rem 0;
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      align-items: center;
+      justify-self: center;
+
+      // padding: 2.1rem 0;
+    }
+  }
+
+  .list-num {
+    width: 10%;
+    padding: 0.5rem;
+    @include breakpoint('pc') {
+      width: 10rem;
+      padding: 0;
+      text-align: center;
+    }
+  }
+
+  .title {
+    font-weight: 400;
+    @include breakpoint('pc') {
+      flex: 1;
+      width: auto;
+    }
+  }
+
+  .period {
+    margin-top: 0.4rem;
+    @include breakpoint('pc') {
+      width: 20rem;
+      margin-top: 0;
+      text-align: center;
+    }
+  }
+
+  .date {
+    @include breakpoint('pc') {
+      width: 20rem;
+      text-align: center;
+    }
+  }
+
+  .btn-status-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 0.4rem;
+    @include breakpoint('pc') {
+      align-items: center;
+      width: 10rem;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .btn-apply.cancel {
+      width: 7rem;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      border-radius: 0.3rem;
+    }
+  }
+
+  .middle-wrap {
+    width: 70%;
+  }
+
+  .end-wrap {
+    width: 20%;
+    text-align: right;
+  }
+
+  .btn-apply {
+    box-sizing: border-box;
+    height: 2.5rem;
+    padding: 0 0.7rem;
+    font-size: var(--order-list-font-size-12);
+    font-weight: 300;
+    color: var(--gray-900-color);
+    border: 1px solid var(--gray-400-color);
+  }
+
+  .dialog-close {
+    width: 16rem;
+  }
+
+  .dialog-foot {
+    margin: 2rem auto 0;
+  }
+}

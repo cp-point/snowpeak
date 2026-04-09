@@ -1,0 +1,37 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer layouts {
+  .main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 3rem;
+
+    @include breakpoint('pc') {
+      padding-top: calc(var(--header-height) + 11.6rem);
+      padding-bottom: 7.5rem;
+    }
+
+    & > section {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .member-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .member-box {
+    width: 100%;
+  }
+}

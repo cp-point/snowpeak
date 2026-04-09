@@ -1,0 +1,86 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .figure {
+    position: relative;
+    left: calc(var(--main-padding-inline) * -1);
+    width: calc(100% + var(--main-padding-inline) * 2);
+    height: 30rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include breakpoint(pc) {
+      position: static;
+      width: 100%;
+      height: 52rem;
+    }
+  }
+
+  .text-wrap {
+    margin-top: 4rem;
+  }
+
+  .title {
+    font-family: var(--font-family-noto-serif-kr);
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.56;
+
+    &-en {
+      font-family: 'AdobeGaramondPro', sans-serif;
+    }
+    @include breakpoint(pc) {
+      font-size: 2.6rem;
+      line-height: 1.23;
+    }
+  }
+
+  .desc {
+    margin-top: 1.8rem;
+    font-size: 1.4rem;
+
+    @include breakpoint(pc) {
+      font-size: 1.8rem;
+      line-height: 1.67;
+    }
+  }
+
+  .info {
+    margin-top: 6rem;
+    border-top: 1px solid var(--black-color);
+
+    @include breakpoint(pc) {
+      margin-top: 12.4rem;
+    }
+  }
+
+  .info-item {
+    padding: 1.4rem 0;
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--gray-400-color);
+    @include breakpoint(pc) {
+      display: flex;
+      align-items: baseline;
+      align-items: center;
+      padding: 1.88rem 0;
+      font-size: 1.6rem;
+    }
+
+    dt {
+      font-weight: 500;
+
+      @include breakpoint(pc) {
+        width: 19.5rem;
+        padding-left: 2.95rem;
+      }
+    }
+
+    dd {
+      margin-top: 0.2rem;
+    }
+  }
+}

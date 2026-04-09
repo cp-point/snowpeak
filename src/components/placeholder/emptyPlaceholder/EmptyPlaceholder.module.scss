@@ -1,0 +1,32 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .empty-placeholder {
+    padding: 6rem 0;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      padding: 10rem 0 13rem;
+    }
+  }
+
+  .description {
+    font-size: 1.6rem;
+    color: var(--gray-500-color);
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+  }
+
+  .icon {
+    margin-bottom: 1.5rem;
+    font-size: 6rem;
+    color: var(--gray-500-color);
+
+    @include breakpoint('pc') {
+      margin-bottom: 2rem;
+      font-size: 8rem;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .guide-link {
+    margin-left: 0.4rem;
+    font-weight: 400;
+    vertical-align: baseline;
+    color: var(--blue-color);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .margin {
+    margin-bottom: 0;
+  }
+
+  .table-header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+
+    .right {
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+      margin-left: auto;
+
+      @include breakpoint('pc') {
+        margin-top: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .wish-button {
+    --wish-button-icon-bg-color: transparent;
+    --wish-button-icon-line-color: transparent;
+    --wish-button-icon-shape-color: var(--black-color);
+
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--black-color);
+  }
+
+  .icon {
+    font-size: 1em;
+
+    [data-name='bg'] {
+      fill: var(--wish-button-icon-bg-color);
+      transition: fill 0.3s;
+    }
+
+    [data-name='line'] {
+      fill: var(--wish-button-icon-line-color);
+      transition: fill 0.3s;
+    }
+
+    [data-name='shape'] {
+      fill: var(--wish-button-icon-shape-color);
+      transition: fill 0.3s;
+    }
+
+    &:hover {
+      --wish-button-icon-line-color: var(--black-color);
+    }
+
+    .wish-button.is-active & {
+      --wish-button-icon-bg-color: var(--black-color);
+      --wish-button-icon-line-color: var(--black-color);
+      --wish-button-icon-shape-color: var(--white-color);
+    }
+  }
+
+  .count {
+    font-size: 0.4166em;
+    translate: 0 -0.1rem;
+  }
+}

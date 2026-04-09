@@ -1,0 +1,55 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-header {
+    gap: 1rem;
+
+    @include breakpoint('pc') {
+      gap: 6rem;
+    }
+  }
+
+  .content-header-left {
+    width: calc(100% - 10rem);
+  }
+
+  .content-header-right {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .more-button {
+    margin: 4rem auto 0;
+
+    @include breakpoint('pc') {
+      margin: 7rem auto 0;
+    }
+  }
+
+  .banner-slider {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-top: 4rem;
+    margin-left: calc(-1 * var(--main-padding-inline));
+
+    @include breakpoint('pc') {
+      width: 100%;
+      margin-top: 5rem;
+      margin-left: 0;
+    }
+  }
+
+  .search-icon-button {
+    font-size: 0;
+
+    svg {
+      font-size: 2.4rem;
+      color: var(--black-color);
+    }
+  }
+
+  .search-box {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-left: calc(-1 * var(--main-padding-inline));
+  }
+}

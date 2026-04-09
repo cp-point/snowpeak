@@ -1,0 +1,76 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .member-dialog-wrap {
+    margin-top: 2.9rem;
+    overflow: hidden;
+    @include breakpoint('pc') {
+      margin-top: 0;
+    }
+  }
+
+  .form-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &:not(:first-child) {
+      margin-top: 2.9rem;
+    }
+
+    &.optional {
+      padding-top: 1.8rem;
+      margin-top: 2.4rem;
+      border-top: 0.1rem solid var(--gray-400-color);
+    }
+
+    label {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      font-size: 1.8rem;
+    }
+
+    .small-txt {
+      font-size: 1.6rem;
+    }
+    @include breakpoint('pc') {
+      &:not(:first-child) {
+        margin-top: 1.3rem;
+      }
+
+      &.optional {
+        padding-top: 1.8rem;
+        margin-top: 2.8rem;
+        border-top: 0.1rem solid var(--gray-400-color);
+      }
+
+      label {
+        font-size: 1.6rem;
+
+        .small-txt {
+          font-size: 1.3rem;
+        }
+      }
+    }
+  }
+
+  .pet-check {
+    margin-left: auto;
+  }
+
+  .foot {
+    @include breakpoint('pc') {
+      margin-top: 3rem;
+    }
+  }
+
+  .button {
+    @include breakpoint('pc') {
+      max-width: 10rem;
+      height: 3.2rem;
+      margin: 0 auto;
+    }
+  }
+}

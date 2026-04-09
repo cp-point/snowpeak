@@ -1,0 +1,586 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .order-list {
+    --order-list-width: 100%;
+
+    width: var(--order-list-width);
+
+    @include breakpoint('pc') {
+      --order-list-width: 62rem;
+
+      padding: 0 1rem;
+    }
+  }
+
+  .list-li {
+    padding-bottom: 2rem;
+    margin-top: 1rem;
+
+    @include breakpoint('pc') {
+      padding-bottom: 0;
+      margin-top: 2rem;
+      border-bottom: 0;
+
+      &:first-child {
+        margin-top: 3rem;
+      }
+    }
+
+    .gift-wrap & {
+      padding: 2rem 1.6rem;
+      margin: 0;
+
+      &:first-child {
+        padding-top: 2rem;
+      }
+
+      @include breakpoint('pc') {
+        padding: 0 0 2.8rem;
+
+        &:first-child {
+          padding-top: 2.8rem;
+        }
+      }
+    }
+  }
+
+  .list-wrap {
+    position: relative;
+    width: 100%;
+
+    @include breakpoint('pc') {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-self: center;
+    }
+
+    .gift-wrap & {
+      margin-top: 0;
+    }
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    &:not(:last-child) {
+      margin-bottom: 1rem;
+    }
+
+    @include breakpoint('pc') {
+      justify-content: stretch;
+      width: 38rem;
+      margin-bottom: 0;
+
+      &:not(:last-child) {
+        margin-bottom: 0;
+      }
+    }
+
+    .gift-wrap & {
+      &:not(:last-child) {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .reverse {
+    flex-flow: row-reverse;
+    gap: 1rem;
+    width: 100%;
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      flex-flow: row;
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  .col {
+    flex-shrink: 0;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      flex-shrink: 1;
+      padding-right: 0;
+    }
+  }
+
+  .col-row {
+    flex-shrink: 0;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .img-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 9rem;
+    height: 9rem;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      content: '';
+      border: 1px solid var(--gray-400-color);
+    }
+
+    @include breakpoint('pc') {
+      width: 10rem;
+      height: 10rem;
+    }
+  }
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 9rem - 1rem);
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-left: 1.8rem;
+    }
+  }
+
+  .tag {
+    margin-bottom: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      margin-bottom: 0;
+      font-size: 1.4rem;
+    }
+
+    .gift-wrap & {
+      margin-bottom: 0;
+      font-size: 1.4rem;
+    }
+  }
+
+  .title-wrap {
+    @include ellipsis(1);
+
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--black-color);
+    word-break: break-all;
+
+    @include breakpoint('pc') {
+      padding-right: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  .title {
+    display: block;
+    font-size: 1.6rem;
+
+    @include breakpoint('pc') {
+      display: inline-block;
+      cursor: pointer;
+
+      .title-wrap:hover & {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .sub-title {
+    margin-right: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    vertical-align: baseline;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      margin-right: 0.2rem;
+      font-size: 1.2rem;
+
+      .title-wrap:hover & {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .option {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      margin-top: 1rem;
+
+      .gift-wrap & {
+        margin-top: 0.2rem;
+      }
+    }
+
+    & > span {
+      @include ellipsis(1);
+
+      display: inline-block;
+      width: 100%;
+      vertical-align: baseline;
+    }
+
+    & > span:not(:last-child) {
+      margin-right: 1.5rem;
+    }
+
+    .option-quantity {
+      display: inline-block;
+
+      & > span {
+        vertical-align: baseline;
+      }
+
+      @include breakpoint('pc') {
+        display: none;
+      }
+    }
+  }
+
+  .stepper {
+    margin-top: 1rem;
+  }
+
+  .quantity-wrap {
+    display: none;
+
+    @include breakpoint('pc') {
+      display: block;
+      flex-shrink: 0;
+      width: 22.22%;
+      padding: 0 1rem;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--gray-900-color);
+      text-align: center;
+
+      .gift-wrap & {
+        width: 25%;
+      }
+    }
+  }
+
+  .price {
+    @include ellipsis(1);
+
+    margin-top: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      padding: 0;
+      margin-top: 0;
+
+      .gift-wrap & {
+        width: 25%;
+      }
+    }
+  }
+
+  .price-original {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-500-color);
+    text-decoration: line-through;
+  }
+
+  .soldout {
+    text-decoration: none;
+  }
+
+  .price-discount {
+    margin-right: 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--red-color);
+  }
+
+  .price-num {
+    font-size: 1.4rem;
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .price-num-unit {
+    font-weight: 300;
+    vertical-align: baseline;
+  }
+
+  .price-current {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    width: 100%;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      align-items: center;
+      font-size: 1.4rem;
+
+      .gift-wrap & {
+        & > span {
+          margin: 0 auto;
+        }
+      }
+    }
+  }
+
+  .tooltip-wrap {
+    flex-shrink: 0;
+    margin-left: 0.6rem;
+  }
+
+  .tooltip-content {
+    display: block;
+  }
+
+  .tooltip-title {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  .tooltip-list {
+    display: block;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid var(--gray-400-color);
+  }
+
+  .tooltip-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 300;
+
+    &:not(:first-child) {
+      margin-top: 0.4rem;
+    }
+  }
+
+  .tooltip-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+
+  .tooltip-total-value {
+    font-weight: 500;
+  }
+
+  .point-wrap {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    word-break: break-all;
+
+    & > * {
+      flex-shrink: 0;
+    }
+
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      width: 22.22%;
+      padding: 0 1rem;
+
+      .gift-wrap & {
+        width: 25%;
+      }
+    }
+  }
+
+  .point-title {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      display: none;
+    }
+  }
+
+  .point-desc {
+    display: flex;
+    align-items: center;
+
+    @include breakpoint('pc') {
+      flex-direction: column;
+      width: 100%;
+      margin-left: 0;
+      text-align: center;
+    }
+  }
+
+  .point-num {
+    margin-left: 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      display: block;
+      margin-left: 0;
+    }
+
+    & > span {
+      margin-left: 0.3rem;
+      font-size: 1.2rem;
+      font-weight: 300;
+      vertical-align: baseline;
+
+      .gift-wrap & {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .img {
+    position: relative;
+    width: 9rem;
+    height: 9rem;
+
+    @include breakpoint('pc') {
+      width: 10rem;
+      height: 10rem;
+    }
+
+    & ~ div {
+      margin-top: 1rem;
+    }
+  }
+
+  .img-dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #0009;
+  }
+
+  .img-dim-icon {
+    font-size: 2.2rem;
+    color: #fff9;
+
+    @include breakpoint('pc') {
+      font-size: 3.8rem;
+    }
+  }
+
+  .gift-wrap {
+    margin-top: 3rem;
+    background-color: #f8f8f8;
+
+    .gift-title {
+      display: none;
+
+      @include breakpoint('pc') {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 8rem;
+        margin-right: 1.8rem;
+        font-size: 1.6rem;
+        color: var(--black-color);
+        text-align: center;
+      }
+    }
+
+    .reverse {
+      gap: 3rem;
+
+      @include breakpoint('pc') {
+        gap: unset;
+      }
+    }
+
+    .content {
+      .gift-title {
+        display: block;
+        margin-bottom: 1rem;
+        font-size: 1.6rem;
+
+        @include breakpoint('pc') {
+          display: none;
+        }
+      }
+    }
+
+    .title {
+      display: inline-block;
+    }
+
+    .tooltip-wrap {
+      display: inline-block;
+    }
+
+    .price {
+      margin-top: 0.5rem;
+
+      @include breakpoint('pc') {
+        width: 22.22%;
+        min-width: unset;
+        padding-left: 1rem;
+        margin-top: 0;
+
+        .gift-wrap & {
+          width: 25%;
+        }
+      }
+    }
+
+    .point-wrap {
+      @include breakpoint('pc') {
+        width: 22.22%;
+        min-width: unset;
+        padding: 0 1rem;
+
+        .gift-wrap & {
+          width: 25%;
+        }
+      }
+    }
+
+    .col {
+      margin-bottom: 0;
+      @include breakpoint('pc') {
+        flex: 1;
+      }
+    }
+
+    .point-num {
+      margin-left: 1rem;
+    }
+  }
+}

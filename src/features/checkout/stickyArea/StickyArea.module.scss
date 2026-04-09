@@ -1,0 +1,33 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .sticky-area {
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  }
+
+  .sticky-area-content {
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      width: calc(1000 / 1400 * 100%);
+      max-width: 100rem;
+    }
+  }
+
+  .sticky-area-target {
+    padding-top: 6rem;
+
+    @include breakpoint('pc') {
+      position: sticky;
+      top: 0;
+      flex-shrink: 0;
+      width: calc(320 / 1400 * 100%);
+      padding-top: 4rem;
+      margin-top: 0;
+      margin-left: 2rem;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .guide-wrap {
+    margin-top: 6rem;
+    margin-bottom: 2rem;
+    word-break: keep-all;
+  }
+
+  .guide-title {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .guide-list {
+    // padding-left: 1rem;
+    font-size: 1.2rem;
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+
+  .guide-list-item {
+    display: flex;
+    flex-direction: row;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+  }
+}

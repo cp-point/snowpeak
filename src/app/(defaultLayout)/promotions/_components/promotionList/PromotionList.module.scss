@@ -1,0 +1,36 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .promotion-list {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+
+    @include breakpoint('pc') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6rem 3.2rem;
+    }
+  }
+
+  .link {
+    position: relative;
+    display: block;
+  }
+
+  .image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 343 / 152;
+
+    @include breakpoint('pc') {
+      aspect-ratio: 684 / 302;
+    }
+  }
+
+  .tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 0;
+  }
+}

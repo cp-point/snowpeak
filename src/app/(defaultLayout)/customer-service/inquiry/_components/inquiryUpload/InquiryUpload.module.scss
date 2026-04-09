@@ -1,0 +1,100 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    width: 100%;
+  }
+
+  .image-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .image-item {
+    position: relative;
+    width: 5.4rem;
+    height: 5.4rem;
+    overflow: hidden;
+
+    @include breakpoint('pc') {
+      width: 6rem;
+      height: 6rem;
+    }
+  }
+
+  .image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .remove-button {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--white-color);
+
+    svg {
+      [data-name='circle'] {
+        fill: var(--gray-900-color);
+      }
+
+      [data-name='bar'] {
+        stroke: var(--white-color);
+      }
+    }
+  }
+
+  .add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.4rem;
+    height: 5.4rem;
+    cursor: pointer;
+    border: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      width: 6rem;
+      height: 6rem;
+    }
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem 0.8rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+    text-align: left;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+    }
+  }
+
+  .info-text {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+  }
+
+  .example-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .example-text {
+    font-size: 1.2rem;
+    text-decoration: underline;
+  }
+
+  .example-dialog {
+    max-height: 78rem;
+  }
+}

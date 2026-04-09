@@ -1,0 +1,52 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .title {
+    margin-bottom: 4rem;
+    font-size: 2.8rem;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 5rem;
+      font-size: 4rem;
+    }
+  }
+
+  .form {
+    margin-top: 5rem;
+  }
+
+  .gender-radio-group {
+    gap: 4rem;
+  }
+
+  .button-field {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    & > button {
+      flex-shrink: 0;
+      min-width: 10rem;
+      font-size: 1.4rem;
+      font-weight: 500;
+
+      @include breakpoint('pc') {
+        min-width: 13rem;
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  .address-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .navigation-box {
+    display: flex;
+    gap: 1rem;
+    margin-top: 5rem;
+  }
+}

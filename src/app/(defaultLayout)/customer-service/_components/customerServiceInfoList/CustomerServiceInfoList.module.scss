@@ -1,0 +1,111 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .table {
+    display: block;
+  }
+
+  .row {
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      display: grid;
+      grid-template-columns: repeat(var(--columns, 3), 1fr);
+      gap: 0 1rem;
+    }
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: flex-start;
+    padding: 1.4rem 0;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      padding: 1.6rem 0;
+    }
+  }
+
+  .label {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 100%;
+    font-weight: 400;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: center;
+      width: 17.2rem;
+      height: 100%;
+      padding: 0 1rem;
+      text-align: left;
+    }
+  }
+
+  .value {
+    flex: 1;
+    width: 100%;
+    font-weight: 300;
+    word-break: break-all;
+    overflow-wrap: break-word;
+
+    @include breakpoint('pc') {
+      height: 100%;
+    }
+  }
+
+  .item-with-sub {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+
+    > .label {
+      width: 11.8rem;
+      @include breakpoint('pc') {
+        width: 17.2rem;
+      }
+    }
+  }
+
+  .subList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .subItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+    }
+  }
+
+  .sub-label {
+    width: 20.6rem;
+    min-width: var(--label-width, 110px);
+    padding-left: 0;
+    font-weight: 400;
+    white-space: nowrap;
+    @include breakpoint('pc') {
+      font-weight: 300;
+    }
+  }
+
+  .sub-value {
+    flex: 1;
+    font-weight: 300;
+  }
+}

@@ -1,0 +1,8 @@
+@layer components {
+  .icon {
+    --icon-transition-duration: var(--ui-transition-duration);
+
+    display: inline-block;
+    transition: fill var(--icon-transition-duration);
+  }
+}

@@ -1,0 +1,48 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-header {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      padding-bottom: 2rem;
+      margin-top: 8rem;
+    }
+  }
+
+  .icon-button {
+    font-size: 1.6rem;
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+  }
+
+  .product-list {
+    width: 100%;
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 3.8rem;
+    }
+  }
+
+  .product-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+
+    @include breakpoint('pc') {
+      gap: 3.2rem;
+    }
+  }
+
+  .product {
+    width: calc((100% - 1.2rem) / 2);
+
+    @include breakpoint('pc') {
+      width: calc((100% - (3.2rem * 3)) / 4);
+    }
+  }
+}

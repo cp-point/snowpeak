@@ -1,0 +1,200 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .project-wrap {
+    max-width: 140rem;
+    margin: 9.4rem auto 0;
+
+    @include breakpoint('pc') {
+      margin: 20rem auto 0;
+    }
+  }
+
+  .content-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 6rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      margin-bottom: 18rem;
+    }
+  }
+
+  .content-title {
+    margin-bottom: 2rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1.5;
+    @include breakpoint('pc') {
+      margin-bottom: 0;
+      font-size: 3.4rem;
+      line-height: 1.8;
+    }
+
+    &.en {
+      font-family: 'AdobeGaramondPro', sans-serif;
+      @include breakpoint('pc') {
+        margin-top: -1.5rem;
+      }
+    }
+  }
+
+  .cont {
+    padding-top: 4rem;
+    border-top: 1px solid var(--gray-700-color);
+    @include breakpoint('pc') {
+      width: 100rem;
+      padding-top: 6rem;
+      margin-left: auto;
+    }
+
+    &.row {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      @include breakpoint('pc') {
+        justify-content: baseline;
+      }
+    }
+  }
+
+  .inner {
+    --project-inner-width: 90rem;
+
+    display: flex;
+    flex-direction: row;
+    gap: calc((100% - 37.5rem) / 2);
+    align-items: center;
+    justify-content: space-between;
+    max-width: 50rem;
+    margin: 0 auto;
+
+    @include breakpoint('pc') {
+      gap: 0;
+      justify-content: unset;
+      max-width: unset;
+      padding: 0 calc((100% - var(--project-inner-width)) / 2);
+    }
+  }
+
+  .hexagon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 15rem;
+    aspect-ratio: 330/370;
+
+    @include breakpoint('pc') {
+      min-width: unset;
+      max-width: 33rem;
+      height: 100%;
+    }
+  }
+
+  .hexagon-text {
+    position: relative;
+    z-index: 999;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 1.6rem;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      font-size: 2.4rem;
+    }
+  }
+
+  .icon-plus {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 3.1rem;
+    height: 3.1rem;
+    margin: 0 0.5rem;
+
+    &::after {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: inline-block;
+      width: 0.1rem;
+      height: 3.1rem;
+      content: '';
+      background-color: var(--black-color);
+      transform: translateX(-50%);
+    }
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: inline-block;
+      width: 0.1rem;
+      height: 3.1rem;
+      content: '';
+      background-color: var(--black-color);
+      transform: translate(-50%, -50%) rotate(270deg);
+    }
+
+    @include breakpoint('pc') {
+      width: 8rem;
+      height: 8rem;
+      margin: 0 8rem;
+      font-size: 2.4rem;
+
+      &::after {
+        height: 8rem;
+      }
+
+      &::before {
+        height: 8rem;
+      }
+    }
+  }
+
+  .hexagon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/img/fieldEvents/content-hexagon-pc.webp') no-repeat 50%
+      50%;
+    background-size: contain;
+  }
+
+  .text-wrap {
+    padding: 0 1rem;
+    margin-top: 8rem;
+
+    .title {
+      display: block;
+      margin-top: 5rem;
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 1.8rem;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      @include breakpoint('pc') {
+        font-size: 2.2rem;
+      }
+    }
+
+    .text {
+      display: block;
+      margin-top: 2rem;
+      font-size: 1.4rem;
+      font-weight: 300;
+
+      @include breakpoint('pc') {
+        margin-top: 1.8rem;
+        font-size: 1.8rem;
+        line-height: 1.8;
+      }
+    }
+  }
+}

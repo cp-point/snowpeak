@@ -1,0 +1,20 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .info-list {
+    li {
+      & > div {
+        & > div {
+          text-align: left !important;
+        }
+      }
+    }
+  }
+
+  .order-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+}

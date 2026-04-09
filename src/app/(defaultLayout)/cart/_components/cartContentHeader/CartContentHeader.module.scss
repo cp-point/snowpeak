@@ -1,0 +1,27 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .cart-content-header {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+
+    @include breakpoint('pc') {
+      margin-top: 5rem;
+    }
+  }
+
+  .left {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    button {
+      font-size: 1.2rem;
+      color: var(--gray-700-color);
+
+      @include breakpoint('pc') {
+        font-size: 1.4rem;
+      }
+    }
+  }
+}

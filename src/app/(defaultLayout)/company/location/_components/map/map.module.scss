@@ -1,0 +1,15 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .map-area {
+    --content-area: 100%;
+    --map-height: 64rem;
+
+    position: relative;
+    left: calc((var(--content-area) - 100vw) / 2);
+    width: 100vw;
+    height: var(--map-height);
+    text-align: center;
+    background-color: silver;
+  }
+}

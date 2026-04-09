@@ -1,0 +1,18 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .delivery-form {
+    margin-top: 4rem;
+  }
+
+  .select {
+    width: 100%;
+    @include breakpoint('pc') {
+      width: 34rem;
+    }
+  }
+
+  .text-field {
+    margin-top: 1rem;
+  }
+}

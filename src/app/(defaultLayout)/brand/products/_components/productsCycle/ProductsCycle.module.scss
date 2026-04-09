@@ -1,0 +1,384 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    --z-index-fixed-container: -1;
+    --z-index-dim: 0;
+    --z-index-flow-container: 1;
+    --z-index-sticky-container: 2;
+    --padding-mobile: 4rem;
+    --text-width: 70rem;
+  }
+
+  .fixed-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-fixed-container);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    pointer-events: none;
+
+    & > img {
+      object-fit: cover;
+      opacity: 0;
+    }
+  }
+
+  .dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-dim);
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 0.7);
+    opacity: 0;
+  }
+
+  .section-intro {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    margin-top: 10vh;
+  }
+
+  .intro-content01 {
+    position: relative;
+    z-index: var(--z-index-sticky-container);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .intro-content01-text01 {
+    width: var(--text-width);
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 300;
+    line-height: 6rem;
+    color: var(--white-color);
+    word-break: keep-all;
+    opacity: 0;
+  }
+
+  .intro-content01-text02 {
+    width: var(--text-width);
+    margin: 0 auto;
+    margin-top: 8rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 200;
+    line-height: 3.4rem;
+    color: var(--white-color);
+    word-break: keep-all;
+    opacity: 0;
+  }
+
+  .intro-content02 {
+    position: relative;
+    z-index: var(--z-index-sticky-container);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    word-break: keep-all;
+  }
+
+  .intro-content02-img-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 126.7rem;
+    aspect-ratio: 1267 / 937;
+    margin: 0 auto;
+
+    & > img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+
+  .section-headquarters {
+    padding: 23rem 0;
+    background-color: var(--white-color);
+  }
+
+  .headquarters-text01 {
+    width: var(--text-width);
+    max-width: 100%;
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3.8rem;
+    line-height: 6rem;
+    word-break: keep-all;
+  }
+
+  .headquarters-text02 {
+    width: var(--text-width);
+    margin: 8rem auto 0;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 200;
+    line-height: 3.4rem;
+    word-break: keep-all;
+  }
+
+  .headquarters-bg {
+    width: 100%;
+    height: 48rem;
+    margin-top: 20rem;
+    background: url('/img/brand/products/cycle/cycle-headquarters-1-pc.webp')
+      no-repeat center center / cover;
+    background-attachment: fixed;
+  }
+
+  .headquarters-text03 {
+    width: var(--text-width);
+    margin: 0 auto;
+    margin-top: 20rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 200;
+    line-height: 3.2rem;
+    color: var(--black-color);
+    word-break: keep-all;
+  }
+
+  .section-mind {
+    --flow-content-height: 189.8rem;
+
+    position: relative;
+  }
+
+  .mind-sticky-container {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-sticky-container);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0 var(--padding-mobile);
+
+    @include breakpoint('pc') {
+      position: relative;
+      top: unset;
+      padding: 0;
+    }
+  }
+
+  .mind-content {
+    width: var(--text-width);
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--white-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 3.4rem;
+    }
+  }
+
+  .mind-flow-container {
+    position: relative;
+    z-index: var(--z-index-flow-container);
+    width: 100%;
+    margin: 0 auto;
+
+    @include breakpoint('pc') {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      max-width: 192rem;
+      height: var(--flow-content-height);
+      transform: translateX(-50%);
+    }
+  }
+
+  .mind-content-text01 {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 300;
+    line-height: 6rem;
+    color: var(--white-color);
+    word-break: keep-all;
+  }
+
+  .mind-content-text02 {
+    margin-top: 8rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 200;
+    line-height: 3.4rem;
+    color: var(--white-color);
+    word-break: keep-all;
+  }
+
+  .mind-flow-img01 {
+    position: absolute;
+    top: 0;
+    right: clamp(4rem, calc(34.8rem / 192rem * 100vw), 35.8rem);
+    width: 35.8rem;
+    height: 36.1rem;
+    object-fit: cover;
+  }
+
+  .mind-flow-img02 {
+    position: absolute;
+    top: 59.8rem;
+    left: clamp(7.5rem, calc(24.7rem / 192rem * 100vw), 24.7rem);
+    width: 47.7rem;
+    height: 33.5rem;
+    object-fit: cover;
+  }
+
+  .mind-flow-img03 {
+    position: absolute;
+    top: 106.5rem;
+    right: calc(4rem / 37.5rem * 100vw);
+    right: clamp(4rem, calc(47rem / 192rem * 100vw), 47rem);
+    width: 42.5rem;
+    height: 40rem;
+    object-fit: cover;
+  }
+
+  .mind-flow-img04 {
+    position: absolute;
+    top: 153.7rem;
+    left: 0;
+    width: 35.8rem;
+    height: 36.1rem;
+    object-fit: cover;
+  }
+
+  .section-space {
+    padding: 26rem 0 24rem;
+    background-color: var(--white-color);
+  }
+
+  .space-content {
+    width: var(--text-width);
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 200;
+    line-height: 3.2rem;
+  }
+
+  .space-img-box {
+    position: relative;
+    width: var(--text-width);
+    aspect-ratio: 700 / 800;
+    margin: 0 auto;
+    margin-top: 12rem;
+    overflow: hidden;
+
+    & > img {
+      object-fit: cover;
+    }
+  }
+
+  .section-highlight {
+    position: relative;
+    height: 250vh;
+    height: 250dvh;
+    padding-top: 100vh;
+    padding-top: 100dvh;
+
+    @include breakpoint('pc') {
+      height: auto;
+      padding-top: 0;
+    }
+
+    .highlight-sticky-container {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-index-sticky-container);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding: 0 var(--padding-mobile);
+
+      @include breakpoint('pc') {
+        position: relative;
+        top: unset;
+        padding: 0;
+      }
+    }
+
+    .highlight-sticky-content {
+      width: var(--text-width);
+      margin: 0 auto;
+    }
+
+    .highlight-sticky-content-title {
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 3.6rem;
+      color: var(--white-color);
+      word-break: keep-all;
+
+      @include breakpoint('pc') {
+        font-size: 3.8rem;
+        line-height: 6rem;
+      }
+    }
+
+    .highlight-sticky-content-text {
+      margin-top: 4rem;
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 200;
+      line-height: 2.4rem;
+      color: var(--white-color);
+      word-break: keep-all;
+
+      @include breakpoint('pc') {
+        margin-top: 9rem;
+        font-size: 1.8rem;
+        font-weight: 300;
+        line-height: 3.4rem;
+      }
+    }
+  }
+
+  .highlight-sticky-content-text02 {
+    margin-top: 4rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 2.4rem;
+    color: var(--white-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+      line-height: 3.4rem;
+    }
+  }
+
+  .highlight-sticky-content-btn {
+    width: 30rem;
+    margin-top: 8rem;
+  }
+}

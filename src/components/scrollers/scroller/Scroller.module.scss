@@ -1,0 +1,11 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .scroller {
+    width: 100%;
+  }
+
+  .slide {
+    width: auto;
+  }
+}

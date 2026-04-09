@@ -1,0 +1,90 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .faq {
+    padding: 0 var(--main-padding-inline);
+    margin: 0 auto;
+    @include breakpoint('pc') {
+      max-width: calc(140rem + var(--main-padding-inline) * 2);
+    }
+  }
+
+  .faqTabs {
+    @include breakpoint('pc') {
+      margin-top: -1rem;
+    }
+  }
+
+  .faq-content {
+    padding-right: 0;
+  }
+
+  .type {
+    margin-right: 1.4rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    text-align: center;
+    @include breakpoint('pc') {
+      width: 5rem;
+      margin-right: 0.6rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .question {
+    font-size: 1.4rem;
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .content {
+    display: flex;
+    align-items: flex-start;
+    @include breakpoint('pc') {
+      margin-left: -0.9rem;
+    }
+  }
+
+  .answer {
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 1.54;
+    color: var(--gray-900-color);
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+      line-height: 1.75;
+    }
+  }
+
+  .contact {
+    margin-top: 4rem;
+  }
+
+  .contact-title {
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 2;
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+      line-height: 1.75;
+    }
+  }
+
+  .contact-button {
+    max-width: 20rem;
+    margin-top: 1.4rem;
+    @include breakpoint('pc') {
+      max-width: 23.5rem;
+      margin-top: 2rem;
+    }
+  }
+
+  .contact-icon {
+    margin-left: 0.8rem;
+    @include breakpoint('pc') {
+      margin-left: 0.8rem;
+    }
+  }
+}

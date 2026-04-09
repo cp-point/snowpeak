@@ -1,0 +1,40 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .list-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 2.4rem;
+      padding: 2rem 1rem;
+      margin-bottom: 3rem;
+    }
+  }
+
+  .list-info-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .info-title {
+    margin-right: 0.8rem;
+    font-weight: 300;
+  }
+
+  .order-date,
+  .btn-order-num {
+    font-weight: 400;
+  }
+
+  .btn-order-num {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+}

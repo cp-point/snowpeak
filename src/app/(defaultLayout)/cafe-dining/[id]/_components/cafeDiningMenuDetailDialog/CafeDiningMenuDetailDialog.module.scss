@@ -1,0 +1,28 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .dialog-content {
+    @include breakpoint('pc') {
+      height: 100%;
+      max-height: 74rem;
+    }
+  }
+
+  .title {
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--black-color);
+  }
+
+  .image {
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+  }
+}

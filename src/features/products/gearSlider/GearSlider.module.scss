@@ -1,0 +1,34 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .slide {
+    position: relative;
+    aspect-ratio: 343 / 200;
+
+    @include breakpoint('pc') {
+      aspect-ratio: 800 / 466;
+    }
+  }
+
+  .img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .icon-button {
+    font-size: 2rem;
+  }
+
+  .product-scroller {
+    width: calc(100% + var(--main-padding-inline));
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,108 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .tabs {
+    --tabs-list-border-color: var(--black-color);
+    --tabs-list-border-width: 0.1rem;
+    --tabs-list-gap: 2.4rem;
+    --tabs-trigger-flex: none;
+    --tabs-trigger-font-size: 1.4rem;
+    --tabs-trigger-height: 6rem;
+    --tabs-trigger-padding: 0 0;
+    --tabs-trigger-bg-color: var(--white-color);
+    --tabs-trigger-font-color: var(--gray-700-color);
+    --tabs-trigger-font-weight: 300;
+    --tabs-trigger-border-width: 0.3rem;
+    --tabs-trigger-border-color: transparent;
+
+    width: 100%;
+
+    @include breakpoint('pc') {
+      --tabs-trigger-font-size: 1.6rem;
+      --tabs-trigger-height: 7rem;
+    }
+  }
+
+  .list {
+    display: flex;
+    gap: var(--tabs-list-gap);
+    border-bottom: var(--tabs-list-border-width) solid
+      var(--tabs-list-border-color);
+  }
+
+  .trigger {
+    position: relative;
+    display: flex;
+    flex: var(--tabs-trigger-flex);
+    align-items: center;
+    justify-content: center;
+    height: var(--tabs-trigger-height);
+    padding: var(--tabs-trigger-padding);
+    font-size: var(--tabs-trigger-font-size);
+    font-weight: var(--tabs-trigger-font-weight);
+    color: var(--tabs-trigger-font-color);
+    background-color: var(--tabs-trigger-bg-color);
+    transition: all var(--ui-transition-duration);
+
+    &::after {
+      position: absolute;
+      bottom: -0.1rem;
+      left: 0;
+      width: 100%;
+      height: var(--tabs-trigger-border-width);
+      content: '';
+      background-color: var(--tabs-trigger-border-color);
+    }
+
+    &:hover {
+      --tabs-trigger-font-color: var(--black-color);
+      --tabs-trigger-font-weight: 500;
+    }
+
+    &[data-state='active'] {
+      --tabs-trigger-border-color: var(--black-color);
+      --tabs-trigger-font-color: var(--black-color);
+      --tabs-trigger-font-weight: 500;
+
+      color: #0f172a;
+    }
+
+    &[data-disabled] {
+      --tabs-trigger-font-color: var(--gray-400-color);
+      --tabs-trigger-border-width: 0.1rem;
+      --tabs-trigger-border-color: var(--gray-300-color);
+
+      cursor: not-allowed;
+
+      &:hover {
+        --tabs-trigger-font-weight: 300;
+      }
+    }
+  }
+
+  .content {
+    // flex-grow: 1;
+    // padding: 2.4rem 0;
+    // outline: none;
+
+    &[data-state='inactive'] {
+      display: none;
+    }
+  }
+
+  .is-full-width {
+    --tabs-list-border-color: var(--gray-400-color);
+    --tabs-list-gap: 0;
+    --tabs-trigger-flex: 1;
+    --tabs-trigger-padding: 0 0.2rem;
+    --tabs-trigger-border-width: 0.1rem;
+
+    .trigger {
+      &[data-disabled] {
+        --tabs-trigger-border-color: var(--gray-400-color);
+        --tabs-trigger-bg-color: var(--gray-200-color);
+        --tabs-trigger-font-color: var(--gray-500-color);
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .tabs {
+    width: 100%;
+  }
+
+  .list {
+    display: flex;
+  }
+
+  .trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4.8rem;
+    padding: 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    background-color: var(--white-color);
+    border: 1px solid var(--gray-400-color);
+    border-left: 0;
+    transition: all var(--ui-transition-duration);
+
+    &:first-child {
+      width: calc(141 / 345 * 100%);
+      border-left: 1px solid var(--gray-400-color);
+
+      @include breakpoint('pc') {
+        width: 17.3rem;
+      }
+    }
+
+    &:nth-child(2) {
+      width: calc(102 / 345 * 100%);
+
+      @include breakpoint('pc') {
+        width: 17.3rem;
+      }
+    }
+
+    &:nth-child(3) {
+      width: calc(102 / 345 * 100%);
+
+      @include breakpoint('pc') {
+        width: 17.3rem;
+      }
+    }
+
+    @include breakpoint('pc') {
+      height: 5.2rem;
+    }
+
+    &::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0.2rem;
+      content: '';
+      background-color: transparent;
+    }
+
+    &:hover {
+      font-weight: 500;
+      color: var(--black-color);
+    }
+
+    &[data-state='active'] {
+      font-weight: 500;
+      color: var(--black-color);
+      border-top: 0;
+      border-bottom: 0;
+
+      &::after {
+        background-color: var(--black-color);
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--gray-400-color);
+      cursor: not-allowed;
+
+      &::after {
+        height: 0.1rem;
+        background-color: var(--gray-300-color);
+      }
+
+      &:hover {
+        font-weight: 300;
+      }
+    }
+  }
+
+  .content {
+    margin-top: -1px;
+    border: 1px solid var(--gray-400-color);
+
+    &[data-state='inactive'] {
+      display: none;
+    }
+  }
+
+  .select-product {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem 0;
+    max-height: 38.7rem;
+    padding-top: 3.3rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      min-height: 19rem;
+      max-height: 19rem;
+      padding-top: 2.4rem;
+    }
+  }
+
+  .select-side {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 0 1.9rem;
+    overflow-y: auto;
+
+    @include breakpoint('pc') {
+      flex: 0 2 34.5rem;
+      padding: 0 2.2rem 2.4rem 3.2rem;
+    }
+  }
+
+  .select-list {
+    padding: 0 2rem;
+    padding-bottom: 3.3rem;
+    overflow-y: auto;
+
+    @include breakpoint('pc') {
+      flex: 0 1 47.3rem;
+      padding-bottom: 2.4rem;
+      padding-left: 3rem;
+      border-left: 1px solid var(--gray-400-color);
+    }
+  }
+
+  .search-idle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 1.4rem;
+    color: var(--gray-500-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .search-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+
+    & > svg {
+      margin-bottom: 0;
+      font-size: 4rem;
+    }
+
+    & > p {
+      font-size: 1.4rem;
+      color: var(--gray-500-color);
+
+      @include breakpoint('pc') {
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  .purchase-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5rem 0;
+
+    & > svg {
+      margin-bottom: 0;
+      font-size: 4rem;
+    }
+
+    & > p {
+      font-size: 1.4rem;
+      color: var(--gray-500-color);
+
+      @include breakpoint('pc') {
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  .radio-group {
+    gap: 1.4rem 2.4rem;
+
+    small {
+      font-size: 1.4rem;
+      font-weight: 300;
+      vertical-align: baseline;
+    }
+  }
+
+  .product-input {
+    padding: 2.2rem 1.9rem;
+
+    @include breakpoint('pc') {
+      padding: 2.9rem 3.2rem;
+    }
+  }
+}

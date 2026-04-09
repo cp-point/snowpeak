@@ -1,0 +1,122 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .horizontal-form {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+    }
+  }
+
+  .text-heading {
+    margin-top: 3rem;
+    margin-bottom: -1rem;
+    font-size: 1.4rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .input-sppt {
+    display: block;
+  }
+
+  .input-sppt-field {
+    position: relative;
+    display: block;
+    width: 100%;
+
+    @include breakpoint('pc') {
+      display: inline-block;
+      width: 33rem;
+    }
+  }
+
+  .input-sppt-field-input {
+    width: 100%;
+    padding-right: 7rem;
+  }
+
+  .input-sppt-field-unit {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    font-size: 1.6rem;
+    font-weight: 300;
+    translate: 0 -50%;
+  }
+
+  .input-sppt-info {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1rem;
+
+    @include breakpoint('pc') {
+      display: inline-flex;
+      margin-top: 0;
+      margin-left: 3rem;
+    }
+  }
+
+  .input-sppt-info-text {
+    font-size: 1.4rem;
+    font-weight: 300;
+    vertical-align: baseline;
+    color: var(--gray-900-color);
+  }
+
+  .input-sppt-info-text-value {
+    margin-left: 0.4rem;
+    font-weight: 500;
+    vertical-align: baseline;
+  }
+
+  .input-sppt-info-text-unit {
+    margin-left: 0.2rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .input-coupon {
+  }
+
+  .input-coupon-select {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 33rem;
+    }
+  }
+
+  .input-coupon-info {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+
+    @include breakpoint('pc') {
+      display: inline-flex;
+      margin-top: 0;
+      margin-left: 3rem;
+    }
+  }
+
+  .input-coupon-info-text {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+  }
+
+  .input-coupon-info-text-value {
+    margin-right: 0.2rem;
+    margin-left: 0.4rem;
+    font-weight: 500;
+    vertical-align: baseline;
+  }
+
+  .input-coupon-info-checkbox {
+  }
+}

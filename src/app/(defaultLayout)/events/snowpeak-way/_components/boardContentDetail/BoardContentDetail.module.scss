@@ -1,0 +1,321 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .top-img {
+    position: relative;
+
+    .img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .about-wrap {
+    width: 100%;
+    padding: 5.2rem 3.7rem;
+    background-color: rgb(126 141 102 / 0.1);
+    @include breakpoint('pc') {
+      padding: 11rem 15rem 16rem;
+    }
+
+    .text-wrap {
+      margin-bottom: 5rem;
+      text-align: center;
+
+      @include breakpoint('pc') {
+        margin-bottom: 7.5rem;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .about-sub {
+    display: block;
+    margin-bottom: 2rem;
+    font-size: 1.6rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      margin-bottom: 3rem;
+      font-size: 3rem;
+    }
+  }
+
+  .about-title {
+    display: block;
+    margin-bottom: 2rem;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 4.4rem;
+    letter-spacing: -0.02rem;
+
+    @include breakpoint('pc') {
+      margin-bottom: 4rem;
+      font-size: 8rem;
+      line-height: 1.1;
+      letter-spacing: -0.1rem;
+    }
+  }
+
+  .about-text {
+    display: block;
+    margin-bottom: 4rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      margin-bottom: 4.5rem;
+      font-size: 2rem;
+      line-height: 1.7;
+    }
+  }
+
+  .about-link {
+    display: block;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.6rem;
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+  }
+
+  .map-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 6.1rem 2.8rem;
+    color: var(--white-color);
+    text-align: center;
+
+    @include breakpoint('pc') {
+      height: 173.2rem;
+      padding: 10.7rem 11rem;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .img-map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: url('/img/events/snowpeak-way-location-bg.webp') no-repeat
+      center center / cover;
+
+    @include breakpoint('pc') {
+      background: url('/img/events/snowpeak-way-location-bg-pc.webp') no-repeat
+        center center / cover;
+    }
+  }
+
+  .map-title {
+    display: block;
+    margin-bottom: 1.4rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      font-size: 4rem;
+    }
+  }
+
+  .map-text {
+    display: block;
+    margin-bottom: 4.9rem;
+    font-size: 1.6rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+  }
+
+  .box-wrap {
+    display: flex;
+    flex-flow: column wrap;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 6rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      flex-flow: row wrap;
+      margin-top: 5.5rem;
+    }
+  }
+
+  .box {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 2.9rem 1rem;
+    background-color: var(--white-color);
+
+    @include breakpoint('pc') {
+      width: calc((100% / 2) - 1rem);
+      padding: 3.6rem 4.5rem 3rem;
+    }
+
+    .sub {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-size: 1.4rem;
+      @include breakpoint('pc') {
+        font-size: 1.6rem;
+      }
+    }
+
+    .title {
+      display: block;
+      margin-bottom: 2.1rem;
+      font-size: 1.8rem;
+      @include breakpoint('pc') {
+        font-size: 2.2rem;
+      }
+    }
+
+    .text {
+      display: block;
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+      @include breakpoint('pc') {
+        font-size: 1.4rem;
+      }
+    }
+  }
+
+  .ongoing-wrapper {
+    margin-top: 6rem;
+
+    @include breakpoint('pc') {
+      margin-top: 11rem;
+    }
+  }
+
+  .ongoing-title {
+    margin-bottom: 3.6rem;
+    font-family: 'notoserifkr', sans-serif;
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 6rem;
+      font-size: 4rem;
+    }
+  }
+
+  .faq-wrap {
+    margin-top: 6rem;
+
+    @include breakpoint('pc') {
+      margin-top: 18rem;
+    }
+  }
+
+  .faq-title {
+    margin-bottom: 4rem;
+    font-family: 'notoserifkr', sans-serif;
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 9.5rem;
+      font-size: 4rem;
+    }
+  }
+
+  .faq-accordion {
+    border-top: 1px solid var(--gray-400-color);
+  }
+
+  .question-title {
+    flex-shrink: 0;
+    font-weight: 400;
+    letter-spacing: -0.1rem;
+
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+  }
+
+  .question-mark {
+    padding-left: 1.3rem;
+    margin-right: 1.5rem;
+    font-family: 'ADOBEGARAMONDPRO', sans-serif;
+  }
+
+  .accordion-text {
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+    align-items: baseline;
+    padding-top: 0.8rem;
+    padding-bottom: 0.5rem;
+
+    span {
+      font-family: 'ADOBEGARAMONDPRO', sans-serif;
+    }
+  }
+
+  .answer-text {
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .answer-mark {
+    position: relative;
+    top: -0.5rem;
+    padding-left: 1.5rem;
+
+    @include breakpoint('pc') {
+      padding-left: 1rem;
+    }
+  }
+
+  .sponsor-wrap {
+    margin-top: 6rem;
+    margin-bottom: 5rem;
+
+    @include breakpoint('pc') {
+      margin-top: 10rem;
+      margin-bottom: 10.5rem;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 66.4rem;
+      height: auto;
+      margin: 0 auto;
+
+      @include breakpoint('pc') {
+        max-width: 100rem;
+      }
+    }
+  }
+
+  .sponsor-title {
+    margin-bottom: 1.5rem;
+    font-family: 'notoserifkr', sans-serif;
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 3.8rem;
+      font-size: 4rem;
+    }
+  }
+}

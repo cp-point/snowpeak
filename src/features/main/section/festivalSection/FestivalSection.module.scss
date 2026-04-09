@@ -1,0 +1,249 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  @keyframes slideLoopX {
+    0% {
+      transform: translateX(-1.4rem);
+    }
+
+    50% {
+      transform: translateX(1rem);
+    }
+
+    60% {
+      transform: translateX(1rem);
+    }
+
+    100% {
+      transform: translateX(-1.4rem);
+    }
+  }
+
+  .festival-section {
+    --section-title-font-size-mo: 4rem;
+    --section-title-font-family: 'AdobeGaramondPro', sans-serif;
+
+    position: relative;
+    z-index: 7;
+    padding: 0 0 0 3.6rem;
+    margin-top: 9rem;
+    overflow: hidden;
+    background-color: var(--white-color);
+    @include breakpoint('pc') {
+      height: 100vh;
+      padding: 0 var(--main-padding-inline);
+      margin-top: 0;
+    }
+  }
+
+  .section-title {
+    margin-bottom: 5rem;
+    font-family: var(--section-title-font-family);
+    font-size: var(--section-title-font-size-mo);
+    line-height: 1.2;
+    @include breakpoint('pc') {
+      display: none;
+    }
+  }
+
+  .inner {
+    padding: 2rem 0;
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: center;
+      max-width: 160rem;
+      height: 100vh;
+      padding: 0;
+      margin: 0 auto;
+      overflow-x: visible;
+    }
+  }
+
+  .image-area {
+    position: relative;
+    display: flex;
+    overflow: scroll hidden;
+
+    @include breakpoint('pc') {
+      display: flex;
+      width: max-content;
+      overflow: visible;
+    }
+  }
+
+  .sub {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+
+    @include breakpoint('pc') {
+      padding-right: 30rem;
+    }
+  }
+
+  .panel {
+    flex-shrink: 0;
+  }
+
+  .icon {
+    position: absolute;
+    right: 1.4rem;
+    bottom: -0.3rem;
+    z-index: 10;
+    animation: slideLoopX 2s ease-out infinite;
+    @include breakpoint('pc') {
+      display: none;
+      animation: none;
+    }
+  }
+
+  .main {
+    flex-shrink: 0;
+    width: 100%;
+    padding-right: 3.6rem;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    @include breakpoint('pc') {
+      width: 60.9rem;
+      padding-right: 0;
+    }
+  }
+
+  .wrap {
+    z-index: 10;
+    width: 24rem;
+    height: auto;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    margin-right: 8.5rem;
+
+    &[data-index='1'] {
+      margin-left: 7.5rem;
+    }
+
+    &[data-index='2'] {
+      margin-bottom: auto;
+    }
+
+    &[data-index='4'] {
+      margin-bottom: auto;
+    }
+
+    &[data-index='6'] {
+      margin-top: 3.5rem;
+      margin-bottom: auto;
+    }
+
+    &[data-index='8'] {
+      margin-top: 6.5rem;
+      margin-bottom: auto;
+    }
+    @include breakpoint('pc') {
+      margin-right: 18rem;
+
+      &[data-index='1'] {
+        margin-bottom: 7rem;
+        margin-left: 13rem;
+      }
+
+      &[data-index='2'] {
+        margin-top: 8rem;
+        margin-bottom: auto;
+      }
+
+      &[data-index='3'] {
+        margin-bottom: 1rem;
+      }
+
+      &[data-index='4'] {
+        margin-top: 12rem;
+        margin-bottom: auto;
+      }
+
+      &[data-index='5'] {
+        margin-bottom: 8rem;
+      }
+
+      &[data-index='6'] {
+        margin-top: 16rem;
+        margin-bottom: auto;
+      }
+
+      &[data-index='7'] {
+        margin-bottom: 2rem;
+      }
+
+      &[data-index='8'] {
+        margin-top: 16rem;
+        margin-bottom: auto;
+      }
+    }
+  }
+
+  .text-area {
+    z-index: 10;
+    padding-right: 2rem;
+    margin-top: 3rem;
+    text-align: right;
+    @include breakpoint('pc') {
+      position: absolute;
+      top: 50%;
+      left: 66.5%;
+      padding-right: 0;
+      margin-top: 0;
+      line-height: 1.2;
+      color: var(--white-color);
+      text-align: right;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .title {
+    display: none;
+    @include breakpoint('pc') {
+      display: block;
+      font-family: var(--section-title-font-family);
+      font-size: 6.8rem;
+    }
+  }
+
+  .headline {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3rem;
+    font-weight: 600;
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+      font-size: 5.4rem;
+      font-weight: 300;
+    }
+  }
+
+  .description {
+    margin-top: 1.6rem;
+    font-weight: 300;
+    white-space: nowrap;
+    @include breakpoint('pc') {
+      margin-top: 3.2rem;
+      font-size: 1.8rem;
+      line-height: 1.56;
+    }
+  }
+
+  .swipe-indicator {
+    position: absolute;
+    right: 1.6rem;
+    bottom: -0.6rem;
+    animation: slideLoopX 2s ease-in-out infinite;
+  }
+}

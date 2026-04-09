@@ -1,0 +1,84 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .indicator {
+    --indicator-z-index: 8;
+
+    position: fixed;
+    top: 50%;
+    left: 0;
+    z-index: var(--indicator-z-index);
+    display: none;
+    flex-direction: column;
+    transform: translateY(-50%);
+    @include breakpoint('pc') {
+      display: flex;
+    }
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    height: 2.4rem;
+
+    &.is-active {
+      .dot {
+        opacity: 0;
+      }
+    }
+
+    &.is-white {
+      .dot::after {
+        background-color: var(--white-color);
+      }
+
+      .label {
+        color: var(--white-color);
+      }
+    }
+  }
+
+  .dot {
+    position: relative;
+    width: 4rem;
+    transition: opacity 0.2s ease;
+
+    &::after {
+      position: absolute;
+      left: 50%;
+      width: 0.2rem;
+      height: 0.2rem;
+      content: '';
+      background-color: var(--black-color);
+      transform: translateX(-50%);
+      transition: background-color 0.3s;
+    }
+  }
+
+  .label {
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 1.4rem;
+    transition: opacity 0.4s;
+  }
+
+  .active-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+
+    .dot::after {
+      width: 100%;
+      height: 0.1rem;
+      background-color: var(--black-color);
+    }
+
+    .label {
+      white-space: nowrap;
+    }
+  }
+}

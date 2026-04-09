@@ -1,0 +1,33 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .product-detail-content {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-left: calc(var(--main-padding-inline) * -1);
+
+    @include breakpoint('pc') {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  .tab-content {
+    padding: 2rem 1.6rem;
+
+    @include breakpoint('pc') {
+      padding: 4rem 0;
+    }
+  }
+
+  .tab-content-2 {
+    @include breakpoint('pc') {
+      padding: 4rem 2rem;
+    }
+  }
+
+  .tab-content-3 {
+    @include breakpoint('pc') {
+      padding: 4rem 2rem;
+    }
+  }
+}

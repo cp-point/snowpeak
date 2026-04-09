@@ -1,0 +1,126 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .radio {
+    --radio-font-color: var(--black-color);
+    --radio-font-size: var(--input-medium-font-size);
+    --radio-icon-size: var(--radio-font-size);
+    --radio-icon-circle-color: var(--gray-300-color);
+    --radio-icon-bg-color: var(--white-color);
+    --radio-icon-border-color: var(--gray-500-color);
+    --radio-line-height: 1.3;
+    --radio-height: calc(var(--radio-font-size) * var(--radio-line-height));
+    --radio-gap: 0.6rem;
+    --radio-transition-duration: var(--ui-transition-duration);
+
+    position: relative;
+    display: inline-block;
+    padding-left: calc(var(--radio-icon-size) + var(--radio-gap));
+    font-size: var(--radio-font-size);
+    font-weight: var(--input-font-weight);
+    line-height: var(--radio-line-height);
+    vertical-align: middle;
+    color: var(--radio-font-color);
+
+    &:has(:checked) {
+      --radio-icon-circle-color: var(--white-color);
+      --radio-icon-bg-color: var(--black-color);
+      --radio-icon-border-color: var(--black-color);
+    }
+
+    &:has([aria-readonly='true']) {
+      --radio-icon-circle-color: var(--white-color);
+      --radio-icon-bg-color: var(--gray-400-color);
+      --radio-icon-border-color: var(--gray-400-color);
+
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    &:has(:disabled) {
+      --radio-font-color: var(--gray-500-color);
+      --radio-icon-circle-color: var(--white-color);
+      --radio-icon-bg-color: var(--gray-400-color);
+      --radio-icon-border-color: var(--gray-400-color);
+
+      cursor: not-allowed;
+    }
+
+    &:has(:checked[aria-readonly='true']) {
+      --radio-icon-circle-color: var(--gray-300-color);
+      --radio-icon-bg-color: var(--gray-500-color);
+      --radio-icon-border-color: var(--gray-500-color);
+    }
+
+    &:has(:checked:disabled) {
+      --radio-icon-circle-color: var(--gray-300-color);
+      --radio-icon-bg-color: var(--gray-500-color);
+      --radio-icon-border-color: var(--gray-500-color);
+    }
+  }
+
+  .input {
+    @include hide;
+  }
+
+  .img {
+    position: absolute;
+    top: calc(var(--radio-height) / 2);
+    left: 0;
+    font-size: 0;
+    transform: translateY(-50%);
+
+    .input:focus-visible ~ & {
+      @include focus-blur;
+    }
+  }
+
+  .icon {
+    font-size: var(--radio-icon-size);
+
+    & > g {
+      fill: var(--radio-icon-bg-color);
+      stroke: var(--radio-icon-border-color);
+      transition: all var(--ui-transition-duration);
+    }
+
+    & > circle {
+      fill: var(--radio-icon-circle-color);
+      transition: all var(--ui-transition-duration);
+    }
+  }
+
+  .text {
+    display: inline-block;
+    min-height: var(--checkbox-height);
+    padding-left: calc(var(--radio-img-width) + var(--radio-gap));
+    vertical-align: top;
+    transition: color var(--radio-transition-duration);
+  }
+
+  .small {
+    --radio-font-size: var(--input-small-font-size);
+  }
+
+  .large {
+    --radio-font-size: var(--input-large-font-size);
+  }
+
+  .is-valid {
+    --radio-icon-border-color: var(--input-valid-color);
+
+    &:has(:checked) {
+      --radio-icon-bg-color: var(--input-valid-color);
+      --radio-icon-border-color: var(--input-valid-color);
+    }
+  }
+
+  .is-invalid {
+    --radio-icon-border-color: var(--input-invalid-color);
+
+    &:has(:checked) {
+      --radio-icon-bg-color: var(--input-invalid-color);
+      --radio-icon-border-color: var(--input-invalid-color);
+    }
+  }
+}

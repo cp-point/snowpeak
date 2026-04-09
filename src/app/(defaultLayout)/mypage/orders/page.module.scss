@@ -1,0 +1,96 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-wrap {
+    --online-font-size-30: 3rem;
+    --online-font-size-12: 1.2rem;
+    --online-font-size-14: 1.4rem;
+
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 0;
+    }
+  }
+
+  .table-wrapper {
+    & > .row {
+      margin-bottom: 6rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .tabs-list {
+    button {
+      font-size: 1.4rem;
+      @include breakpoint('pc') {
+        font-size: 2rem;
+      }
+    }
+  }
+
+  .table-list-row {
+    border-bottom: 1px solid var(--black-color);
+  }
+
+  .heading {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-size: 2.2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 5rem;
+      margin-bottom: 2rem;
+      font-size: 3rem;
+    }
+  }
+
+  .range-desc {
+    margin-top: 1rem;
+    font-size: var(--online-font-size-12);
+    font-weight: 300;
+    line-height: 1.8;
+
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+      font-size: var(--online-font-size-14);
+    }
+  }
+
+  .table-header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+
+    .right {
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+      margin-left: auto;
+
+      @include breakpoint('pc') {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .more-button {
+    margin: 6rem auto 0;
+  }
+
+  .guide-link {
+    font-weight: 400;
+    vertical-align: baseline;
+    color: var(--blue-color);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .tabs-list {
+    & > * {
+      font-size: 2rem;
+    }
+  }
+}

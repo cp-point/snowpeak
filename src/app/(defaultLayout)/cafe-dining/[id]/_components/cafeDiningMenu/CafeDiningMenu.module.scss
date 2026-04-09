@@ -1,0 +1,26 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .cafe-dining-menu {
+    margin-top: 4rem;
+  }
+
+  .content-header {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      padding-bottom: 2rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin: 4rem auto 0;
+
+    @include breakpoint('pc') {
+      margin-top: 7rem;
+    }
+  }
+}

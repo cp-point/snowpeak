@@ -1,0 +1,19 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .notice-events {
+    padding: 0 var(--main-padding-inline);
+    margin: 0 auto;
+    @include breakpoint('pc') {
+      max-width: calc(140rem + var(--main-padding-inline) * 2);
+    }
+  }
+
+  .pagination {
+    margin-top: 3rem;
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+}

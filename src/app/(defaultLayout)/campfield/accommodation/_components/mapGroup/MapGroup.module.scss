@@ -1,0 +1,78 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .map-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 3rem;
+
+    @include breakpoint(pc) {
+      flex-direction: row;
+      gap: 4rem;
+    }
+  }
+
+  .legend {
+    @include breakpoint(pc) {
+      width: 50rem;
+      max-height: 61.8rem;
+      padding-top: 0.2rem;
+      overflow-y: auto;
+    }
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    &:not(:first-child) {
+      margin-top: 2.4rem;
+    }
+
+    @include breakpoint(pc) {
+      gap: 2.4rem;
+
+      &:not(:first-child) {
+        margin-top: 4.8rem;
+      }
+    }
+
+    li {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+  }
+
+  .bullet-number {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white-color);
+    background-color: var(--black-color);
+    border-radius: 50%;
+  }
+
+  .bullet-icon {
+    font-size: 0;
+
+    svg {
+      font-size: 2.4rem;
+      color: var(--white-color);
+    }
+  }
+
+  .bullet-text {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+}

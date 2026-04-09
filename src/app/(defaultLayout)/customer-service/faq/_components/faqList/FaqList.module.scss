@@ -1,0 +1,76 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    --category-width-pc: 15rem;
+    --category-gap-pc: 2.8rem;
+  }
+
+  .type {
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 2.7rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      align-self: center;
+      width: 4.8rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .question-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: var(--category-gap-pc);
+    }
+  }
+
+  .category {
+    font-size: 1.3rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      width: 15rem;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+  }
+
+  .question {
+    font-size: 1.4rem;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .inner {
+    padding: 2rem 1.1rem;
+  }
+
+  .content {
+    display: flex;
+
+    @include breakpoint('pc') {
+      gap: calc(var(--category-width-pc) + var(--category-gap-pc));
+      margin-left: -0.9rem;
+    }
+  }
+
+  .answer {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+}

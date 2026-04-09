@@ -1,0 +1,78 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .board-list {
+    --board-list-type-width: 3.8rem;
+
+    width: 100%;
+  }
+
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 1.3rem 3.2rem 1.3rem 0;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      flex-wrap: nowrap;
+      padding: 2.2rem 2rem 2.2rem 1.8rem;
+    }
+  }
+
+  .link {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .title {
+    width: calc(100% - var(--board-list-type-width));
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: var(--black-color);
+    @include ellipsis(1);
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      font-size: 1.8rem;
+    }
+  }
+
+  .type {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--board-list-type-width);
+    height: 2rem;
+    padding-right: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      width: 7rem;
+      height: 2.7rem;
+      padding-right: 0;
+      font-size: 1.4rem;
+    }
+  }
+
+  .date {
+    width: calc(100% - var(--board-list-type-width));
+    margin-top: 0.6rem;
+    margin-left: auto;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      width: 11rem;
+      margin: 0;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+  }
+}

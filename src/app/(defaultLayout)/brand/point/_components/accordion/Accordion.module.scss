@@ -1,0 +1,170 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  @keyframes slide-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes slid-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  .accordion {
+    --accordion-item-height: 4.6rem;
+    --accordion-content-padding-inline: 3rem;
+    --accordion-content-padding-block: 1.4rem;
+
+    width: 100%;
+
+    @include breakpoint('pc') {
+      --accordion-item-height: 7rem;
+      --accordion-content-padding-inline: 7.5rem;
+      --accordion-content-padding-block: 3rem;
+    }
+  }
+
+  .item {
+    position: relative;
+    border-bottom: 0.1rem solid var(--gray-400-color);
+  }
+
+  .header {
+    position: relative;
+  }
+
+  .trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--accordion-item-height);
+    padding: 1.1rem 1rem 1.1rem 3.2rem;
+    font-size: 1.4rem;
+    text-align: left;
+
+    @include breakpoint('pc') {
+      padding: 1.1rem 1rem 1.1rem 6.5rem;
+      font-size: 1.8rem;
+    }
+
+    &[data-state='open'] {
+      border-bottom: 0.1rem solid var(--gray-400-color);
+    }
+
+    &:disabled {
+      color: var(--input-text-disabled-color);
+    }
+  }
+
+  .q {
+    position: absolute;
+    top: 1.5rem;
+    left: 0.5rem;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 1.2rem;
+
+    @include breakpoint('pc') {
+      top: 2.4rem;
+      left: 2.5rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .icon {
+    position: absolute;
+    top: calc(50% - 0.8rem);
+    right: 0.2rem;
+    width: 1rem;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+
+    @include breakpoint('pc') {
+      top: calc(50% - 0.4rem);
+      right: 2.4rem;
+    }
+
+    span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 0.2rem;
+      background-color: var(--black-color);
+      rotate: 0deg;
+      translate: -50% -50%;
+      transition: rotate var(--ui-transition-duration);
+
+      @include breakpoint('pc') {
+        height: 0.2rem;
+      }
+
+      &:first-child {
+        rotate: 90deg;
+      }
+    }
+
+    .trigger[data-state='open'] + & {
+      span {
+        &:first-child {
+          rotate: 0deg;
+        }
+      }
+    }
+
+    .trigger:disabled + & {
+      span {
+        background-color: var(--input-text-disabled-color);
+      }
+    }
+  }
+
+  .content {
+    position: relative;
+    overflow: hidden;
+    font-size: 1.3rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+      line-height: 1.7;
+    }
+
+    &[data-state='open'] {
+      animation: slide-down var(--ui-transition-duration);
+    }
+
+    &[data-state='closed'] {
+      animation: slid-up var(--ui-transition-duration);
+    }
+  }
+
+  .a {
+    position: absolute;
+    top: 1.5rem;
+    left: 0.5rem;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 1.2rem;
+
+    @include breakpoint('pc') {
+      top: 2.8rem;
+      left: 2.8rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .inner {
+    padding: var(--accordion-content-padding-block)
+      var(--accordion-content-padding-inline);
+  }
+}

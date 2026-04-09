@@ -1,0 +1,100 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .horizontal-form {
+    --horizontal-form-pc-row-gap: 3rem;
+    --horizontal-form-pc-column-gap: 3rem;
+  }
+
+  .row {
+    &:first-of-type {
+      margin-top: 0;
+    }
+
+    @include breakpoint('pc') {
+      display: flex;
+      gap: var(--horizontal-form-pc-column-gap);
+      margin-top: var(--horizontal-form-pc-row-gap);
+    }
+  }
+
+  .item {
+    margin-top: 3rem;
+
+    .row:first-of-type &:first-of-type {
+      margin-top: 0;
+    }
+
+    @include breakpoint('pc') {
+      display: flex;
+      flex: 1;
+      margin-top: 0;
+    }
+  }
+
+  .label {
+    --horizontal-form-pc-label-width: 10rem;
+
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    font-size: 1.2rem;
+    line-height: 1.14;
+
+    @include breakpoint(pc) {
+      flex-shrink: 0;
+      width: var(--horizontal-form-pc-label-width);
+      padding-top: 1.2rem;
+      margin-bottom: 0;
+      font-size: 1.8rem;
+    }
+  }
+
+  .asterisk {
+    display: inline-block;
+    margin-left: 0.3rem;
+    font-weight: 300;
+    vertical-align: top;
+    color: var(--error-color);
+  }
+
+  .content {
+    @include breakpoint(pc) {
+      flex-grow: 1;
+    }
+  }
+
+  .field {
+    @include breakpoint(pc) {
+      & > label:has(input[type='radio'], input[type='checkbox']),
+      & > span > label:has(input[type='radio'], input[type='checkbox']) {
+        margin-top: 1.2rem;
+      }
+    }
+  }
+
+  .description {
+    margin-top: 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+  }
+
+  .message {
+    margin-top: 0.6rem;
+    font-size: 1.2rem;
+    color: var(--error-color);
+
+    .description ~ & {
+      margin-top: 0.3rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    margin-top: 5.5rem;
+
+    & > * {
+      flex: 1;
+    }
+  }
+}

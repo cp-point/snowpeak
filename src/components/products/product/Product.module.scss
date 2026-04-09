@@ -1,0 +1,249 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .product {
+    --product-flags-max-num: 3;
+    --product-flags-max-width: 5rem;
+    --product-flags-gap: 0.2rem;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+
+    &:has(.anchor) {
+      display: block;
+      gap: 0;
+    }
+
+    @include breakpoint('pc') {
+      --product-flags-max-width: 6.3rem;
+    }
+  }
+
+  .anchor {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f8f8f8;
+  }
+
+  .img-soldout {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    font-size: 1.6rem;
+    color: var(--black-color);
+    background-color: var(--gray-400-color);
+    opacity: 0.7;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .recommendation {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+
+    @include breakpoint('pc') {
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 25%;
+      font-size: 1.8rem;
+      line-height: 1.6;
+      color: var(--white-color);
+      text-align: center;
+      word-break: keep-all;
+      background-color: color-mix(in srgb, var(--black-color) 70%, transparent);
+      transition:
+        scale 0.001s var(--ui-transition-duration),
+        background-color var(--ui-transition-duration) 0.001s;
+
+      .thumbnail:hover & {
+        visibility: visible;
+      }
+    }
+  }
+
+  .img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .flags {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--product-flags-gap);
+    max-width: calc(
+      var(--product-flags-max-width) * var(--product-flags-max-num) +
+        var(--product-flags-gap) * (var(--product-flags-max-num) - 1)
+    );
+  }
+
+  .wish-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    padding: 0.6rem;
+    font-size: 2.4rem;
+  }
+
+  .content {
+  }
+
+  .title {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .line {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 1.2rem;
+    line-height: 1.67;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      margin-bottom: 0.4rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  .name {
+    display: block;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--black-color);
+
+    @include ellipsis(4);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+      line-height: 1.6;
+
+      @include ellipsis(2);
+    }
+  }
+
+  .color-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-left: 0.3rem;
+    margin-top: 0.8rem;
+
+    @include breakpoint('pc') {
+      gap: 0.8rem;
+      margin-top: 1.4rem;
+    }
+  }
+
+  .color {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    aspect-ratio: 1 / 1;
+    background-color: #fff;
+    border: 1px solid var(--gray-400-color);
+    border-radius: 50%;
+
+    &.is-active {
+      &::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 167%;
+        aspect-ratio: 1 / 1;
+        content: '';
+        background-color: transparent;
+        border: 1px solid var(--gray-700-color);
+        border-radius: 50%;
+        translate: -50% -50%;
+      }
+    }
+
+    @include breakpoint('pc') {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+  }
+
+  .price {
+    margin-top: 0.8rem;
+
+    @include breakpoint('pc') {
+      margin-top: 1.6rem;
+    }
+  }
+
+  .regular-price {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+    color: var(--gray-500-color);
+    letter-spacing: -0.05em;
+    text-decoration: line-through;
+
+    & ~ span {
+      margin-right: 0.4rem;
+    }
+
+    @include breakpoint('pc') {
+      font-size: 1.2rem;
+
+      & ~ span {
+        margin-right: 0.8rem;
+      }
+    }
+  }
+
+  .discount-rate {
+    font-size: 1.4rem;
+    color: var(--red-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .discount-price {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .type {
+    font-size: 1.2rem;
+    color: var(--red-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+}

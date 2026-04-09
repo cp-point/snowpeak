@@ -1,0 +1,45 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    @include breakpoint('pc') {
+      --page-left-content-width: 80rem;
+      --page-content-gap: 3.5rem;
+
+      display: grid;
+      grid-template-areas:
+        'image info'
+        'content info';
+      grid-template-columns: var(--page-left-content-width) 1fr;
+      gap: 2rem var(--page-content-gap);
+    }
+
+    @include breakpoint('2xl') {
+      --page-content-gap: 7rem;
+    }
+  }
+
+  .product-detail-image {
+    @include breakpoint('pc') {
+      grid-area: image;
+      width: 100%;
+    }
+  }
+
+  .product-detail-info {
+    @include breakpoint('pc') {
+      position: sticky !important;
+      top: var(--header-height);
+      grid-area: info;
+      width: 100%;
+      height: fit-content;
+    }
+  }
+
+  .wrap {
+    @include breakpoint('pc') {
+      grid-area: content;
+      width: 100%;
+    }
+  }
+}

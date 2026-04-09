@@ -1,0 +1,87 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .image-viewer {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2800 / 1236;
+  }
+
+  .transform-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .transform-content {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .img {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .spot {
+    position: absolute;
+
+    // width: 1rem;
+    // height: 1rem;
+    // background-color: red;
+  }
+
+  .controls {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    width: 5.8rem;
+    background-color: var(--white-color);
+    border: 0.1rem solid var(--gray-400-color);
+  }
+
+  .zoom-in-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.8rem;
+    height: 5.8rem;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .zoom-out-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.8rem;
+    height: 5.8rem;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4rem;
+      height: 0.1rem;
+      content: '';
+      background-color: var(--gray-400-color);
+      transform: translate(-50%, 0);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}

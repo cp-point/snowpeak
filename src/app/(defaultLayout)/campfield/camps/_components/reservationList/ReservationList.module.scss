@@ -1,0 +1,63 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .camps-content-section {
+    margin-top: 6rem;
+
+    @include breakpoint('lg') {
+      padding-left: 1.6rem;
+    }
+
+    @include breakpoint('pc') {
+      gap: 4rem;
+      padding-left: 0;
+      margin-top: 100px;
+    }
+  }
+
+  .camps-content-title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 500;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 0;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 0;
+      font-size: 2.6rem;
+    }
+  }
+
+  .camps-list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-top: 3rem;
+    margin-left: calc(var(--main-padding-inline) * -1);
+
+    @include breakpoint('pc') {
+      width: 100%;
+      margin-top: 3.6rem;
+      margin-left: 0;
+    }
+  }
+
+  .camps-btn-group {
+    display: flex;
+    justify-content: center;
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      margin-top: 8rem;
+    }
+  }
+
+  .btn-more {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+  }
+}

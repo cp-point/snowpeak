@@ -1,0 +1,139 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  @keyframes overlay-show {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes content-show {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.9);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-dialog-dim);
+    background-color: var(--dim-color);
+    animation: overlay-show 0.3s;
+  }
+
+  .content {
+    --alert-dialog-max-width: 32rem;
+    --alert-dialog-padding: 2rem;
+    --alert-dialog-title-font-size: 2rem;
+    --alert-dialog-title-line-height: 1.25;
+    --alert-dialog-description-font-size: 1.4rem;
+    --alert-dialog-foot-height: 6rem;
+    --alert-dialog-content-padding: 0;
+    --alert-dialog-content-padding-inline: 0;
+    --alert-dialog-content-padding-block: 0;
+    --alert-dialog-box-max-height: calc(
+      100dvh -
+        (var(--alert-dialog-padding) * 2) - var(--alert-dialog-foot-height)
+    );
+    --alert-dialog-box-padding-inline: 3.5rem;
+    --alert-dialog-box-padding-block: 3rem;
+    --alert-dialog-foot-gap: 0;
+    --alert-dialog-foot-margin-top: auto;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: var(--z-index-alert-dialog);
+    display: flex;
+    flex-direction: column;
+    width: min(
+      100vw - var(--alert-dialog-padding) * 2,
+      var(--alert-dialog-max-width)
+    );
+    max-height: calc(100dvh - (var(--alert-dialog-padding) * 2));
+    padding: var(--alert-dialog-content-padding);
+    background-color: var(--white-color);
+    transform: translate(-50%, -50%);
+    animation: content-show 0.3s;
+
+    &:focus {
+      outline: none;
+    }
+
+    @include breakpoint('pc') {
+      --alert-dialog-content-padding: 5rem 5rem 4rem;
+      --alert-dialog-description-font-size: 1.8rem;
+      --alert-dialog-box-padding-inline: 0;
+      --alert-dialog-box-padding-block: 0;
+      --alert-dialog-title-font-size: 2.2rem;
+      --alert-dialog-foot-gap: 1rem;
+      --alert-dialog-foot-margin-top: 6rem;
+      --alert-dialog-box-max-height: calc(
+        100dvh - (5rem + 4rem) -
+          (var(--alert-dialog-padding) * 2) - var(
+            --alert-dialog-foot-height
+          ) - var(--alert-dialog-foot-margin-top)
+      );
+    }
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--alert-dialog-box-max-height);
+    padding: var(--alert-dialog-box-padding-block)
+      var(--alert-dialog-box-padding-inline);
+    text-align: center;
+  }
+
+  .title {
+    margin-bottom: 2rem;
+    font-size: var(--alert-dialog-title-font-size);
+    font-weight: 500;
+    line-height: var(--alert-dialog-title-line-height);
+    color: var(--black-color);
+  }
+
+  .description {
+    width: calc(100% + var(--alert-dialog-box-padding-inline) * 2);
+    padding: 0 var(--alert-dialog-box-padding-inline);
+    margin-left: calc(-1 * var(--alert-dialog-box-padding-inline));
+    overflow-y: auto;
+    font-size: var(--alert-dialog-description-font-size);
+    line-height: 1.71;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      width: calc(100% + 5rem * 2);
+      padding: 0 5rem;
+      margin-left: calc(-1 * 5rem);
+    }
+  }
+
+  .foot {
+    display: flex;
+    gap: var(--alert-dialog-foot-gap);
+    justify-content: center;
+    width: 100%;
+    margin-top: var(--alert-dialog-foot-margin-top);
+
+    & > * {
+      flex: 1;
+
+      @include breakpoint('pc') {
+        flex: none;
+        width: 16rem;
+      }
+    }
+  }
+}

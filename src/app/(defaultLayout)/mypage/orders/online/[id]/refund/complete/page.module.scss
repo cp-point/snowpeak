@@ -1,0 +1,19 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .bottom-anchor {
+    @include breakpoint('pc') {
+      max-width: 23.5rem;
+      margin: 0 auto;
+    }
+  }
+
+  .content-header {
+    border-bottom: 0;
+  }
+
+  .str {
+    font-weight: 400;
+    vertical-align: baseline;
+  }
+}

@@ -1,0 +1,82 @@
+@use '@/styles/helpers/index.scss' as *;
+@layer pages {
+  .desc {
+    font-size: 1.4rem;
+    color: var(--gray-900-color);
+    @include breakpoint(pc) {
+      font-size: 1.6rem;
+    }
+  }
+
+  .rental-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.6rem;
+    margin-top: 2rem;
+    @include breakpoint(pc) {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3.2rem 2.1rem;
+      margin-top: 4rem;
+    }
+  }
+
+  .figure {
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+  }
+
+  .label {
+    margin-top: 1.2rem;
+    font-size: 1.4rem;
+    color: var(--gray-900-color);
+    @include breakpoint(pc) {
+      margin-top: 1rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .price {
+    margin-top: 0.3rem;
+    font-size: 1.2rem;
+    color: var(--gray-900-color);
+    @include breakpoint(pc) {
+      margin-top: 0.2rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  .note {
+    margin-top: 3.8rem;
+    font-size: 1.4rem;
+    @include breakpoint(pc) {
+      font-size: 1.8rem;
+    }
+  }
+
+  .note-list {
+    padding-right: 4rem;
+    margin-top: 0.3rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--gray-700-color);
+    @include breakpoint(pc) {
+      font-size: 1.4rem;
+      line-height: 1.71;
+    }
+  }
+
+  .note-item {
+    position: relative;
+    padding-left: 1.3rem;
+
+    &::before {
+      position: absolute;
+      left: 0;
+      content: '-';
+    }
+  }
+}

@@ -1,0 +1,10 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .bottom-anchor {
+    @include breakpoint('pc') {
+      max-width: 23.5rem;
+      margin: 0 auto;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .camp-search-wrap {
+    margin: auto var(--main-padding-inline) 0;
+
+    @include breakpoint('pc') {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 100%;
+      max-width: 100rem;
+      margin: auto 0 0;
+      translate: -50% 0;
+    }
+  }
+
+  .camp-search-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    @include breakpoint('pc') {
+      flex-direction: row;
+    }
+  }
+
+  .search-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2.4rem 3rem 1.8rem;
+    background: var(--white-color);
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      gap: 0;
+      height: 9.6rem;
+      padding: 3.2rem 7rem 0;
+    }
+
+    &.no-line::after {
+      display: none;
+    }
+
+    &::after {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: calc(100% - 3.2rem);
+      height: 0.1rem;
+      content: '';
+      background-color: var(--gray-400-color);
+      transform: translate(-50%, 0);
+
+      @include breakpoint('pc') {
+        top: calc(50% + 1.5rem);
+        right: 0;
+        left: auto;
+        width: 0.1rem;
+        height: 4.9rem;
+        transform: translate(0, -50%);
+      }
+    }
+
+    label {
+      margin-bottom: 1.6rem;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--gray-700-color);
+
+      @include breakpoint('pc') {
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+    }
+  }
+
+  .search-input {
+    height: auto;
+    padding: 0;
+    padding-left: 0;
+    font-weight: 400;
+    border: 0;
+
+    &::placeholder {
+      color: var(--black-color);
+    }
+
+    &:read-only {
+      cursor: pointer;
+      background-color: var(--white-color);
+    }
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .btn-search {
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      width: 17.2rem;
+      height: 9.6rem;
+      font-size: 2rem;
+    }
+  }
+}

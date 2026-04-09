@@ -1,0 +1,46 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .accommodation-content {
+    --font-family-noto-serif-kr: 'NotoSerifKR', sans-serif;
+
+    margin-bottom: 9rem;
+
+    @include breakpoint(pc) {
+      margin-bottom: 16rem;
+    }
+  }
+
+  .tab-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+    font-weight: 300;
+    line-height: 1.71;
+
+    @include breakpoint(pc) {
+      gap: 11rem;
+      margin-top: 6rem;
+    }
+  }
+
+  .tabs-list {
+    position: relative;
+    left: calc(var(--main-padding-inline) * -1);
+    width: calc(100% + var(--main-padding-inline) * 2);
+
+    @include breakpoint(pc) {
+      position: static;
+      width: 100%;
+      font-size: 2rem;
+    }
+  }
+
+  .tab-trigger {
+    font-size: 1.4rem;
+
+    @include breakpoint(pc) {
+      font-size: 2rem;
+    }
+  }
+}

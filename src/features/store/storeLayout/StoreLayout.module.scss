@@ -1,0 +1,40 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .title {
+    width: 100%;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 5rem;
+    font-weight: 600;
+  }
+
+  .sub-title {
+    margin-top: 4rem;
+    font-size: 2.2rem;
+    font-weight: 300;
+  }
+
+  .title-area {
+    position: sticky;
+    top: 10rem;
+    width: 100%;
+    height: fit-content;
+
+    @include breakpoint('pc') {
+      width: calc(340 / 1400 * 100%);
+    }
+  }
+
+  .content-area {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: calc(1000 / 1400 * 100%);
+    }
+  }
+}

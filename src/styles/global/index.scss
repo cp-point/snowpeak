@@ -1,0 +1,31 @@
+@use 'sass:meta';
+
+@layer reset, fonts, root, base, utils, vendors, components, features, layouts, template, pages;
+
+@layer reset {
+  @include meta.load-css('./reset');
+}
+
+@layer fonts {
+  @include meta.load-css('./fonts');
+}
+
+@layer root {
+  @include meta.load-css('./root');
+}
+
+@layer base {
+  @include meta.load-css('./base');
+}
+
+@layer utils {
+  @include meta.load-css('./utils');
+}
+
+@layer vendors {
+  @include meta.load-css('./vendors');
+}
+
+@layer template {
+  @include meta.load-css('./template');
+}

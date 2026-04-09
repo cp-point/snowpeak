@@ -1,0 +1,86 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .zone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    @include breakpoint(pc) {
+      gap: 6rem;
+    }
+  }
+
+  .zone-item {
+    @include breakpoint(pc) {
+      display: flex;
+      gap: 7rem;
+      align-items: center;
+    }
+  }
+
+  .img-wrap {
+    position: relative;
+    left: calc(var(--main-padding-inline) * -1);
+    width: calc(100% + var(--main-padding-inline) * 2);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include breakpoint(pc) {
+      left: auto;
+      flex: 0.48;
+      width: 100%;
+    }
+  }
+
+  .gallery-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    @include breakpoint(pc) {
+      top: 2rem;
+      right: 2rem;
+    }
+  }
+
+  .text-wrap {
+    margin-top: 2.4rem;
+
+    @include breakpoint(pc) {
+      flex: 0.52;
+      padding-bottom: 3.5rem;
+      margin-top: 0;
+    }
+  }
+
+  .zone-name {
+    font-family: var(--font-family-noto-serif-kr);
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.78;
+
+    @include breakpoint(pc) {
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+  }
+
+  .zone-desc {
+    padding-right: 4rem;
+    margin-top: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.71;
+    word-break: keep-all;
+
+    @include breakpoint(pc) {
+      margin-top: 2.2rem;
+      font-size: 1.6rem;
+      line-height: 2;
+    }
+  }
+}

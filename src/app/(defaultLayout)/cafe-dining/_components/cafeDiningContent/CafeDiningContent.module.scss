@@ -1,0 +1,222 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    margin-top: 6rem;
+
+    @include breakpoint('pc') {
+      margin-top: 23.3rem;
+    }
+  }
+
+  .head {
+    @include breakpoint('pc') {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 0;
+    }
+  }
+
+  .head-title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1.53;
+    color: var(--black-color);
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      font-size: 4.8rem;
+      font-weight: 300;
+    }
+
+    span {
+      font-family: 'AdobeGaramondPro', sans-serif;
+      font-weight: 400;
+    }
+  }
+
+  .head-description {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.43;
+
+    @include breakpoint('pc') {
+      margin-top: auto;
+      margin-left: auto;
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+  }
+
+  .head-image {
+    width: 100%;
+    margin-top: 3rem;
+
+    @include breakpoint('pc') {
+      margin-top: 7rem;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 343 / 240;
+
+      @include breakpoint('pc') {
+        aspect-ratio: 1400 / 540;
+      }
+    }
+  }
+
+  .section-container {
+    @include breakpoint('pc') {
+      display: flex;
+      margin-top: 26rem;
+    }
+  }
+
+  .section {
+    margin-top: 6rem;
+
+    @include breakpoint('pc') {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 0;
+
+      &:first-child {
+        width: 50%;
+      }
+
+      &:nth-child(2) {
+        width: calc(574 / 1400 * 100%);
+        margin-left: calc(126 / 1400 * 100%);
+      }
+    }
+  }
+
+  .section-title {
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 3rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 4.8rem;
+    }
+
+    .section:nth-child(2) & {
+      @include breakpoint('pc') {
+        order: 2;
+        margin-top: 6rem;
+      }
+    }
+  }
+
+  .section-sub-title {
+    margin-top: 3rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+      font-size: 2.2rem;
+    }
+
+    .section:nth-child(2) & {
+      @include breakpoint('pc') {
+        order: 3;
+      }
+    }
+  }
+
+  .section-description {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+
+    .section:nth-child(2) & {
+      @include breakpoint('pc') {
+        order: 4;
+      }
+    }
+  }
+
+  .section-link {
+    position: relative;
+    display: inline-flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 4rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+
+    .section:nth-child(2) & {
+      @include breakpoint('pc') {
+        order: 5;
+      }
+    }
+
+    svg {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      font-size: 3.6rem;
+      translate: calc(100% + 1rem) -50%;
+
+      @include breakpoint('pc') {
+        font-size: 4.2rem;
+      }
+    }
+  }
+
+  .section-image {
+    margin-top: 3rem;
+
+    @include breakpoint('pc') {
+      width: 100%;
+      margin-top: 4rem;
+    }
+
+    .section:nth-child(2) & {
+      @include breakpoint('pc') {
+        order: 1;
+        margin-top: 0;
+      }
+    }
+  }
+
+  .section-image-1 {
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 343 / 343;
+
+      @include breakpoint('pc') {
+        aspect-ratio: 700 / 700;
+      }
+    }
+  }
+
+  .section-image-2 {
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 343 / 343;
+
+      @include breakpoint('pc') {
+        aspect-ratio: 700 / 700;
+      }
+    }
+  }
+}

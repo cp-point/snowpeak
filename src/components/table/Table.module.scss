@@ -1,0 +1,150 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .table {
+    --table-font-size: 1.4rem;
+    --table-cell-height: 4rem;
+    --table-cell-padding-inline: 1rem;
+    --table-cell-padding-block: 1rem;
+    --table-border-top-color: var(--gray-400-color);
+    --table-border-bottom-color: var(--gray-400-color);
+    --table-cell-border-color: var(--gray-400-color);
+    --table-th-background-color: var(--white-color);
+    --table-root-table-layout: auto;
+
+    overflow-y: auto;
+
+    &.fixed {
+      --table-root-table-layout: fixed;
+    }
+
+    &.background {
+      --table-th-background-color: var(--gray-100-color);
+    }
+
+    &.small {
+      --table-font-size: 1.2rem;
+    }
+
+    &.large {
+      --table-font-size: 1.6rem;
+      --table-cell-height: 6rem;
+      --table-cell-padding-block: 1.7rem;
+    }
+
+    @include breakpoint('pc') {
+      --table-font-size: 1.6rem;
+
+      .small {
+        --table-font-size: 1.4rem;
+      }
+
+      .large {
+        --table-font-size: 1.8rem;
+      }
+    }
+  }
+
+  .root {
+    position: relative;
+    width: 100%;
+    table-layout: var(--table-root-table-layout);
+
+    &::before,
+    &::after {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 0.1rem;
+      content: '';
+      background-color: var(--table-border-top-color);
+    }
+
+    &::before {
+      top: 0;
+    }
+
+    &::after {
+      bottom: 0;
+    }
+
+    :where(& > thead > tr, & > tbody > tr) {
+      & > th {
+        box-sizing: border-box;
+        height: var(--table-cell-height);
+        padding: var(--table-cell-padding-block)
+          var(--table-cell-padding-inline);
+        font-size: var(--table-font-size);
+        font-weight: 500;
+        vertical-align: middle;
+        color: var(--black-color);
+        text-align: center;
+        background-color: var(--table-th-background-color);
+      }
+
+      & > td {
+        box-sizing: border-box;
+        height: var(--table-cell-height);
+        padding: var(--table-cell-padding-block)
+          var(--table-cell-padding-inline);
+        font-size: var(--table-font-size);
+        font-weight: 300;
+        vertical-align: middle;
+        color: var(--black-color);
+        text-align: left;
+      }
+    }
+
+    & > tbody > tr {
+      & > th {
+        background-color: var(--table-th-background-color);
+      }
+
+      &:not(:first-child) {
+        & > th {
+          border-top: 0.1rem solid var(--table-cell-border-color);
+        }
+      }
+
+      & > td {
+        border-top: 0.1rem solid var(--table-cell-border-color);
+      }
+
+      &:first-child {
+        & > th {
+          & ~ td {
+            border-top: 0.1rem solid transparent;
+          }
+        }
+      }
+    }
+
+    .table > & > thead > tr > th,
+    .table > & > tbody > tr > th,
+    .table > & > tbody > tr > td {
+      &.baseline {
+        vertical-align: baseline;
+      }
+
+      &.top {
+        vertical-align: top;
+      }
+
+      &.bottom {
+        vertical-align: bottom;
+      }
+
+      &.left {
+        text-align: left;
+      }
+
+      &.center {
+        text-align: center;
+      }
+
+      &.right {
+        text-align: right;
+      }
+    }
+  }
+}

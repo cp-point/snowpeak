@@ -1,0 +1,80 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer layouts {
+  .quick-menu {
+    --quick-menu-gap: 0.6rem;
+
+    position: fixed;
+    right: var(--quick-menu-gap);
+    bottom: var(--quick-menu-gap);
+    z-index: var(--z-index-quick-menu);
+    display: flex;
+    flex-direction: column;
+    gap: var(--quick-menu-gap);
+
+    @include breakpoint('pc') {
+      --quick-menu-gap: 1rem;
+
+      right: 1rem;
+      gap: 1rem;
+    }
+  }
+
+  .up-button {
+    font-size: 0;
+    translate: 0 calc(100% + var(--quick-menu-gap));
+    transition: translate var(--ui-transition-duration) ease-in-out;
+
+    svg {
+      font-size: 3.2rem;
+
+      @include breakpoint('pc') {
+        font-size: 5rem;
+      }
+    }
+
+    &.is-up {
+      translate: 0 0;
+    }
+  }
+
+  .link-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    padding: 0.8rem 0;
+    color: var(--white-color);
+    text-align: center;
+    background-color: var(--black-color);
+    border-radius: 1.6rem;
+
+    svg {
+      margin-bottom: 0.2rem;
+      font-size: 2.2rem;
+    }
+
+    .text {
+      padding: 0 0.4rem;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    @include breakpoint('pc') {
+      width: 5rem;
+      padding: 1.2rem 0;
+      border-radius: 2.5rem;
+
+      svg {
+        font-size: 4.6rem;
+        stroke-width: 0.5;
+      }
+
+      .text {
+        padding: 0 1rem;
+        font-size: 1.4rem;
+      }
+    }
+  }
+}

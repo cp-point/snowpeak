@@ -1,0 +1,30 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .form-item {
+    &:not(:first-of-type) {
+      margin-top: 1rem;
+    }
+  }
+
+  .navigation-box {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 2.9rem;
+    }
+  }
+
+  .text-divider {
+    font-size: 1.2rem;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      margin: 0 0.5rem;
+    }
+  }
+}

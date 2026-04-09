@@ -1,0 +1,91 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .field-list {
+    --service-font-size-12: 1.2rem;
+    --service-font-size-14: 1.4rem;
+
+    width: 100%;
+    font-size: var(--service-font-size-14);
+  }
+
+  .list-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      justify-self: center;
+      padding: 2.1rem 0;
+    }
+  }
+
+  .list-num {
+    width: 10%;
+    padding: 0.5rem;
+    @include breakpoint('pc') {
+      width: 10rem;
+      padding: 0;
+      text-align: center;
+    }
+  }
+
+  .service-number {
+    @include breakpoint('pc') {
+      width: 20rem;
+      padding: 0;
+      text-align: center;
+    }
+  }
+
+  .title {
+    margin-top: 0.4rem;
+    font-weight: 400;
+    @include breakpoint('pc') {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      width: auto;
+      margin-top: 0;
+    }
+  }
+
+  .desc {
+    margin-left: 0.6rem;
+    font-size: var(--service-font-size-12);
+    font-weight: 300;
+    vertical-align: text-bottom;
+    color: var(--gray-900-color);
+  }
+
+  .date {
+    @include breakpoint('pc') {
+      width: 20rem;
+      text-align: center;
+    }
+  }
+
+  .btn-status-wrap {
+    margin-top: 0.4rem;
+    font-weight: 400;
+    @include breakpoint('pc') {
+      width: 10rem;
+      margin-top: 0;
+      font-weight: 300;
+      text-align: center;
+    }
+  }
+
+  .middle-wrap {
+    width: 70%;
+  }
+
+  .end-wrap {
+    width: 20%;
+    text-align: right;
+  }
+}

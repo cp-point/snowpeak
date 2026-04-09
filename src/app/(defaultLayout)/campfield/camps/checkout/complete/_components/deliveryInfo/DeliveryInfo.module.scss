@@ -1,0 +1,15 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .info-list {
+    margin-top: 3rem;
+
+    li {
+      & > div {
+        & > div {
+          text-align: left !important;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .form {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      padding: 4rem 1rem;
+    }
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 2.4rem 3.2rem;
+    margin-top: 1.7rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      margin-top: 0;
+    }
+  }
+
+  .textarea {
+    min-height: 12.8rem;
+
+    @include breakpoint('pc') {
+      min-height: 14rem;
+    }
+  }
+
+  .actions {
+    margin-top: 2rem;
+
+    & > button {
+      display: block;
+      flex: none;
+      width: 16rem;
+      margin-left: auto;
+    }
+  }
+}

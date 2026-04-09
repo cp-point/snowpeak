@@ -1,0 +1,24 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .description {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    line-height: 2.4rem;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      padding-bottom: 4rem;
+      margin-top: 0;
+      font-size: 1.8rem;
+      line-height: 3rem;
+    }
+  }
+
+  .description-link {
+    display: inline-block;
+    margin: 0 0.5rem;
+    vertical-align: baseline;
+    text-decoration: underline;
+  }
+}

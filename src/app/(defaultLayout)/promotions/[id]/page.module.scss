@@ -1,0 +1,15 @@
+@import '@/styles/helpers/index';
+
+@layer pages {
+  .button-area {
+    display: flex;
+    margin-top: 6rem;
+
+    @include breakpoint('pc') {
+      a {
+        max-width: 23rem;
+        margin: 0 auto;
+      }
+    }
+  }
+}

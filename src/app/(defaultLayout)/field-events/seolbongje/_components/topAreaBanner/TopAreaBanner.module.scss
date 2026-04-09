@@ -1,0 +1,94 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer layouts {
+  .top-area {
+    --top-area-breadcrumb-index: 2;
+    --top-area-banner-index: 1;
+
+    position: relative;
+  }
+
+  .banner {
+    position: relative;
+    left: calc(var(--main-padding-inline) * -1);
+    z-index: var(--top-area-banner-index);
+    display: block;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    height: 100dvh;
+    @include breakpoint('pc') {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .breadcrumb {
+    display: none;
+
+    @include breakpoint('pc') {
+      --breadcrumb-max-width: 140rem;
+
+      position: relative;
+      z-index: var(--top-area-breadcrumb-index);
+      display: block;
+      display: flex;
+      gap: 0.6rem;
+      width: min(100%, var(--main-max-width));
+      margin: 0 auto;
+      font-size: 0;
+
+      a {
+        font-size: 1.2rem;
+        font-weight: 300;
+        color: var(--white-color);
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      li {
+        display: flex;
+        align-items: center;
+
+        &:first-child {
+          margin-left: auto;
+        }
+
+        &:last-child {
+          a {
+            font-weight: 500;
+          }
+        }
+      }
+
+      .top-area:has(.banner) & {
+        a {
+          color: var(--white-color);
+        }
+      }
+    }
+  }
+
+  .arrow {
+    @include breakpoint('pc') {
+      display: inline-block;
+      margin-top: 0.2rem;
+      margin-right: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--white-color);
+
+      .top-area:has(.banner) & {
+        color: var(--white-color);
+      }
+    }
+  }
+}

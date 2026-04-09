@@ -1,0 +1,88 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .tag {
+    --tag-height: 1.8rem;
+    --tag-border-width: 0.1rem;
+    --tag-font-size: 1.2rem;
+    --tag-line-height: calc(var(--tag-height) - (var(--tag-border-width) * 2));
+    --tag-text-color: var(--white-color);
+    --tag-bg-color: var(--black-color);
+    --tag-border-color: var(--black-color);
+
+    display: inline-block;
+    padding: 0 0.4rem;
+    font-size: var(--tag-font-size);
+    line-height: var(--tag-line-height);
+    color: var(--tag-text-color);
+    background-color: var(--tag-bg-color);
+    border: 0.1rem solid var(--tag-border-color);
+
+    &.round {
+      border-radius: 0.3333em;
+    }
+
+    &.small {
+      --tag-font-size: 0.9rem;
+      --tag-height: 1.5rem;
+    }
+
+    &.red {
+      --tag-bg-color: var(--red-color);
+      --tag-border-color: var(--red-color);
+    }
+
+    &.gray {
+      --tag-bg-color: var(--gray-500-color);
+      --tag-border-color: var(--gray-500-color);
+    }
+
+    &.light-gray {
+      --tag-text-color: var(--gray-700-color);
+      --tag-bg-color: var(--gray-300-color);
+      --tag-border-color: var(--gray-300-color);
+    }
+
+    &.dark-gray {
+      --tag-text-color: var(--gray-300-color);
+      --tag-bg-color: var(--gray-700-color);
+      --tag-border-color: var(--gray-700-color);
+    }
+
+    &.outline {
+      --tag-text-color: var(--gray-700-color);
+      --tag-bg-color: var(--white-color);
+      --tag-border-color: var(--gray-700-color);
+
+      &.red {
+        --tag-text-color: var(--red-color);
+        --tag-border-color: var(--red-color);
+      }
+
+      &.gray {
+        --tag-text-color: var(--gray-500-color);
+        --tag-border-color: var(--gray-500-color);
+      }
+
+      &.light-gray {
+        --tag-text-color: var(--gray-300-color);
+        --tag-border-color: var(--gray-300-color);
+      }
+
+      &.dark-gray {
+        --tag-text-color: var(--gray-700-color);
+        --tag-border-color: var(--gray-700-color);
+      }
+    }
+
+    @include breakpoint('pc') {
+      --tag-font-size: 1.4rem;
+      --tag-height: 2rem;
+
+      &.small {
+        --tag-font-size: 1.2rem;
+        --tag-height: 1.8rem;
+      }
+    }
+  }
+}

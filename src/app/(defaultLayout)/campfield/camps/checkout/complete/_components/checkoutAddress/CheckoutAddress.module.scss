@@ -1,0 +1,32 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .checkout-address {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    margin: 3rem 0;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+    }
+  }
+
+  .checkout-address-title {
+    font-size: 1.6rem;
+  }
+
+  .checkout-address-content {
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: 300;
+
+    svg {
+      margin-right: 0.4rem;
+      font-size: 2.4rem;
+    }
+  }
+}

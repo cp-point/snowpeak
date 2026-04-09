@@ -1,0 +1,79 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-header {
+    margin-top: 4rem;
+  }
+
+  .user-info-form {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      width: 70rem;
+      padding: 0 1rem;
+      margin-top: 4rem;
+    }
+  }
+
+  .tooltip-button {
+    display: inline-block;
+    margin-left: 0.2rem;
+    font-size: 0;
+    vertical-align: bottom;
+
+    svg {
+      font-size: 2rem;
+    }
+  }
+
+  .text-heading {
+    margin-top: 3rem;
+    margin-bottom: -1rem;
+    font-size: 1.4rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .input-name {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 33rem;
+    }
+  }
+
+  .input-tell {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 33rem;
+    }
+  }
+
+  .input-email {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 33rem;
+    }
+  }
+
+  .input-car-number {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 33rem;
+    }
+  }
+
+  .input-request {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 33rem;
+    }
+  }
+}

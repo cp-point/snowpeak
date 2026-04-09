@@ -1,0 +1,27 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .download-wrap {
+    display: flex;
+    flex-flow: column wrap;
+    gap: 0.6rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 1.6rem;
+    }
+  }
+
+  .title {
+    margin-right: 0.4rem;
+    font-size: 1.4rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    cursor: pointer;
+  }
+
+  .icon {
+    vertical-align: -webkit-baseline-middle;
+    cursor: pointer;
+  }
+}

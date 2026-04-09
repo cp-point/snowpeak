@@ -1,0 +1,127 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .checkbox {
+    --checkbox-font-color: var(--black-color);
+    --checkbox-font-size: var(--input-medium-font-size);
+    --checkbox-icon-size: var(--checkbox-font-size);
+    --checkbox-icon-check-color: var(--gray-400-color);
+    --checkbox-icon-bg-color: var(--white-color);
+    --checkbox-icon-border-color: var(--gray-500-color);
+    --checkbox-line-height: 1.3;
+    --checkbox-height: calc(
+      var(--checkbox-font-size) * var(--checkbox-line-height)
+    );
+    --checkbox-gap: 0.6rem;
+    --checkbox-transition-duration: var(--ui-transition-duration);
+
+    position: relative;
+    display: inline-block;
+    padding-left: calc(var(--checkbox-icon-size) + var(--checkbox-gap));
+    font-size: var(--checkbox-font-size);
+    font-weight: var(--input-font-weight);
+    line-height: var(--checkbox-line-height);
+    vertical-align: middle;
+    color: var(--checkbox-font-color);
+
+    &:has(:checked) {
+      --checkbox-icon-check-color: var(--white-color);
+      --checkbox-icon-bg-color: var(--black-color);
+      --checkbox-icon-border-color: var(--black-color);
+    }
+
+    &:has([aria-readonly='true']) {
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    &:has(:disabled) {
+      --checkbox-font-color: var(--gray-500-color);
+      --checkbox-icon-check-color: var(--gray-400-color);
+      --checkbox-icon-bg-color: var(--gray-200-color);
+      --checkbox-icon-border-color: var(--gray-400-color);
+
+      cursor: not-allowed;
+    }
+
+    &:has(:checked[aria-readonly='true']) {
+      --checkbox-icon-check-color: var(--gray-400-color);
+      --checkbox-icon-bg-color: var(--gray-500-color);
+      --checkbox-icon-border-color: var(--gray-500-color);
+    }
+
+    &:has(:checked:disabled) {
+      --checkbox-icon-check-color: var(--white-color);
+      --checkbox-icon-bg-color: var(--gray-500-color);
+      --checkbox-icon-border-color: var(--gray-500-color);
+    }
+  }
+
+  .input {
+    @include hide;
+  }
+
+  .img {
+    position: absolute;
+    top: calc(var(--checkbox-height) / 2);
+    left: 0;
+    font-size: 0;
+    transform: translateY(-50%);
+
+    .input:focus-visible ~ & {
+      @include focus-blur;
+    }
+  }
+
+  .icon {
+    font-size: var(--checkbox-icon-size);
+
+    g {
+      fill: var(--checkbox-icon-bg-color);
+      stroke: var(--checkbox-icon-border-color);
+      transition: all var(--ui-transition-duration);
+    }
+
+    path {
+      stroke: var(--checkbox-icon-check-color);
+      transition: all var(--ui-transition-duration);
+    }
+  }
+
+  .text {
+    display: inline-block;
+    min-height: var(--checkbox-height);
+    vertical-align: top;
+    transition: color var(--checkbox-transition-duration);
+  }
+
+  .small {
+    --checkbox-font-size: var(--input-small-font-size);
+  }
+
+  .large {
+    --checkbox-font-size: var(--input-large-font-size);
+  }
+
+  .is-valid {
+    --checkbox-icon-check-color: var(--input-valid-color);
+    --checkbox-icon-border-color: var(--input-valid-color);
+
+    &:has(:checked) {
+      --checkbox-icon-check-color: var(--white-color);
+      --checkbox-icon-border-color: var(--input-valid-color);
+      --checkbox-icon-bg-color: var(--input-valid-color);
+    }
+  }
+
+  .is-invalid {
+    --checkbox-icon-check-color: var(--input-invalid-color);
+    --checkbox-icon-border-color: var(--input-invalid-color);
+
+    &:has(:checked) {
+      --checkbox-icon-check-color: var(--white-color);
+      --checkbox-icon-border-color: var(--input-invalid-color);
+      --checkbox-icon-bg-color: var(--input-invalid-color);
+    }
+  }
+}

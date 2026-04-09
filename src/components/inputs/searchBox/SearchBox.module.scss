@@ -1,0 +1,59 @@
+@layer components {
+  .search-box {
+    --search-box-cancel-icon-size: 1.6rem;
+    --search-box-search-icon-size: 2.4rem;
+    --search-box-padding-right: 2rem;
+
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+
+    &.block {
+      width: 100%;
+    }
+  }
+
+  .text-field {
+    width: 100%;
+    padding-right: calc(
+      var(--search-box-search-icon-size) + var(--search-box-padding-right) +
+        var(--search-box-cancel-icon-size) + 1rem
+    );
+  }
+
+  .cancel-button {
+    position: absolute;
+    top: 50%;
+    right: calc(
+      var(--search-box-padding-right) + var(--search-box-search-icon-size) +
+        0.5rem
+    );
+    font-size: 0;
+    transform: translateY(-50%);
+
+    svg {
+      font-size: var(--search-box-cancel-icon-size);
+
+      [data-name='circle'] {
+        fill: var(--black-color);
+      }
+
+      [data-name='bar'] {
+        stroke: var(--white-color);
+      }
+    }
+  }
+
+  .search-button {
+    position: absolute;
+    top: 50%;
+    right: var(--search-box-padding-right);
+    font-size: 0;
+    transform: translateY(-50%);
+
+    svg {
+      font-size: var(--search-box-search-icon-size);
+      color: var(--black-color);
+    }
+  }
+}

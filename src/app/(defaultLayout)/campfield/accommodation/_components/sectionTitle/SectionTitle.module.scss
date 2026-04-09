@@ -1,0 +1,20 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .section-title {
+    padding-bottom: 1.4rem;
+    margin-bottom: 2rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.39;
+    border-bottom: 1px solid var(--gray-300-color);
+
+    @include breakpoint(pc) {
+      padding-bottom: 1.95rem;
+      margin-bottom: 3.95rem;
+      font-size: 2.6rem;
+      line-height: 0.96;
+    }
+  }
+}

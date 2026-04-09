@@ -1,0 +1,146 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .sidebar-layout {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: 18rem;
+    padding: 10rem 0 21rem;
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: calc(var(--header-height) + 5rem);
+    left: 0;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 3rem;
+    height: 20.6rem;
+    font-size: 2rem;
+
+    & > button {
+      display: block;
+      font-weight: 300;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &.active {
+        font-weight: 500;
+      }
+    }
+  }
+
+  .row {
+    margin-bottom: 12rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1407 / 620;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: row;
+    margin-top: 8rem;
+
+    .title-wrap {
+      display: flex;
+      flex-direction: row;
+      width: 560px;
+    }
+
+    .icon {
+      display: block;
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+      margin-right: 6rem;
+      margin-left: auto;
+    }
+
+    .title {
+      font-family: 'NotoSerifKR', serif;
+      font-size: 3.8rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .sub {
+      margin-top: 1.2rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .desc-wrap {
+    width: 62rem;
+    padding-left: 6rem;
+    margin-left: auto;
+    border-left: 1px solid var(--gray-700-color);
+
+    .text {
+      margin-bottom: 3.7rem;
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+      font-weight: 300;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      span {
+        margin-left: 0.6rem;
+        vertical-align: super;
+      }
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+
+      & > svg {
+        flex-shrink: 0;
+      }
+    }
+
+    .link {
+      display: block;
+      width: 18rem;
+      height: 4.8rem;
+      padding: 0 3rem;
+      font-size: 1.6rem;
+      line-height: 4.8rem;
+      color: var(--white-color);
+      text-align: center;
+      background-color: var(--black-color);
+    }
+  }
+
+  .info-list {
+    padding-bottom: 3rem;
+    margin-top: 6rem;
+  }
+
+  .info-head {
+    padding-bottom: 1.4rem;
+    font-size: 2rem;
+    border-bottom: 1px solid var(--gray-700-color);
+  }
+}

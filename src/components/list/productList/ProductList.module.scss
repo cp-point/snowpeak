@@ -1,0 +1,41 @@
+@use '@/styles/helpers/index.scss' as *;
+
+$product-list-item-max-width: 300px;
+$product-list-row-gap: 30px;
+$product-list-column-gap: 12px;
+$product-list-row-gap-pc: 70px;
+$product-list-column-gap-pc: 32px;
+
+@layer components {
+  .product-list {
+    --product-list-item-max-width: #{$product-list-item-max-width};
+    --product-list-row-gap: #{$product-list-row-gap};
+    --product-list-column-gap: #{$product-list-column-gap};
+
+    container-name: product-list-container;
+    container-type: inline-size;
+
+    @include breakpoint('pc') {
+      --product-list-row-gap: #{$product-list-row-gap-pc};
+      --product-list-column-gap: #{$product-list-column-gap-pc};
+    }
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--product-list-row-gap) var(--product-list-column-gap);
+  }
+
+  @container product-list-container (width >= #{$product-list-item-max-width * 2 + $product-list-column-gap}) {
+    .list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @container product-list-container (width >= #{$product-list-item-max-width * 3 + $product-list-column-gap-pc * 2}) {
+    .list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

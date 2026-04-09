@@ -1,0 +1,50 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .padding {
+    padding: 1.4rem 0;
+
+    @include breakpoint('pc') {
+      padding: 0;
+    }
+  }
+
+  .content-header {
+    border-bottom: 0;
+  }
+
+  .order-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .address-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .button-field {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    max-width: 31rem;
+    margin: 0 auto;
+    margin-top: 2.5rem;
+
+    & > button {
+      @include breakpoint('pc') {
+        max-width: 15rem;
+        margin: 0 auto;
+      }
+    }
+  }
+}

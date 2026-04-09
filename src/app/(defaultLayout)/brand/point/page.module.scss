@@ -1,0 +1,936 @@
+/* stylelint-disable block-no-empty */
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .breadcrumb {
+    position: absolute;
+    top: 12.4rem;
+    left: 50%;
+    z-index: 1;
+    padding: 0 1.6rem;
+    translate: -50% 0;
+
+    a,
+    svg {
+      color: var(--white-color);
+    }
+  }
+
+  .page-header {
+    @include breakpoint('pc') {
+      position: absolute;
+      top: 20rem;
+      left: 50%;
+      z-index: 1;
+      width: 100%;
+      max-width: 140rem;
+      margin: 0;
+      translate: -50% 0;
+
+      h2 {
+        color: var(--white-color);
+      }
+    }
+  }
+
+  .intro-image {
+    position: relative;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    height: 70rem;
+    margin-inline: calc(var(--main-padding-inline) * -1);
+
+    @include breakpoint('pc') {
+      height: 108rem;
+    }
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .list {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--black-color);
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    li {
+      padding-left: 1em;
+      text-indent: -0.5em;
+
+      @include breakpoint('pc') {
+        &:has(small) {
+          margin-bottom: 1.6rem;
+        }
+      }
+    }
+
+    button {
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    small {
+      font-size: 1.4rem;
+      color: var(--gray-700-color);
+    }
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+      letter-spacing: -0.015em;
+    }
+  }
+
+  .list-dot {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    vertical-align: middle;
+    background-color: var(--black-color);
+    border-radius: 50%;
+    translate: -0.4em -0.1em;
+  }
+
+  .list-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.8rem;
+
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+    }
+
+    a,
+    button {
+      flex: 1;
+      font-size: 1.4rem;
+      font-weight: 500;
+
+      @include breakpoint('pc') {
+        flex: none;
+        width: 16rem;
+      }
+    }
+  }
+
+  .table {
+    --table-cell-height: 6.2rem;
+    --table-cell-padding-inline: 1rem;
+    --table-cell-padding-block: 1.8rem;
+    --table-border-top-color: var(--black-color);
+    --table-border-bottom-color: var(--gray-400-color);
+    --table-cell-border-color: var(--gray-400-color);
+    --table-th-background-color: var(--white-color);
+    --table-root-table-layout: fixed;
+
+    width: calc(100% + var(--main-padding-inline) * 2);
+    padding: 0 var(--main-padding-inline);
+    margin-inline: calc(var(--main-padding-inline) * -1);
+    margin-top: 2rem;
+    overflow-y: hidden;
+
+    @include breakpoint('pc') {
+      width: 100%;
+      padding: 0;
+      margin-inline: 0;
+    }
+  }
+
+  .table-root {
+    position: relative;
+    width: 140rem;
+    table-layout: var(--table-root-table-layout);
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0.1rem;
+      content: '';
+      background-color: var(--table-border-top-color);
+    }
+
+    :where(& > thead > tr, & > tbody > tr) {
+      & > th {
+        box-sizing: border-box;
+        height: var(--table-cell-height);
+        padding: var(--table-cell-padding-block)
+          var(--table-cell-padding-inline);
+        font-size: 1.6rem;
+        font-weight: 500;
+        vertical-align: middle;
+        color: var(--black-color);
+        text-align: center;
+        background-color: var(--table-th-background-color);
+      }
+
+      & > td {
+        box-sizing: border-box;
+        height: var(--table-cell-height);
+        padding: var(--table-cell-padding-block)
+          var(--table-cell-padding-inline);
+        font-size: 1.6rem;
+        font-weight: 300;
+        vertical-align: middle;
+        color: var(--black-color);
+        text-align: center;
+      }
+    }
+
+    & > thead > tr {
+      & > th {
+        border-bottom: 1px solid var(--black-color);
+
+        @include breakpoint('pc') {
+          font-size: 1.8rem;
+        }
+      }
+    }
+
+    & > tbody > tr {
+      & > th {
+        border-bottom: 0.1rem solid var(--table-cell-border-color);
+      }
+
+      & > td {
+        border-bottom: 0.1rem solid var(--table-cell-border-color);
+      }
+
+      &:first-child {
+        & > th {
+          & ~ td {
+            border-top: 0.1rem solid transparent;
+          }
+        }
+      }
+    }
+  }
+
+  // .point-save-table {
+  //   th,
+  //   td {
+  //     width: 18rem;
+  //   }
+  // }
+
+  // .life-value-table {
+  //   @include breakpoint('pc') {
+  //     width: 100%;
+  //     margin-top: 4.6rem;
+  //   }
+
+  //   th,
+  //   td {
+  //     width: 18rem;
+  //   }
+  // }
+
+  .grade {
+    padding-top: 6rem;
+
+    @include breakpoint('pc') {
+      padding-top: 12rem;
+    }
+  }
+
+  .graph-table {
+    --table-cell-height: 6rem;
+    --table-cell-padding-inline: 1rem;
+    --table-cell-padding-block: 1rem;
+    --table-border-top-color: var(--gray-400-color);
+    --table-border-bottom-color: var(--black-color);
+    --table-cell-border-color: var(--gray-400-color);
+    --table-th-background-color: var(--white-color);
+
+    width: calc(100% + var(--main-padding-inline) * 2);
+    padding: 0 var(--main-padding-inline);
+    margin-inline: calc(var(--main-padding-inline) * -1);
+    margin-top: 2rem;
+    overflow-y: auto;
+  }
+
+  .graph-table-root {
+    position: relative;
+    width: 140rem;
+    table-layout: fixed;
+
+    &::before,
+    &::after {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 0.1rem;
+      content: '';
+    }
+
+    &::before {
+      top: 0;
+      background-color: var(--table-border-top-color);
+    }
+
+    &::after {
+      bottom: 0;
+      background-color: var(--table-border-bottom-color);
+    }
+
+    :where(& > thead > tr, & > tbody > tr) {
+      & > th {
+        box-sizing: border-box;
+        height: var(--table-cell-height);
+        padding: var(--table-cell-padding-block)
+          var(--table-cell-padding-inline);
+        font-size: 1.6rem;
+        font-weight: 500;
+        vertical-align: middle;
+        color: var(--black-color);
+        text-align: center;
+        background-color: var(--table-th-background-color);
+        border-bottom: 0.1rem solid var(--table-cell-border-color);
+
+        &:first-of-type {
+          padding: 0 5rem;
+          text-align: left;
+        }
+      }
+
+      & > td {
+        box-sizing: border-box;
+        height: var(--table-cell-height);
+        padding: 0;
+        font-size: 1.6rem;
+        font-weight: 300;
+        vertical-align: middle;
+        color: var(--black-color);
+        text-align: center;
+        border-bottom: 0.1rem solid var(--table-cell-border-color);
+      }
+    }
+
+    & > tbody > tr {
+      &:last-of-type {
+        & > th {
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  .graph-table-fill {
+    position: relative;
+    display: block;
+    width: 7.4rem;
+    height: 100%;
+    margin: 0 auto;
+    outline: 1px solid #c2c2c2;
+    background-color: #c2c2c2;
+  }
+
+  .head {
+    padding-top: 8rem;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      padding-top: 12rem;
+    }
+  }
+
+  .head-title {
+    margin-bottom: 1.5rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.6;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-bottom: 2.8rem;
+      font-size: 3.4rem;
+      font-weight: 200;
+      line-height: 1.76;
+    }
+  }
+
+  .head-description {
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.71;
+    letter-spacing: -0.015em;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+      line-height: 1.89;
+    }
+  }
+
+  .head-sub-title {
+    margin-top: 3.2rem;
+    margin-bottom: 1.5rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.6;
+
+    @include breakpoint('pc') {
+      margin-top: 5.5rem;
+      margin-bottom: 2.8rem;
+      font-size: 3.4rem;
+      font-weight: 200;
+      line-height: 1.76;
+    }
+  }
+
+  .head-sub-description {
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.71;
+    letter-spacing: -0.01em;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+      line-height: 1.89;
+    }
+  }
+
+  .head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-inline: calc(var(--main-padding-inline) * -1);
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      gap: 5.7rem 1rem;
+      width: 48rem;
+      margin: 3.6rem auto 0;
+    }
+  }
+
+  .point-button {
+    width: 50%;
+
+    @include breakpoint('pc') {
+      width: calc(50% - 0.5rem);
+    }
+  }
+
+  .online-button {
+    width: 50%;
+    margin-left: -1px;
+
+    @include breakpoint('pc') {
+      width: calc(50% - 0.5rem);
+      margin-left: 0;
+    }
+  }
+
+  .join-button {
+    width: 100%;
+  }
+
+  .sticky-area {
+  }
+
+  .tabs {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-inline: calc(var(--main-padding-inline) * -1);
+    margin-top: 8rem;
+    transition: translate var(--ui-transition-duration);
+
+    &.is-fixed {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 1;
+      translate: 0 var(--header-translate-y);
+
+      &::after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--header-height);
+        content: '';
+        background-color: var(--white-color);
+        translate: 0 calc(-1 * var(--header-height));
+      }
+    }
+
+    @include breakpoint('pc') {
+      width: 100%;
+      margin-inline: 0;
+      margin-top: 10rem;
+    }
+  }
+
+  .tabs-trigger {
+    @include breakpoint('pc') {
+      font-size: 2rem;
+    }
+  }
+
+  .tabs-content {
+    padding: 5.2rem var(--main-padding-inline) 0;
+
+    @include breakpoint('pc') {
+      padding: 11rem 0 0;
+    }
+  }
+
+  .tabs-head {
+    margin-bottom: 1.5rem;
+
+    @include breakpoint('pc') {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-end;
+      margin-bottom: 5.4rem;
+    }
+
+    &:not(:first-of-type) {
+      margin-top: 6rem;
+
+      @include breakpoint('pc') {
+        margin-top: 13rem;
+      }
+    }
+  }
+
+  .tabs-head-title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.6;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      font-size: 3.4rem;
+      line-height: 1;
+    }
+  }
+
+  .tabs-head-description {
+    margin-top: -0.8rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.71;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+      letter-spacing: -0.015em;
+    }
+  }
+
+  .point {
+    padding-top: 5.2rem;
+
+    @include breakpoint('pc') {
+      padding-top: 10rem;
+    }
+  }
+
+  .two-point {
+    margin-top: 1.6rem;
+
+    @include breakpoint('pc') {
+      display: flex;
+      gap: 6rem;
+    }
+  }
+
+  .two-point-item {
+    @include breakpoint('pc') {
+      flex: 1;
+    }
+
+    &:not(:first-of-type) {
+      margin-top: 6rem;
+
+      @include breakpoint('pc') {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .two-point-title {
+    display: flex;
+    align-items: center;
+    height: 2.8rem;
+    padding: 0 0.8rem;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--white-color);
+    word-break: keep-all;
+    background-color: var(--black-color);
+
+    @include breakpoint('pc') {
+      height: 4.2rem;
+      padding: 0 2rem;
+      margin-bottom: 6rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .two-point-content {
+    @include breakpoint('pc') {
+      padding: 0 2rem;
+    }
+  }
+
+  .two-point-sub-title {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.71;
+
+    @include breakpoint('pc') {
+      margin-top: 3.2rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .img-box {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 4rem;
+    }
+
+    li {
+      @include breakpoint('pc') {
+        flex: 1;
+      }
+    }
+  }
+
+  .service-item {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 343 / 100;
+
+    @include breakpoint('pc') {
+      aspect-ratio: 440 / 300;
+    }
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .save-point {
+    position: relative;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    padding: 5rem 3.8rem 4rem;
+    margin-inline: calc(var(--main-padding-inline) * -1);
+    background-color: #f8f8f8;
+
+    @include breakpoint('pc') {
+      width: 100%;
+      padding: 6.4rem 5rem 6.7rem;
+      margin-inline: 0;
+    }
+  }
+
+  .save-point-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: 2.8rem;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--white-color);
+    background-color: #919191;
+
+    @include breakpoint('pc') {
+      height: 4rem;
+      padding: 0 1rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .save-point-description {
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.56;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 4rem;
+      font-size: 2.2rem;
+      line-height: 1.27;
+    }
+
+    strong {
+      font-weight: 500;
+      vertical-align: baseline;
+    }
+  }
+
+  .save-point-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    li {
+      display: flex;
+      gap: 1.6rem;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background-color: var(--white-color);
+
+      @include breakpoint('pc') {
+        padding: 1.3rem 6rem 1.3rem 5.9rem;
+      }
+    }
+  }
+
+  .save-point-list-ball {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 5.6rem;
+    height: 5.6rem;
+    font-size: 2.6rem;
+    color: var(--white-color);
+    background-color: var(--black-color);
+    border-radius: 50%;
+
+    @include breakpoint('pc') {
+      width: 6.4rem;
+      height: 6.4rem;
+      font-size: 3rem;
+    }
+  }
+
+  .save-point-list-text {
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.57;
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+
+    strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 500;
+
+      @include breakpoint('pc') {
+        font-size: 1.8rem;
+      }
+    }
+  }
+
+  .save-point-2 {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    padding: 5rem 3.8rem 4rem;
+    margin-inline: calc(var(--main-padding-inline) * -1);
+    margin-top: 2rem;
+    background-color: #f8f8f8;
+
+    @include breakpoint('pc') {
+      width: 100%;
+      padding: 6rem 5rem 7.5rem;
+      margin-inline: 0;
+    }
+  }
+
+  .save-point-2-list {
+    @include breakpoint('pc') {
+      display: flex;
+      gap: 10.4rem;
+      justify-content: center;
+      margin-top: 6rem;
+    }
+  }
+
+  .save-point-2-title {
+    padding: 1.8rem 1rem;
+    margin-bottom: 5rem;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.56;
+    text-align: center;
+    background-color: var(--white-color);
+
+    @include breakpoint('pc') {
+      max-width: 87rem;
+      padding: 3rem 1rem;
+      margin: 0 auto;
+      font-size: 2.2rem;
+      letter-spacing: -0.015em;
+    }
+  }
+
+  .save-point-2-list-item {
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      width: 27.3rem;
+      margin-top: 0;
+    }
+  }
+
+  .save-point-2-list-item-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: 2.8rem;
+    padding: 0 1.5rem;
+    margin: 0 auto;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--white-color);
+    background-color: var(--black-color);
+
+    @include breakpoint('pc') {
+      height: 4rem;
+      padding: 0 2.4rem;
+      margin-bottom: 4rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .save-point-2-list-item-box {
+    padding: 2.3rem;
+    background-color: var(--white-color);
+  }
+
+  .save-point-2-list-item-box-title {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.75;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+      line-height: 1.5;
+    }
+
+    strong {
+      display: block;
+      font-weight: 500;
+    }
+  }
+
+  .save-point-2-list-item-box-content {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.8rem;
+
+    @include breakpoint('pc') {
+      margin-top: 1.2rem;
+    }
+  }
+
+  .save-point-2-list-item-box-content-ball {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    font-size: 1.6rem;
+    color: var(--white-color);
+    background-color: var(--black-color);
+    border-radius: 50%;
+  }
+
+  .save-point-2-list-item-box-content-text {
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include breakpoint('pc') {
+    }
+  }
+
+  .plus-icon {
+    display: block;
+    margin: 1.6rem auto 1.8rem;
+    font-size: 2.6rem;
+
+    @include breakpoint('pc') {
+      margin: 1rem auto;
+    }
+  }
+
+  .grade-benefit-title {
+    margin-top: 1.4rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.88;
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+      font-size: 1.8rem;
+    }
+
+    &:first-of-type {
+      margin-top: 4rem;
+
+      @include breakpoint('pc') {
+        margin-top: 8rem;
+      }
+    }
+  }
+
+  .faq {
+    padding-top: 6rem;
+
+    @include breakpoint('pc') {
+      padding-top: 20rem;
+    }
+  }
+}

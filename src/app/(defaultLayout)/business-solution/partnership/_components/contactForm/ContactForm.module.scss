@@ -1,0 +1,124 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .form {
+    padding: 2rem 0;
+    border-top: 1px solid var(--black-color);
+
+    @include breakpoint('pc') {
+      padding: 4rem 0;
+    }
+  }
+
+  .agreement {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      gap: 1rem;
+    }
+  }
+
+  .agreement-label {
+    display: inline-block;
+    margin-top: -0.3rem;
+    font-size: 1.1rem;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+
+  .policy-trigger {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    text-decoration: underline;
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+
+  .actions {
+    width: 100%;
+    margin-top: 3rem;
+
+    & > button {
+      display: block;
+      width: 100%;
+      margin: 0 auto;
+
+      @include breakpoint('pc') {
+        flex: none;
+        width: 23.5rem;
+      }
+    }
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+
+  .attach-file {
+    display: flex;
+    gap: 1rem;
+
+    @include breakpoint('pc') {
+      gap: 1.6rem;
+      width: 70rem;
+    }
+  }
+
+  .attach-file-list {
+    display: flex;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    gap: 1rem;
+    min-height: 4.8rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--gray-400-color);
+  }
+
+  .attach-file-item {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--gray-900-color);
+  }
+
+  .attach-file-trigger {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 12rem;
+    height: 4.8rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--black-color);
+    border: 1px solid var(--gray-900-color);
+  }
+
+  .attach-file-input {
+    @include hide;
+  }
+
+  .hide-mob {
+    display: none;
+
+    @include breakpoint('pc') {
+      display: flex;
+      flex: 1;
+    }
+  }
+}

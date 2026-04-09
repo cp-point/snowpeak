@@ -1,0 +1,107 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@keyframes fade-in-out {
+  to {
+    opacity: 1;
+  }
+
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out-to-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes fade-in-from-right {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-out-to-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in-from-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+  font-family: 'NotoSansCJKKR', sans-serif;
+  font-size: 62.5%;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ui-black-text-color);
+}
+
+html body[data-scroll-locked] {
+  --removed-body-scroll-bar-size: 0 !important;
+
+  margin-right: 0 !important;
+}
+
+body {
+  font-size: 1.4em;
+
+  @include breakpoint('pc') {
+    font-size: 1.6em;
+  }
+}
+
+::view-transition-group(page-transition) {
+  animation-name: fade-in-out;
+  animation-duration: 0.6s;
+}
+
+::view-transition-old(right-to-left) {
+  animation-name: fade-out-to-left;
+  animation-duration: var(--view-transition-duration);
+}
+
+::view-transition-new(right-to-left) {
+  animation-name: fade-in-from-right;
+  animation-duration: var(--view-transition-duration);
+}
+
+::view-transition-old(left-to-right) {
+  animation-name: fade-out-to-right;
+  animation-duration: var(--view-transition-duration);
+}
+
+::view-transition-new(left-to-right) {
+  animation-name: fade-in-from-left;
+  animation-duration: var(--view-transition-duration);
+}

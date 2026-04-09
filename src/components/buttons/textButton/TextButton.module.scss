@@ -1,0 +1,39 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .text-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+
+    &.black {
+      color: var(--black-color);
+    }
+
+    &.small {
+      font-size: 1.2rem;
+
+      @include breakpoint('pc') {
+        font-size: 1.4rem;
+      }
+    }
+
+    &.large {
+      font-size: 1.6rem;
+
+      @include breakpoint('pc') {
+        font-size: 1.8rem;
+      }
+    }
+
+    &.underline {
+      text-decoration: underline;
+    }
+  }
+}

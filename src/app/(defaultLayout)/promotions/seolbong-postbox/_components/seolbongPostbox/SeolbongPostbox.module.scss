@@ -1,0 +1,25 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .seolbong-postbox {
+    :global(.img) {
+      display: flex;
+      justify-content: center;
+      container: img-container / inline-size;
+      overflow: hidden;
+
+      img {
+        display: block;
+        width: 100%;
+        min-width: 140rem;
+        max-width: none !important;
+      }
+
+      @container img-container (width <= 80rem) {
+        img {
+          min-width: calc(1400 / 800 * 100%);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .program-section {
+    --section-title-font-size-mo: 4rem;
+    --section-title-font-family: 'AdobeGaramondPro', 'NotoSerifKR', sans-serif;
+
+    position: relative;
+    z-index: 7;
+    margin: 10.5rem 0 12rem;
+    overflow: hidden;
+    background-color: var(--white-color);
+    @include breakpoint('pc') {
+      display: flex;
+      justify-content: center;
+      padding: 0 var(--main-padding-inline) 21rem;
+      margin: 0;
+    }
+  }
+
+  .inner {
+    @include breakpoint('pc') {
+      padding: 31.8rem 0 0;
+      overflow: hidden;
+    }
+
+    @include breakpoint('2xl') {
+      overflow: visible;
+    }
+  }
+
+  .section-title {
+    padding-left: 3.6rem;
+    font-family: var(--section-title-font-family);
+    font-size: var(--section-title-font-size-mo);
+    font-weight: 300;
+    line-height: 1;
+
+    @include breakpoint('pc') {
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-end;
+      max-width: 160rem;
+      padding: 0;
+      margin: 0 auto;
+      font-size: 5rem;
+    }
+  }
+
+  .subtitle {
+    display: block;
+    margin-top: 1.2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    @include breakpoint('pc') {
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+  }
+
+  .rolling-wrapper {
+    margin-top: 4rem;
+    @include breakpoint('pc') {
+      margin-top: 6.2rem;
+    }
+  }
+
+  .rolling {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2rem;
+    width: max-content;
+    white-space: nowrap;
+    will-change: transform;
+    @include breakpoint('pc') {
+      gap: 4rem;
+    }
+  }
+
+  .rolling-item {
+    flex-shrink: 0;
+    width: 30.2rem;
+    aspect-ratio: 1/1;
+    @include breakpoint('pc') {
+      width: 42rem;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .commnunity-area {
+    --field-slide-width: 140rem;
+
+    position: relative;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    padding: 7rem 0;
+    padding-left: calc((100% - var(--field-slide-width)) / 2);
+    margin-top: 6rem;
+    margin-left: calc(var(--main-padding-inline) * -1);
+    overflow: hidden;
+    background-color: #f8f8f8;
+
+    @include breakpoint('pc') {
+      padding: 17rem 0 17rem calc((100% - var(--field-slide-width)) / 2);
+    }
+
+    .inner {
+      padding-left: 2rem;
+    }
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 6.5rem;
+    }
+  }
+
+  .title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2.4rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 3.4rem;
+    }
+  }
+
+  .bottom {
+    padding-right: 1.6rem;
+    margin-top: 4rem;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      padding: 0;
+      margin-top: 7rem;
+    }
+  }
+
+  .bottom-title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+
+    @include breakpoint('pc') {
+      font-size: 2.2rem;
+    }
+  }
+
+  .bottom-desc {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--black-color);
+    letter-spacing: -0.02rem;
+    @include breakpoint('pc') {
+      margin-top: 2.8rem;
+      font-size: 1.6rem;
+      line-height: 1.8;
+    }
+  }
+}

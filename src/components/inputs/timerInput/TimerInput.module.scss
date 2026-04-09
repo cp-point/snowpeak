@@ -1,0 +1,29 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .box {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .input {
+    flex: 1;
+  }
+
+  .count {
+    position: absolute;
+    top: 50%;
+    right: 1.4rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--error-color);
+    transform: translateY(-50%);
+
+    @include breakpoint('pc') {
+      right: 2rem;
+      font-size: 1.6rem;
+    }
+  }
+}

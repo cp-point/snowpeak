@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="ko" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스노우피크 퍼블리싱 목록</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shadcn UI 스타일 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@radix-ui/themes@2.0.3/styles.css"
+    />
+
+    <!-- 구글 폰트: Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: ['class'],
+        content: [],
+        theme: {
+          container: {
+            center: true,
+            padding: '1.5rem',
+            screens: {
+              '2xl': '1400px',
+            },
+          },
+          extend: {
+            colors: {
+              border: 'hsl(var(--border))',
+              input: 'hsl(var(--input))',
+              ring: 'hsl(var(--ring))',
+              background: 'hsl(var(--background))',
+              foreground: 'hsl(var(--foreground))',
+              primary: {
+                DEFAULT: 'hsl(var(--primary))',
+                foreground: 'hsl(var(--primary-foreground))',
+              },
+              secondary: {
+                DEFAULT: 'hsl(var(--secondary))',
+                foreground: 'hsl(var(--secondary-foreground))',
+              },
+              destructive: {
+                DEFAULT: 'hsl(var(--destructive))',
+                foreground: 'hsl(var(--destructive-foreground))',
+              },
+              muted: {
+                DEFAULT: 'hsl(var(--muted))',
+                foreground: 'hsl(var(--muted-foreground))',
+              },
+              accent: {
+                DEFAULT: 'hsl(var(--accent))',
+                foreground: 'hsl(var(--accent-foreground))',
+              },
+              popover: {
+                DEFAULT: 'hsl(var(--popover))',
+                foreground: 'hsl(var(--popover-foreground))',
+              },
+              card: {
+                DEFAULT: 'hsl(var(--card))',
+                foreground: 'hsl(var(--card-foreground))',
+              },
+            },
+            borderRadius: {
+              lg: 'var(--radius)',
+              md: 'calc(var(--radius) - 2px)',
+              sm: 'calc(var(--radius) - 4px)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @layer base {
+        :root {
+          --background: 0 0% 100%;
+          --foreground: 222.2 84% 4.9%;
+          --card: 0 0% 100%;
+          --card-foreground: 222.2 84% 4.9%;
+          --popover: 0 0% 100%;
+          --popover-foreground: 222.2 84% 4.9%;
+          --primary: 222.2 47.4% 11.2%;
+          --primary-foreground: 210 40% 98%;
+          --secondary: 210 40% 96.1%;
+          --secondary-foreground: 222.2 47.4% 11.2%;
+          --muted: 210 40ㅈ% 96.1%;
+          --muted-foreground: 215.4 16.3% 46.9%;
+          --accent: 210 40% 96.1%;
+          --accent-foreground: 222.2 47.4% 11.2%;
+          --destructive: 0 84.2% 60.2%;
+          --destructive-foreground: 210 40% 98%;
+          --border: 214.3 31.8% 91.4%;
+          --input: 214.3 31.8% 91.4%;
+          --ring: 222.2 84% 4.9%;
+          --radius: 0.4rem;
+        }
+
+        .dark {
+          --background: 222.2 84% 4.9%;
+          --foreground: 210 40% 98%;
+          --card: 222.2 84% 4.9%;
+          --card-foreground: 210 40% 98%;
+          --popover: 222.2 84% 4.9%;
+          --popover-foreground: 210 40% 98%;
+          --primary: 210 40% 98%;
+          --primary-foreground: 222.2 47.4% 11.2%;
+          --secondary: 217.2 32.6% 17.5%;
+          --secondary-foreground: 210 40% 98%;
+          --muted: 217.2 32.6% 17.5%;
+          --muted-foreground: 215 20.2% 65.1%;
+          --accent: 217.2 32.6% 17.5%;
+          --accent-foreground: 210 40% 98%;
+          --destructive: 0 62.8% 30.6%;
+          --destructive-foreground: 210 40% 98%;
+          --border: 217.2 32.6% 17.5%;
+          --input: 217.2 32.6% 17.5%;
+          --ring: 212.7 26.8% 83.9%;
+        }
+      }
+
+      * {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div class="container py-6">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h1 class="text-2xl font-semibold tracking-tight">
+            스노우피크 퍼블리싱 목록
+          </h1>
+          <button
+            id="theme-toggle"
+            class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8 p-0"
+          >
+            <svg
+              id="theme-toggle-dark-icon"
+              class="h-4 w-4 hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg
+              id="theme-toggle-light-icon"
+              class="h-4 w-4 hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 통계 정보 -->
+        <div class="rounded-md border p-4 bg-card">
+          <div class="flex items-center justify-between">
+            <div class="space-y-1">
+              <h2 class="text-lg font-semibold">퍼블리싱 진행 현황</h2>
+              <p class="text-sm text-muted-foreground">
+                전체 페이지 및 완료율 통계
+              </p>
+            </div>
+            <div class="flex gap-6">
+              <div class="text-center">
+                <p class="text-2xl font-bold" id="totalCount">0</p>
+                <p class="text-xs text-muted-foreground">전체 페이지</p>
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-2xl font-bold text-green-600 dark:text-green-500"
+                  id="completionRate"
+                >
+                  0%
+                </p>
+                <p class="text-xs text-muted-foreground">완료율</p>
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-2xl font-bold text-green-600 dark:text-green-500"
+                  id="completeCount"
+                >
+                  0
+                </p>
+                <p class="text-xs text-muted-foreground">완료</p>
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-2xl font-bold text-yellow-600 dark:text-yellow-500"
+                  id="partialCount"
+                >
+                  0
+                </p>
+                <p class="text-xs text-muted-foreground">부분완료</p>
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-2xl font-bold text-orange-600 dark:text-orange-500"
+                  id="inProgressCount"
+                >
+                  0
+                </p>
+                <p class="text-xs text-muted-foreground">작업중</p>
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-2xl font-bold text-gray-600 dark:text-gray-400"
+                  id="pendingCount"
+                >
+                  0
+                </p>
+                <p class="text-xs text-muted-foreground">작업예정</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between space-x-2">
+          <div class="flex flex-wrap gap-1" id="depth1Filter">
+            <button
+              class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground h-8 px-3"
+              data-depth="전체"
+            >
+              전체
+            </button>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="relative">
+              <svg
+                class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              <input
+                type="search"
+                id="search"
+                placeholder="검색..."
+                class="flex h-8 w-[200px] rounded-md border border-input bg-background px-3 pl-8 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 상태 설명 영역 -->
+        <div class="flex justify-end">
+          <div class="flex flex-wrap gap-3">
+            <div class="flex items-center space-x-2">
+              <span
+                class="inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold bg-gray-500 text-white dark:bg-gray-600 dark:text-white"
+              >
+                작업예정
+              </span>
+              <span class="text-xs text-muted-foreground">: 작업 예정</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span
+                class="inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold bg-orange-500 text-white dark:bg-orange-600 dark:text-white"
+              >
+                작업중
+              </span>
+              <span class="text-xs text-muted-foreground">: 작업 중</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span
+                class="inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold bg-yellow-500 text-white dark:bg-yellow-600 dark:text-white"
+              >
+                부분완료
+              </span>
+              <span class="text-xs text-muted-foreground"
+                >: 개발영역 우선작업하여 완료</span
+              >
+            </div>
+            <div class="flex items-center space-x-2">
+              <span
+                class="inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold bg-green-500 text-white dark:bg-green-600 dark:text-white"
+              >
+                완료
+              </span>
+              <span class="text-xs text-muted-foreground">: 작업 완료</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-md border">
+          <div class="relative w-full overflow-auto">
+            <table
+              class="w-full min-w-[900px] caption-bottom text-xs table-fixed"
+            >
+              <thead class="[&_tr]:border-b">
+                <tr
+                  class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+                >
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[100px] border-x"
+                  >
+                    1 Depth
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[140px] border-x"
+                  >
+                    2 Depth
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[140px] border-x"
+                  >
+                    3 Depth
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[140px] border-x"
+                  >
+                    4 Depth
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[140px] border-x"
+                  >
+                    5 Depth
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[150px] border-x"
+                  >
+                    화면 ID
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[300px] border-x"
+                  >
+                    경로 (html)
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[70px] border-x"
+                  >
+                    상태
+                  </th>
+                  <th
+                    class="h-8 px-2 text-left align-middle font-medium text-muted-foreground w-[200px] border-x"
+                  >
+                    비고
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="[&_tr:last-child]:border-0" id="tableBody">
+                <!-- 데이터 동적 렌더링 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const sampleData = [
+        {
+          depth1: 'UI 가이드',
+          depth2: '',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: '',
+          path: '/storybook',
+          status: '',
+          note: '',
+        },
+        {
+          depth1: '메인',
+          depth2: '',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'MA000000000000PA',
+          path: '/',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공통',
+          depth2: '개인정보처리방침',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: '',
+          path: '/policy/privacy',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'LO000000000000PA',
+          path: '/login',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '본인인증',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'LO010000010000PA',
+          path: '/login/verify',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '휴면계정안내',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'LO020000010000PA',
+          path: '/login/dormant',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '아이디찾기',
+          depth3: '정보입력',
+          depth4: '',
+          depth5: '',
+          screenId: 'LO030000010000PA',
+          path: '/login/find-id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '아이디찾기',
+          depth3: '정보입력',
+          depth4: '완료',
+          depth5: '',
+          screenId: 'LO030100000000PA',
+          path: '/login/find-id/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '비밀번호찾기',
+          depth3: '정보입력',
+          depth4: '',
+          depth5: '',
+          screenId: 'LO040000010000PA',
+          path: '/login/find-password',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '비밀번호찾기',
+          depth3: '정보입력',
+          depth4: '완료',
+          depth5: '',
+          screenId: 'LO040100000000PA',
+          path: '/login/find-password/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '로그인',
+          depth2: '비회원주문조회',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'LO050000010000PA',
+          path: '/login/guest-orders',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회원가입',
+          depth2: '약관동의',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'MS000000020000PA',
+          path: '/signup/agree',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회원가입',
+          depth2: '본인인증',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'MS000000010000PA',
+          path: '/signup/verify',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회원가입',
+          depth2: '정보입력',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'MS000000030000PA',
+          path: '/signup/info',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회원가입',
+          depth2: '완료',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'MS000000040000PA',
+          path: '/signup/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '목록',
+          depth4: '온라인 구매 내역',
+          depth5: '',
+          screenId: 'MY010100010000PA',
+          path: '/mypage/orders',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010100020000LN',
+          path: '/mypage/orders/online/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세(취소)',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010100020000LN',
+          path: '/mypage/orders/online/:id/cancel-detail',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세(교환)',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010100020000LN',
+          path: '/mypage/orders/online/:id/exchange-detail',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세(반품)',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010100020000LN',
+          path: '/mypage/orders/online/:id/return-detail',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(결제 취소 신청)',
+          depth5: '',
+          screenId: 'MY010100040000PA',
+          path: '/mypage/orders/online/:id/refund',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(교환 신청)',
+          depth5: '',
+          screenId: 'MY010100060000PA',
+          path: '/mypage/orders/online/:id/exchange',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(반품 신청)',
+          depth5: '',
+          screenId: 'MY010100080000PA',
+          path: '/mypage/orders/online/:id/return',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(결제 취소 신청)',
+          depth5: '완료',
+          screenId: '-',
+          path: '/mypage/orders/online/:id/refund/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(교환 신청)',
+          depth5: '완료',
+          screenId: 'MY010100070000PA',
+          path: '/mypage/orders/online/:id/exchange/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(반품 신청)',
+          depth5: '완료',
+          screenId: 'MY010100090000PA',
+          path: '/mypage/orders/online/:id/return/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세(예약완료)',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010300020000PA',
+          path: '/mypage/orders/reservations/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세(취소)',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010300020000PA',
+          path: '/mypage/orders/reservations/:id/cancel-detail',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세(이용완료)',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY010300020000PA',
+          path: '/mypage/orders/reservations/:id/complete-detail',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '주문 결제 정보',
+          depth3: '상세',
+          depth4: '신청(예약 취소 신청)',
+          depth5: '완료',
+          screenId: 'MY010300030000PA',
+          path: '/mypage/orders/reservations/:id/cancel-complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '필드 이벤트 참여 내역',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY020000010000PA',
+          path: '/mypage/field-events',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '유저 서비스',
+          depth3: 'AS 현황, 1:1 문의',
+          depth4: '목록',
+          depth5: '',
+          screenId: 'MY030100010000PA',
+          path: '/mypage/customer-service/as-inquiry',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '유저 서비스',
+          depth3: 'AS 현황',
+          depth4: '상세',
+          depth5: '',
+          screenId: 'MY030100020000PA',
+          path: '/mypage/customer-service/as/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '유저 서비스',
+          depth3: '1:1 문의',
+          depth4: '상세',
+          depth5: '',
+          screenId: 'MY030200020000PA',
+          path: '/mypage/customer-service/inquiry/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '나의 혜택',
+          depth3: '회원 등급/포인트',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY040100000000PA',
+          path: '/mypage/benefits',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '회원 정보 관리',
+          depth3: '회원 정보 변경',
+          depth4: '인증',
+          depth5: '',
+          screenId: 'MY050100000000PA',
+          path: '/mypage/account/verify',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '회원 정보 관리',
+          depth3: '회원 정보 변경',
+          depth4: '변경',
+          depth5: '',
+          screenId: 'MY050100020000PA',
+          path: '/mypage/account/edit',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '회원 탈퇴',
+          depth3: '비밀번호 확인',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY050200010000PA',
+          path: '/mypage/withdraw/verify',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '회원 탈퇴',
+          depth3: '확인',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY050200010000PA',
+          path: '/mypage/withdraw/confirm',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '마이페이지',
+          depth2: '회원 탈퇴',
+          depth3: '완료',
+          depth4: '',
+          depth5: '',
+          screenId: 'MY050200020000PA',
+          path: '/mypage/withdraw/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '장바구니',
+          depth2: '',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010000000000PA',
+          path: '/cart',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '본인인증',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100010000PA',
+          path: '/checkout/verify',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '작성(회원 주문)',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100020000PA',
+          path: '/checkout/info/member',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '작성(비회원 주문)',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100020000PA',
+          path: '/checkout/info/guest',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '작성(포인트상품 주문)',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100020000PA',
+          path: '/checkout/info/point',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '작성(회원 주문)',
+          depth3: '완료',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100030000PA',
+          path: '/checkout/complete/member',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '작성(비회원 주문)',
+          depth3: '완료',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100030000PA',
+          path: '/checkout/complete/guest',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '주문결제',
+          depth2: '작성(포인트상품 주문)',
+          depth3: '완료',
+          depth4: '',
+          depth5: '',
+          screenId: 'CT010100030000PA',
+          path: '/checkout/complete/point',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '우리가 걷는 길',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR010000000000PA',
+          path: '/brand/our-way',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '걸어온 길',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR020000000000PA',
+          path: '/brand/history',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '유의식주동',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR030001000000PA',
+          path: '/brand/philosophy',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '솔리드 스테이크 / 1995년',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/solid-stake-1995',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '티탄 머그',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/titan-mug',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '호즈키 / 2010년',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/hozuki-2010',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '분리식 젓가락 / 1996년',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/detachable-chopsticks-1996',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '트라메지노',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/tramezzino',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '로우체어30',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/low-chair-30',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '리빙쉘',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/living-shell',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '화로',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/fireplace',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '기가파워 스토브 G',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/gigapower-stove-g',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '원 액션 테이블',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/one-action-table',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '마이크로 더치',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/micro-dutch',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '랜드록',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/landlock',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '제품 철학',
+          depth3: '랜드스테이션',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR040001000000PA',
+          path: '/brand/products/land-station',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Brand',
+          depth2: '회원 포인트 제도',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'BR050001000000PA',
+          path: '/brand/point',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '목록',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'SH010001000000PA',
+          path: '/products/gear',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '상세',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'SH010100010000PA',
+          path: '/products/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '검색',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'SH050000010000PA',
+          path: '/products/search',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '기획전',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'SH030000000000PA',
+          path: '/promotions',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '기획전',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'SH030100000000PA',
+          path: '/promotions/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '기획전',
+          depth3: '상세',
+          depth4: '설봉우체통',
+          depth5: '',
+          screenId: 'SH030100000000PA',
+          path: '/promotions/seolbong-postbox',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '기획전',
+          depth3: '상세',
+          depth4: '신제품',
+          depth5: '',
+          screenId: 'SH030100000000PA',
+          path: '/promotions/new-products',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Shop',
+          depth2: '카탈로그',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'SH040000000000PA',
+          path: '/catalog',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Field Event',
+          depth2: '스타터 캠프',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FE020000000000PA',
+          path: '/field-events/starter-camp',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Field Event',
+          depth2: '스노우피크 웨이',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FE030000000000PA',
+          path: '/field-events/snowpeak-way',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Field Event',
+          depth2: '스노우피크 웨이 프리미엄',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FE040000000000PA',
+          path: '/field-events/snowpeak-way-premium',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Field Event',
+          depth2: '설봉제',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FE050000000000PA',
+          path: '/field-events/seolbongje',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Field Event',
+          depth2: '로열 인게이지먼트',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FE060000000000PA',
+          path: '/field-events/loyal-engagement',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Field Event',
+          depth2: '스페셜 미팅',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FE070000000000PA',
+          path: '/field-events/special-meeting',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '캠프필드 소개',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF010000000000PA',
+          path: '/campfield',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '캠프필드 소개',
+          depth3: '숙박유형',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF010101000000PA',
+          path: '/campfield/accommodation',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '캠프필드 소개',
+          depth3: '공지/이벤트',
+          depth4: '상세',
+          depth5: '',
+          screenId: 'CF010100000000PA',
+          path: '/campfield/notice/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '캠프필드 예약',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF020000000000PA',
+          path: '/campfield/camps',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '캠프필드 예약',
+          depth3: '예약결제',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF020200000000PA',
+          path: '/campfield/camps/checkout/info',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '캠프필드 예약',
+          depth3: '예약결제',
+          depth4: '완료',
+          depth5: '',
+          screenId: 'CF020300000000PA',
+          path: '/campfield/camps/checkout/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: 'Snow Peak GO',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF030100000000PA',
+          path: '/campfield/snowpeak-go',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: 'Snow Peak GO',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF030200010000PA',
+          path: '/campfield/snowpeak-go/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: 'Snow Peak GO',
+          depth3: '예약결제',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF030300000000PA',
+          path: '/campfield/snowpeak-go/checkout/info',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: 'Snow Peak GO',
+          depth3: '예약결제',
+          depth4: '완료',
+          depth5: '',
+          screenId: 'CF030400000000PA',
+          path: '/campfield/snowpeak-go/checkout/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '제휴 캠핑장',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF040101000000PA',
+          path: '/campfield/partners',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Campfield',
+          depth2: '제휴 캠핑장',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'CF040200000000PA',
+          path: '/campfield/partners/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Cafe&Dining',
+          depth2: '목록',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CD000000000000PA',
+          path: '/cafe-dining',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Cafe&Dining',
+          depth2: '상세',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'CD020000000000PA',
+          path: '/cafe-dining/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: 'Cafe&Dining',
+          depth2: '공지사항',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'CD010000000000PA',
+          path: '/cafe-dining/notice/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회사소개',
+          depth2: 'CEO 인사말',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO010100000000PA',
+          path: '/company/ceo-message',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회사소개',
+          depth2: '회사 위치',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO010201000000PA',
+          path: '/company/location',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회사소개',
+          depth2: '연혁',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO010300000000PA',
+          path: '/company/history',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회사소개',
+          depth2: 'CSV 공유가치창출',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO010400000000PA',
+          path: '/company/csv',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '회사소개',
+          depth2: '인재 채용',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO010500000000PA',
+          path: '/company/recruit',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '매장안내',
+          depth2: '목록',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO020001010000PA',
+          path: '/store',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '매장안내',
+          depth2: '상세',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO020001020000PA',
+          path: '/store/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '매장안내',
+          depth2: '매장 개설 문의',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO020100000000PA',
+          path: '/store/franchise',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '영구보증',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030100000000PA',
+          path: '/customer-service',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '유저 서비스 접수',
+          depth3: '제품 정보 입력',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030200010000PA',
+          path: '/customer-service/as/product-info',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '유저 서비스 접수',
+          depth3: '접수자 정보 입력',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030200020000PA',
+          path: '/customer-service/as/customer-info',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '유저 서비스 접수',
+          depth3: '완료',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030200040000PA',
+          path: '/customer-service/as/complete',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '유저 서비스 접수',
+          depth3: '설문조사',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030700000000PA',
+          path: '/customer-service/as/feedback',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '유저 서비스 접수',
+          depth3: '설문조사',
+          depth4: '중복참여',
+          depth5: '',
+          screenId: 'FO030700000000PA',
+          path: '/customer-service/as/feedback/submitted',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '제품 사용법 안내',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030300010000PA',
+          path: '/customer-service/guide',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '제품 사용법 안내',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030300020000PA',
+          path: '/customer-service/guide/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '취급설명서 다운로드',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030400000000PA',
+          path: '/customer-service/manual',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: 'FAQ',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030500000000PA',
+          path: '/customer-service/faq',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '유저서비스',
+          depth2: '1:1 문의',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO030600000000PA',
+          path: '/customer-service/inquiry',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '비즈니스솔루션',
+          depth2: '',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO040000000000PA',
+          path: '/business-solution',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '비즈니스솔루션',
+          depth2: '제휴/견적 문의',
+          depth3: '',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO040100000000PA',
+          path: '/business-solution/partnership',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '공지',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO050001010000PA',
+          path: '/notice',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '공지',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO050001020000PA',
+          path: '/notice/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '이벤트',
+          depth3: '목록',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO050002010000PA',
+          path: '/events',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '이벤트',
+          depth3: '상세',
+          depth4: '',
+          depth5: '',
+          screenId: 'FO050002020000PA',
+          path: '/events/:id',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '이벤트',
+          depth3: '상세',
+          depth4: '우체통 캠페인',
+          depth5: '',
+          screenId: 'FO050002020000PA',
+          path: '/events/postbox-campaign',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '이벤트',
+          depth3: '상세',
+          depth4: '리뉴얼',
+          depth5: '',
+          screenId: 'FO050002020000PA',
+          path: '/events/renewal',
+          status: '완료',
+          note: '',
+        },
+        {
+          depth1: '공지&이벤트',
+          depth2: '이벤트',
+          depth3: '상세',
+          depth4: '스노우피크웨이',
+          depth5: '',
+          screenId: 'FO050002020000PA',
+          path: '/events/snowpeak-way',
+          status: '완료',
+          note: '',
+        },
+      ];
+
+      let selectedDepth1 = '전체';
+
+      function updateStatistics() {
+        const total = sampleData.length;
+        const complete = sampleData.filter(
+          item => item.status === '완료',
+        ).length;
+        const partial = sampleData.filter(
+          item => item.status === '부분완료',
+        ).length;
+        const inProgress = sampleData.filter(
+          item => item.status === '작업중',
+        ).length;
+        const pending = sampleData.filter(
+          item => !item.status || item.status === '',
+        ).length;
+        // 부분완료는 0.5로 계산
+        const completionRate =
+          total > 0
+            ? (((complete + partial * 0.5) / total) * 100).toFixed(2)
+            : '0.00';
+
+        document.getElementById('totalCount').textContent = total;
+        document.getElementById('completeCount').textContent = complete;
+        document.getElementById('partialCount').textContent = partial;
+        document.getElementById('inProgressCount').textContent = inProgress;
+        document.getElementById('pendingCount').textContent = pending;
+        document.getElementById('completionRate').textContent =
+          completionRate + '%';
+      }
+
+      function createDepth1Filter() {
+        const uniqueDepth1 = [...new Set(sampleData.map(item => item.depth1))];
+        const filterContainer = document.getElementById('depth1Filter');
+        uniqueDepth1.forEach(depth => {
+          const button = document.createElement('button');
+          button.className =
+            'inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground h-8 px-3';
+          button.textContent = depth;
+          button.setAttribute('data-depth', depth);
+          filterContainer.appendChild(button);
+        });
+      }
+
+      function renderTable(data) {
+        const tbody = document.getElementById('tableBody');
+
+        if (data.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="9" class="p-2.5 text-center text-sm text-muted-foreground">검색 결과가 없습니다.</td></tr>';
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        let prevDepth1 = '';
+
+        data.forEach((item, index) => {
+          // 1depth가 변경될 때 구분선 추가
+          if (prevDepth1 !== '' && prevDepth1 !== item.depth1) {
+            const divider = document.createElement('tr');
+            divider.innerHTML = `<td colspan="9" class="h-2 bg-border"></td>`;
+            fragment.appendChild(divider);
+          }
+
+          const tr = document.createElement('tr');
+          tr.className =
+            'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted';
+          tr.innerHTML = `
+            <td class="p-2 align-middle truncate border-x">${item.depth1}</td>
+            <td class="p-2 align-middle truncate border-x">${item.depth2}</td>
+            <td class="p-2 align-middle truncate border-x">${item.depth3}</td>
+            <td class="p-2 align-middle truncate border-x">${item.depth4}</td>
+            <td class="p-2 align-middle truncate border-x">${item.depth5}</td>
+            <td class="p-2 text-center align-middle truncate border-x">${item.screenId}</td>
+            <td class="p-2 align-middle truncate border-x"><a href="${item.path.replace(':id', '123')}" class="font-medium text-primary hover:underline" target="_blank">${item.path}</a></td>
+            <td class="p-2 text-center align-middle border-x">
+            ${
+              item.status
+                ? `<span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                    item.status === '완료'
+                      ? 'bg-green-500 text-white dark:bg-green-600 dark:text-white'
+                      : item.status === '부분완료'
+                        ? 'bg-yellow-500 text-white dark:bg-yellow-600 dark:text-white'
+                        : 'bg-orange-500 text-white dark:bg-orange-600 dark:text-white'
+                  }">${item.status}</span>`
+                : '<span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold bg-gray-500 text-white dark:bg-gray-600 dark:text-white">작업예정</span>'
+            }
+            </td>
+            <td class="p-2 align-middle truncate w-[200px] border-x">${item.note || ''}</td>
+          `;
+          fragment.appendChild(tr);
+
+          prevDepth1 = item.depth1;
+        });
+
+        tbody.innerHTML = '';
+        tbody.appendChild(fragment);
+      }
+
+      function filterAndRender() {
+        const searchTerm = document
+          .getElementById('search')
+          .value.toLowerCase();
+        let filtered = sampleData.filter(item => {
+          if (selectedDepth1 !== '전체' && item.depth1 !== selectedDepth1)
+            return false;
+          return [
+            item.depth1,
+            item.depth2,
+            item.depth3,
+            item.depth4,
+            item.depth5,
+            item.screenId,
+          ].some(val => String(val).toLowerCase().includes(searchTerm));
+        });
+        renderTable(filtered);
+      }
+
+      // 다크모드 관련 함수들
+      function getThemePreference() {
+        if (
+          typeof localStorage !== 'undefined' &&
+          localStorage.getItem('theme')
+        ) {
+          return localStorage.getItem('theme');
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      }
+
+      function setTheme(theme) {
+        const root = document.documentElement;
+        const isDark = theme === 'dark';
+
+        root.classList.remove(isDark ? 'light' : 'dark');
+        root.classList.add(theme);
+
+        localStorage.setItem('theme', theme);
+
+        // 아이콘 토글
+        document
+          .getElementById('theme-toggle-light-icon')
+          .classList.toggle('hidden', !isDark);
+        document
+          .getElementById('theme-toggle-dark-icon')
+          .classList.toggle('hidden', isDark);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        createDepth1Filter();
+        updateStatistics();
+        renderTable(sampleData);
+
+        document.getElementById('depth1Filter').addEventListener('click', e => {
+          if (e.target.tagName === 'BUTTON') {
+            selectedDepth1 = e.target.getAttribute('data-depth');
+            Array.from(
+              document.getElementById('depth1Filter').children,
+            ).forEach(btn => {
+              btn.classList.remove('bg-primary', 'text-primary-foreground');
+              btn.classList.add('bg-secondary', 'text-secondary-foreground');
+            });
+            e.target.classList.remove(
+              'bg-secondary',
+              'text-secondary-foreground',
+            );
+            e.target.classList.add('bg-primary', 'text-primary-foreground');
+            filterAndRender();
+          }
+        });
+
+        documentx
+          .getElementById('search')
+          .addEventListener('input', filterAndRender);
+
+        // 다크모드 관련 초기화
+        const theme = getThemePreference();
+        setTheme(theme);
+
+        // 다크모드 토글 버튼 이벤트
+        document
+          .getElementById('theme-toggle')
+          .addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            setTheme(isDark ? 'light' : 'dark');
+          });
+
+        // 시스템 테마 변경 감지
+        window
+          .matchMedia('(prefers-color-scheme: dark)')
+          .addEventListener('change', e => {
+            setTheme(e.matches ? 'dark' : 'light');
+          });
+      });
+    </script>
+  </body>
+</html>

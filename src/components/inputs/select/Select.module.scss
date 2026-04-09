@@ -1,0 +1,185 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .trigger {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: var(--select-min-width);
+    height: var(--select-height);
+    padding: var(--select-padding);
+    padding-right: calc(
+      var(--select-arrow-size) + var(--select-arrow-position)
+    );
+    font-size: var(--select-font-size);
+    font-weight: 300;
+    color: var(--select-font-color);
+    background-color: var(--select-bg-color);
+    border: var(--select-border-width) solid var(--select-border-color);
+    border-radius: var(--select-radius);
+    transition: all var(--select-transition-duration);
+
+    &[data-placeholder] {
+      color: var(--select-placeholder-color);
+    }
+
+    &[aria-readonly] {
+      --select-font-color: var(--input-text-black-color);
+      --select-bg-color: var(--input-bg-disabled-color);
+
+      pointer-events: none;
+    }
+
+    &:disabled {
+      --select-font-color: var(--input-text-disabled-color);
+      --select-bg-color: var(--input-bg-disabled-color);
+
+      cursor: not-allowed;
+    }
+
+    &[aria-expanded='true'] {
+      --select-border-color: var(--input-border-active-color);
+    }
+
+    &:hover {
+      --select-border-color: var(--input-border-active-color);
+    }
+
+    &:focus-visible {
+      --select-border-color: var(--input-border-active-color);
+
+      box-shadow: none;
+    }
+
+    &.block {
+      width: 100%;
+    }
+
+    &.xsmall {
+      --select-height: var(--input-xsmall-height);
+      --select-padding: var(--input-xsmall-padding);
+      --select-font-size: var(--input-xsmall-font-size);
+    }
+
+    &.small {
+      --select-height: var(--input-small-height);
+      --select-padding: var(--input-small-padding);
+      --select-font-size: var(--input-small-font-size);
+    }
+
+    &.large {
+      --select-height: var(--input-large-height);
+      --select-padding: var(--input-large-padding);
+      --select-font-size: var(--input-large-font-size);
+    }
+
+    &.is-valid {
+      --select-border-color: var(--success-color);
+
+      &:focus-visible {
+        --select-border-color: var(--success-color);
+      }
+    }
+
+    &.is-invalid {
+      --select-border-color: var(--error-color);
+
+      &:focus-visible {
+        --select-border-color: var(--error-color);
+      }
+    }
+
+    &.underline {
+      border: var(--select-border-width) solid transparent;
+      border-bottom: var(--select-border-width) solid var(--select-border-color);
+    }
+
+    & > span {
+      &:not(:has(svg)) {
+        @include ellipsis(1);
+      }
+    }
+  }
+
+  .content {
+    z-index: var(--z-index-select);
+    min-width: var(--select-min-width);
+    max-height: 21rem;
+    padding: 1rem 0;
+    overflow: hidden;
+    background-color: var(--select-bg-color);
+    border: var(--select-border-width) solid var(--select-item-border-color);
+    border-top: 0;
+    border-radius: var(--select-radius);
+
+    &.xsmall {
+      --select-item-height: 3.6rem;
+    }
+
+    &.small {
+      --select-item-height: 4rem;
+      --select-item-font-size: 1.4rem;
+    }
+
+    &.large {
+      --select-item-height: 4.4rem;
+      --select-item-font-size: 1.6rem;
+    }
+  }
+
+  .viewport {
+    padding: 0;
+  }
+
+  .item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: var(--select-item-height);
+    padding: var(--select-item-padding);
+    font-size: var(--select-item-font-size);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--select-font-color);
+    cursor: pointer;
+    box-shadow: none;
+
+    &[data-highlighted] {
+      font-weight: 500;
+      color: var(--black-color);
+      outline: none;
+      background-color: var(--gray-200-color);
+      border: 0;
+    }
+  }
+
+  .label {
+    padding: 0.5rem var(--select-padding);
+    font-size: var(--select-font-size);
+    font-weight: 500;
+    color: var(--gray-600);
+  }
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    font-size: 0;
+    translate: 0 -50%;
+
+    svg {
+      font-size: var(--select-arrow-size);
+      transform: rotate(0);
+      transform-origin: center center;
+      transition:
+        transform var(--select-transition-duration),
+        rotate var(--select-transition-duration);
+
+      .trigger[data-state='open'] & {
+        transform: rotate(180deg) !important;
+      }
+    }
+  }
+}

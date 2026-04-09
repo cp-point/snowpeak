@@ -1,0 +1,21 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .title {
+    @include ellipsis(1);
+
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--black-color);
+  }
+
+  .sub-title {
+    margin-top: 3rem;
+    margin-bottom: 1.6rem;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.39;
+    color: var(--black-color);
+  }
+}

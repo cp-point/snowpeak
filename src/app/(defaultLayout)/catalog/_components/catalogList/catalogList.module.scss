@@ -1,0 +1,65 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.2rem 1.2rem;
+
+    @include breakpoint('pc') {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6rem 3.2rem;
+    }
+  }
+
+  .item {
+    width: 100%;
+  }
+
+  .link {
+    display: block;
+  }
+
+  .image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .title {
+    margin-top: 0.8rem;
+    font-size: 1.4rem;
+
+    .link:hover & {
+      text-decoration: underline;
+    }
+
+    @include breakpoint('pc') {
+      margin-top: 1.6rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .date {
+    margin-top: 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      margin-top: 0.8rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin: 4rem auto 0;
+
+    @include breakpoint('pc') {
+      margin-top: 7rem;
+    }
+  }
+}

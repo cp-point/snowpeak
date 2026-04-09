@@ -1,0 +1,38 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .info-list {
+    li {
+      & > div {
+        & > div {
+          text-align: left !important;
+        }
+      }
+    }
+  }
+
+  .order-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .title {
+    color: var(--blue-color);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .padding {
+    padding: 1.4rem 0 1.8rem;
+
+    @include breakpoint('pc') {
+      padding: 0;
+    }
+  }
+
+  .table-list {
+    border-top: 0;
+  }
+}

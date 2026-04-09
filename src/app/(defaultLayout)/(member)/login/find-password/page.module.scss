@@ -1,0 +1,40 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .title {
+    @include breakpoint('pc') {
+      margin-bottom: 2rem;
+    }
+  }
+
+  .description {
+    margin-bottom: 3.2rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      margin-bottom: 6rem;
+    }
+  }
+
+  .button-field {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    & > button {
+      flex-shrink: 0;
+      min-width: 10rem;
+      font-size: 1.4rem;
+      font-weight: 500;
+
+      @include breakpoint('pc') {
+        min-width: 13rem;
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  .navigation-button {
+    margin-top: 3rem;
+  }
+}

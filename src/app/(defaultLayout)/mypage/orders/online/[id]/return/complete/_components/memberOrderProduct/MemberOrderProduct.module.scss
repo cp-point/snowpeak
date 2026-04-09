@@ -1,0 +1,15 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .table-list {
+    margin-top: -0.1rem;
+  }
+
+  .collapse-button {
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      margin-top: 3.4rem;
+    }
+  }
+}

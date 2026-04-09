@@ -1,0 +1,155 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  @keyframes overlay-show {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes content-show {
+    from {
+      opacity: 0;
+      translate: 0 100%;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes content-show-pc {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: var(--dim-color);
+    animation: overlay-show var(--ui-transition-duration);
+  }
+
+  .content {
+    --dialog-title-font-size: 1.6rem;
+    --dialog-content-padding-inline: 1.6rem;
+    --dialog-content-padding-block: 2rem;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+
+    &:focus {
+      outline: none;
+    }
+
+    @include breakpoint('pc') {
+      --dialog-content-padding-inline: 2rem;
+      --dialog-content-padding-block: 2rem;
+
+      bottom: 50%;
+      left: 50%;
+      display: flex;
+      gap: 2rem;
+      width: fit-content;
+      translate: -50% 50%;
+    }
+  }
+
+  .item {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 25rem;
+    max-height: calc(100dvh - 10rem);
+    padding: var(--dialog-content-padding-block)
+      var(--dialog-content-padding-inline);
+    background-color: var(--white-color);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    animation: content-show var(--ui-transition-duration);
+
+    @include breakpoint('pc') {
+      position: static;
+      width: 34rem;
+      min-height: 30rem;
+      max-height: 78rem;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+
+  .title {
+    flex-shrink: 0;
+    margin: 0;
+    margin-bottom: 1.5rem;
+    font-size: var(--dialog-title-font-size);
+    color: var(--black-color);
+    text-align: center;
+  }
+
+  .box {
+    width: calc(100% + var(--dialog-content-padding-inline) * 2);
+    padding: 0 var(--dialog-content-padding-inline);
+    margin-bottom: auto;
+    margin-left: calc(-1 * var(--dialog-content-padding-inline));
+    overflow-y: auto;
+  }
+
+  .link {
+    display: block;
+  }
+
+  .image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 686 / 824;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .foot {
+    display: flex;
+    flex-shrink: 0;
+    padding: 0 1rem;
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 1rem;
+    }
+  }
+
+  .hide-today-button {
+    margin-right: auto;
+    font-size: 1.2rem;
+    color: var(--gray-900-color);
+  }
+
+  .close-button {
+    margin-left: auto;
+    font-size: 1.2rem;
+    color: var(--gray-900-color);
+  }
+}

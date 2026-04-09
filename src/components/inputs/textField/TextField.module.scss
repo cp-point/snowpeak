@@ -1,0 +1,105 @@
+@layer components {
+  .text-field {
+    --text-field-font-color: var(--input-text-color);
+    --text-field-border-color: var(--input-border-color);
+    --text-field-bg-color: var(--input-bg-color);
+    --text-field-min-width: 10rem;
+    --text-field-height: var(--input-medium-height);
+    --text-field-padding: var(--input-medium-padding);
+    --text-field-border-width: 0.1rem;
+    --text-field-radius: 0;
+    --text-field-font-size: var(--input-medium-font-size);
+
+    min-width: var(--text-field-min-width);
+    height: var(--text-field-height);
+    padding: var(--text-field-padding);
+    font-size: var(--text-field-font-size);
+    font-weight: var(--input-font-weight);
+    vertical-align: middle;
+    color: var(--text-field-font-color);
+    background-color: var(--text-field-bg-color);
+    border: var(--text-field-border-width) solid var(--text-field-border-color);
+    border-radius: var(--text-field-radius);
+    transition: all var(--ui-transition-duration);
+
+    &::placeholder {
+      --text-field-font-color: var(--gray-600-color);
+    }
+
+    &:hover {
+      --text-field-border-color: var(--gray-500-color);
+    }
+
+    &:focus-visible {
+      --text-field-border-color: var(--gray-500-color);
+
+      box-shadow: none;
+    }
+
+    &:read-only {
+      --text-field-bg-color: var(--input-bg-disabled-color);
+
+      cursor: not-allowed;
+    }
+
+    &:disabled {
+      --text-field-font-color: var(--input-text-disabled-color);
+      --text-field-bg-color: var(--input-bg-disabled-color);
+
+      cursor: not-allowed;
+    }
+  }
+
+  .is-valid {
+    --text-field-border-color: var(--input-valid-color);
+
+    &:hover {
+      --text-field-border-color: var(--input-valid-color);
+    }
+
+    &:focus-visible {
+      --text-field-border-color: var(--input-valid-color);
+    }
+  }
+
+  .is-invalid {
+    --text-field-border-color: var(--input-invalid-color);
+
+    &:hover {
+      --text-field-border-color: var(--input-invalid-color);
+    }
+
+    &:focus-visible {
+      --text-field-border-color: var(--input-invalid-color);
+    }
+  }
+
+  .block {
+    flex: 1;
+    width: 100%;
+  }
+
+  .xsmall {
+    --text-field-height: var(--input-xsmall-height);
+    --text-field-padding: var(--input-xsmall-padding);
+    --text-field-font-size: var(--input-xsmall-font-size);
+  }
+
+  .small {
+    --text-field-height: var(--input-small-height);
+    --text-field-padding: var(--input-small-padding);
+    --text-field-font-size: var(--input-small-font-size);
+  }
+
+  .large {
+    --text-field-height: var(--input-large-height);
+    --text-field-padding: var(--input-large-padding);
+    --text-field-font-size: var(--input-large-font-size);
+  }
+
+  .underline {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-left-color: transparent;
+  }
+}

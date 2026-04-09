@@ -1,0 +1,18 @@
+@layer components {
+  .radio-group {
+    display: flex;
+    gap: 0.8rem;
+
+    &.is-row-reverse {
+      flex-direction: row-reverse;
+    }
+
+    &.is-column {
+      flex-direction: column;
+    }
+
+    &.is-column-reverse {
+      flex-direction: column-reverse;
+    }
+  }
+}

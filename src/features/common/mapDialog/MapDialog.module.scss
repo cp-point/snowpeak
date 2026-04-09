@@ -1,0 +1,41 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .title {
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    color: var(--black-color);
+  }
+
+  .info {
+    margin-bottom: 3rem;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: 300;
+
+    &:not(:first-child) {
+      margin-top: 0.4rem;
+    }
+  }
+
+  .tit {
+    display: flex;
+    align-items: center;
+  }
+
+  .con {
+    .phone &,
+    .time & {
+      margin-left: 0.4rem;
+    }
+  }
+
+  .icon {
+    margin-right: 0.4rem;
+    font-size: 2.4rem;
+  }
+}

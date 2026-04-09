@@ -1,0 +1,22 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-header {
+    margin-top: 5rem;
+  }
+
+  .desc {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      padding: 0 1rem;
+      margin-top: 4rem;
+      margin-bottom: 3.6rem;
+    }
+  }
+}

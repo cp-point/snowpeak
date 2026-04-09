@@ -1,0 +1,58 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .ongoing-wrap {
+    width: 100%;
+    overflow: hidden;
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+
+    .inner {
+      --field-slide-width: 140rem;
+      @include breakpoint('pc') {
+        padding-left: calc((100% - var(--field-slide-width)) / 2);
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .content-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6rem 3rem;
+    width: 91.8rem;
+    margin: 0 auto;
+  }
+
+  .content-inner {
+    position: relative;
+    width: 28.6rem;
+  }
+
+  .content-image {
+    width: 100%;
+  }
+
+  .content-info {
+    margin-top: 2.4rem;
+  }
+
+  .content-info-title {
+    display: block;
+    font-size: 1.8rem;
+
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+    }
+  }
+
+  .content-info-text {
+    display: block;
+    margin-top: 1.3rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+}

@@ -1,0 +1,208 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    @include breakpoint('pc') {
+      margin-bottom: 4rem;
+    }
+  }
+
+  .head-title {
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 2rem;
+    font-weight: 500;
+
+    @include breakpoint('pc') {
+      font-size: 4rem;
+    }
+  }
+
+  .head-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-left: auto;
+
+    @include breakpoint('pc') {
+      gap: 1rem;
+    }
+
+    button {
+      font-size: 2.4rem;
+      color: var(--black-color);
+
+      @include breakpoint('pc') {
+        font-size: 3.2rem;
+      }
+    }
+  }
+
+  .banner {
+    position: relative;
+  }
+
+  .banner-item {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 343 / 240;
+
+    @include breakpoint('pc') {
+      aspect-ratio: 1400 / 618;
+    }
+  }
+
+  .banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .btn-slide {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    font-size: 0;
+    color: var(--white-color);
+    transform: translate(0, -50%);
+
+    &.swiper-button-prev {
+      left: 0;
+    }
+
+    &.swiper-button-next {
+      right: 0;
+    }
+
+    &:disabled {
+      color: var(--input-text-disabled-color);
+    }
+
+    svg {
+      font-size: 3.2rem;
+    }
+
+    @include breakpoint('pc') {
+      svg {
+        font-size: 7rem;
+      }
+    }
+  }
+
+  .type {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      gap: 4rem;
+      margin-top: 6rem;
+    }
+  }
+
+  .type-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      gap: 1.6rem;
+      font-size: 1.7rem;
+    }
+
+    svg {
+      font-size: 2.4rem;
+
+      @include breakpoint('pc') {
+        font-size: 6rem;
+      }
+    }
+  }
+
+  .content {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.7;
+    white-space: pre-line;
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .info {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+    }
+  }
+
+  .info-item {
+    font-size: 1.4rem;
+
+    @include breakpoint('pc') {
+      display: flex;
+      font-size: 1.6rem;
+    }
+
+    &:not(:first-child) {
+      margin-top: 1.4rem;
+    }
+
+    dt {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+
+      @include breakpoint('pc') {
+        gap: 0.6rem;
+      }
+    }
+
+    dd {
+      margin-top: 0.6rem;
+      font-weight: 300;
+
+      @include breakpoint('pc') {
+        margin-top: 0;
+        margin-left: 0.4rem;
+      }
+    }
+
+    svg {
+      font-size: 2rem;
+
+      @include breakpoint('pc') {
+        font-size: 2.4rem;
+      }
+    }
+  }
+
+  .sns-list {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 3rem;
+
+    @include breakpoint('pc') {
+      gap: 1rem;
+    }
+  }
+
+  .sns-link {
+    font-size: 3rem;
+    color: var(--gray-600-color);
+
+    @include breakpoint('pc') {
+      font-size: 3.2rem;
+    }
+  }
+}

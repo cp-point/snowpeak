@@ -1,0 +1,131 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .list {
+    margin-top: 1.4285em;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--black-color);
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &.is-hyphen {
+      li {
+        padding-left: 0.6em;
+        text-indent: -0.6em;
+      }
+    }
+
+    &.is-number {
+      li {
+        padding-left: 1em;
+        text-indent: -1em;
+
+        &:nth-of-type(n + 10) {
+          padding-left: 1.5em;
+          text-indent: -1.5em;
+        }
+      }
+    }
+
+    &.is-950-color {
+      color: var(--gray-950-color);
+    }
+
+    &.is-900-color {
+      color: var(--gray-900-color);
+    }
+
+    &.is-800-color {
+      color: var(--gray-800-color);
+    }
+
+    &.is-700-color {
+      color: var(--gray-700-color);
+    }
+
+    &.is-600-color {
+      color: var(--gray-600-color);
+    }
+
+    &.is-500-color {
+      color: var(--gray-500-color);
+    }
+
+    &.is-400-color {
+      color: var(--gray-400-color);
+    }
+
+    &.is-300-color {
+      color: var(--gray-300-color);
+    }
+
+    &.is-200-color {
+      color: var(--gray-200-color);
+    }
+
+    &.is-100-color {
+      color: var(--gray-100-color);
+    }
+
+    &.is-size-2 {
+      font-size: 1.2rem;
+    }
+
+    &.is-size-3 {
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    &.is-size-4 {
+      font-size: 1.6rem;
+      font-weight: 400;
+    }
+
+    &.is-size-5 {
+      font-size: 1.8rem;
+      font-weight: 400;
+    }
+
+    &.is-size-6 {
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    &.is-size-7 {
+      font-size: 2.4rem;
+      font-weight: 400;
+    }
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+
+      &.is-size-2 {
+        font-size: 1.6rem;
+        font-weight: 400;
+      }
+
+      &.is-size-3 {
+        font-size: 1.8rem;
+      }
+
+      &.is-size-4 {
+        font-size: 2rem;
+      }
+
+      &.is-size-5 {
+        font-size: 2.4rem;
+      }
+
+      &.is-size-6 {
+        font-size: 2.6rem;
+      }
+
+      &.is-size-7 {
+        font-size: 2.8rem;
+      }
+    }
+  }
+}

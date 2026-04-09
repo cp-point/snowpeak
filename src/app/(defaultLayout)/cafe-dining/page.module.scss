@@ -1,0 +1,17 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .breadcrumb {
+    position: absolute;
+    top: 12.4rem;
+    left: 50%;
+    z-index: 1;
+    padding: 0 1.6rem;
+    translate: -50% 0;
+
+    a,
+    svg {
+      color: var(--white-color);
+    }
+  }
+}

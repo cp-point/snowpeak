@@ -1,0 +1,22 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .horizontal-form {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 4rem;
+    }
+  }
+
+  .text-heading {
+    margin-top: 3rem;
+    margin-bottom: -1rem;
+    font-size: 1.4rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+}

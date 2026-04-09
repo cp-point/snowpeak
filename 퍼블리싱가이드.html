@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스노우피크 - 퍼블리싱 가이드</title>
+    <!-- highlight.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <!-- GitHub Markdown CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.4.0/github-markdown-light.min.css">
+    <style>
+      body {
+        box-sizing: border-box;
+        min-width: 200px;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 45px;
+        background-color: #ffffff;
+      }
+      
+      @media (max-width: 767px) {
+        body {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content" class="markdown-body"></div>
+
+    <script id="markdown-content" type="text/plain">
+# 퍼블리싱 가이드
+
+> 스노우피크  
+> (주)에이디앤스타일 / 김용범, 정다희, 하태규, 김희원
+
+## 목차
+
+1. [기본 정보](#sec1)
+2. [퍼블리싱 개발환경](#sec2)
+3. [파일 디렉토리](#sec3)
+4. [퍼블리싱 가이드](#sec4)
+   1. [UI 컴포넌트](#sec4-1)
+   2. [스타일](#sec4-2)
+   3. [반응형](#sec4-3)
+   4. [이미지](#sec4-4)
+   5. [컨텐츠 관리](#sec4-5)
+
+## 1. 기본 정보 <a href="#sec1" id="sec1">#</a>
+
+- 작업범위 : 반응형 웹 (PC, Mobile)
+- 개발환경
+  - `Node.js` (v20.14.0)
+  - `Next.js` (v15.3.2, App Router)
+  - `Typescript` (v5)
+  - `PNPM` (v10.11.0)
+- 브라우저 지원범위
+  - **Chrome, Edge, Safari, Firefox, Opera** : Last 10 versions
+  - **iOS Safari** : 17.5+
+  - **Android Chrome** : 126+
+- Browserslist 설정 ([StatCounter Global Stats](https://gs.statcounter.com/) 데이터 기반으로 브라우저 지원범위를 설정)
+  - **> 0.5% in KR**: 한국 시장에서 0.5% 점유율을 초과하는 모든 브라우저 버전을 지원
+  - **not dead**: 2년 이상 공식적으로 지원이 중단된 브라우저 제외
+  - **not op_mini all**: Opera Mini 브라우저 제외
+
+## 2. 퍼블리싱 개발환경 <a href="#sec2" id="sec2">#</a>
+
+| 주요 기술명 | 설명                                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Next.js     | React 기반 풀스택 프레임워크로 SSR, SSG, API 라우팅을 지원하며 성능 최적화와 SEO에 최적화된 기능을 제공    |
+| Typescript  | JavaScript에 정적 타입을 추가한 언어로 컴파일 시점에 오류를 검출하여 코드 안정성과 개발 생산성을 향상      |
+| ESLint      | JavaScript/TypeScript 코드의 문법 오류와 스타일 문제를 자동 검사하여 일관된 코딩 컨벤션과 코드 품질을 보장 |
+| Prettier    | 코드 포맷팅 자동화 도구로 들여쓰기, 줄바꿈 등을 일관되게 정리하여 팀 전체의 코드 스타일 통일성을 유지      |
+| Stylelint   | CSS/SCSS 스타일시트의 오류 검사 및 코딩 규칙 검증을 통해 유지보수 가능한 스타일 코드 작성을 지원           |
+| Sass(.scss) | CSS 확장 언어로 스타일 코드의 재사용성과 유지보수성을 개선                                                 |
+
+### 퍼블리싱 개발환경 설치
+
+#### 1. node.js 설치
+
+: [node.js 웹사이트(https://nodejs.org/)](https://nodejs.org/)에서 다운로드 후 설치 (v20.14.0)
+
+#### 2. 패키지 관리도구 설치
+
+: 아래 명령을 실행하여 PNPM 패키지 관리도구를 설치. (v10.11.0)
+
+```bash
+npm install -g pnpm@v10.11.0
+```
+
+#### 3. 프로젝트 패키지 설치
+
+: 아래 명령을 실행하여 프로젝트에 필요한 패키지를 설치.
+
+```bash
+pnpm install
+```
+
+#### 4. Husky 초기화
+
+: 아래 명령을 실행하여 Husky의 Git hooks를 초기화. (커밋 전 코드 검사 용도)
+
+```bash
+pnpm prepare
+```
+
+#### 5. VSCode 확장프로그램 설치
+
+: `.vscode/extensions.json` 파일을 참고하여 VSCode 확장프로그램 설치.
+
+### 퍼블리싱 개발환경 실행
+
+: `package.json` 파일에 있는 `scripts` 항목을 참고하여 프로젝트를 실행.
+
+| Scripts         | 내용                                                  |
+| --------------- | ----------------------------------------------------- |
+| prepare         | Husky Git hooks 초기화                                |
+| dev             | Next.js 개발 서버 실행 (포트: 3000)                   |
+| build           | Next.js 프로덕션 빌드                                 |
+| build:static    | Next.js 정적파일 빌드                                 |
+| start           | Next.js 프로덕션 서버 또는 정적파일 실행 (포트: 3020) |
+| storybook       | Storybook 개발 서버 실행 (포트: 3010)                 |
+| build-storybook | Storybook 정적파일 빌드                               |
+| start-storybook | 빌드된 Storybook 실행 (포트: 3010)                    |
+| lint            | ESLint, TypeScript, Stylelint 검사 실행               |
+| format          | Prettier를 사용하여 TypeScript/TSX 파일 포맷팅        |
+| browserslist    | 지원 브라우저 목록 출력                               |
+
+## 3. 파일 디렉토리 <a href="#sec3" id="sec3">#</a>
+
+```text
+src/
+├── components/
+│   └──   # 공통 UI 컴포넌트
+├── layouts/
+│   └──   # 공통 레이아웃 컴포넌트
+├── styles/
+│   └──   # 공통 스타일
+├── types/
+│   └──   # 공통 타입
+├── libs/
+│   └──   # utils, hooks, consts, 외부 라이브러리 초기화 등을 기능별로 분류
+├── features/
+│   ├──   # 도메인별 분류
+│   └── [domain]/
+│        └──   # domain내 UI 컴포넌트
+├── app/
+└───└── # 페이지
+```
+
+## 4. 퍼블리싱 가이드 <a href="#sec4" id="sec4">#</a>
+
+### 4.1 UI 컴포넌트 <a href="#sec4-1" id="sec4-1">#</a>
+
+#### UI 컴포넌트 구조
+
+```text
+component/
+├── index.tsx                # 컴포넌트의 Root 요소 정의
+├── SubComponent.ui.tsx      # 컴포넌트의 하위 요소 정의 (Optional)
+├── Component.module.scss    # 스타일 정의.
+├── Component.utils.ts       # 유틸리티 함수 정의.
+├── Component.hooks.ts       # 커스텀 훅 정의.
+├── Component.context.tsx    # 컨텍스트 정의.
+├── Component.provider.tsx   # 프로바이더 정의.
+└── Component.stories.tsx    # 스토리북의 스토리 정의.
+```
+
+#### UI 컴포넌트 분류
+
+- `src/components/` : 공통 UI 컴포넌트
+- `src/layouts/` : 공통 레이아웃 컴포넌트
+- `src/features/` : 도메인별 컴포넌트
+- `src/app/_components/` : 특정 페이지 내에 사용되는 컴포넌트
+- `src/app/` : 페이지 컴포넌트
+
+### 4.2 스타일 <a href="#sec4-2" id="sec4-2">#</a>
+
+: CSS Module 사용. (SCSS)
+
+#### 스타일 구조
+
+- `@layer`를 통해 명시도 관리.
+- `.module.scss` 파일을 통해 스타일 정의시 해당 파일에 적합한 레이어에 속하도록 작성.
+
+  ```scss
+  // src/styles/global/index.scss
+  @layer reset, fonts, root, base, utils, vendors, components, features, layouts, pages;
+
+  @layer reset {
+    @include meta.load-css('./reset');
+  }
+
+  @layer fonts {
+    @include meta.load-css('./fonts');
+  }
+
+  @layer root {
+    @include meta.load-css('./root');
+  }
+
+  @layer base {
+    @include meta.load-css('./base');
+  }
+
+  @layer utils {
+    @include meta.load-css('./utils');
+  }
+
+  @layer vendors {
+    @include meta.load-css('./vendors');
+  }
+  ```
+
+  ```scss
+  // src/components
+  @layer components {
+    // 스타일 정의
+  }
+
+  // src/layouts
+  @layer layouts {
+    // 스타일 정의
+  }
+
+  // src/features
+  @layer features {
+    // 스타일 정의
+  }
+
+  // src/pages
+  @layer pages {
+    // 스타일 정의
+  }
+  ```
+
+#### global 스타일
+
+: reset, fonts, root, base, utils, vendors 레이어에 속하는 스타일은 `src/styles/global/index.scss` 파일에 정의.
+
+#### helper 사용
+
+: SASS에서 사용되는 함수, 변수 등은 `@use`를 통해 불러오도록 함.
+
+```scss
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .description {
+    @include ellipsis(2);
+  }
+}
+```
+
+#### 스타일 작성법
+
+- 선택자는 컴포넌트명과 동일한 네이밍을 가지며, Kebab Case로 작성.
+
+  ```scss
+  // ❌
+  .productList {
+  }
+
+  // ✅
+  .product-list {
+  }
+  ```
+
+- 하위 요소에 대한 선택자는 상위 요소의 선택자와 결합하지 않는다.
+
+  ```scss
+  // ❌
+  .button {
+    .text {
+    }
+  }
+
+  // ✅
+  .button {
+  }
+  .text {
+  }
+  ```
+
+- 상태에 대한 선택자는 해당 요소의 선택자와 붙여 다중클래스선택자로 작성.
+
+  ```scss
+  // ❌
+  .button {
+  }
+  .primary {
+  }
+
+  // ✅
+  .button {
+    &.primary {
+    }
+  }
+  ```
+
+#### CSS Module 선택자 연결
+
+- 상태선택자와 조건부선택자는 객체 형태로 구분하여 작성.
+
+  ```tsx
+  import styles from './Component.module.scss';
+
+  export const Component = ({
+    variant = 'default',
+    className,
+    disabled,
+  }: {
+    className: string;
+    variant: string;
+    disabled: boolean;
+  }) => {
+    const classNames = clsx(
+      styles.component, // 기본 선택자
+      // 상태 선택자
+      {
+        [styles.variant]: variant !== 'default',
+        [styles.disabled]: disabled,
+      },
+      className, // 추가 선택자
+    );
+
+    return <div className={classNames}>Component</div>;
+  };
+  ```
+
+#### CSS 변수
+
+- CSS 변수명은 컴포넌트명과 CSS속성명의 조합으로 Kebab Case로 작성.
+
+- CSS 변수는 Scope 특성을 가지므로 전역적인 CSS 변수는 `:root`(`src/styles/global/_root.scss`)에 선언하며, 지역적인 CSS 변수는 컴포넌트의 Root 요소에 선언.
+
+  ```scss
+  // src/styles/global/_root.scss
+  // 전역적인 CSS 변수
+  :root {
+    --main-padding-inline: 1.6rem;
+  }
+
+  // 지역적인 CSS 변수
+  .component {
+    --component-padding-inline: 1.6rem;
+  }
+  ```
+
+- CSS 변수로 정의되어 있는 컴포넌트의 스타일을 재정의 할 경우 해당 컴포넌트의 CSS변수의 값을 수정해야 한다.
+
+  ```scss
+  // ❌
+  // Button.module.scss
+  .button {
+    --button-color: var(--black-color);
+  }
+  // CustomButton.module.scss
+  .custom-button {
+    color: var(--gray-color);
+  }
+
+  // ✅
+  // Button.module.scss
+  .button {
+    --button-color: var(--black-color);
+  }
+  // CustomButton.module.scss
+  .custom-button {
+    --button-color: var(--gray-color);
+  }
+  ```
+
+#### 폰트
+
+- 기본폰트는 **NotoSansCJKKR**이며, 선택적으로 **NotoSerifKR**(국문 전용)와 **AdobeGaramondPro**(영문 전용)를 사용.
+
+### 4.3 반응형 <a href="#sec4-3" id="sec4-3">#</a>
+
+- 반응형처리는 **CSS기반 반응형**과 **커스텀훅기반 반응형** 두 가지 방법을 사용.
+- CSS기반 반응형 방식을 우선으로 사용하며, 상태에 따른 조건부 반응형은 커스텀훅 기반 반응형 방식을 사용.
+
+#### CSS 기반 반응형 (`@media()`)
+
+- mixin 함수를 사용하여 breakpoint별 스타일 재정의 (`src/styles/helpers/_media.scss`)
+
+  ```scss
+  @use '@/styles/helpers/index.scss' as *;
+
+  // 480px 이상
+  @include breakpoint('sm') {
+  }
+  // 768px 이상
+  @include breakpoint('md') {
+  }
+  // 1024px 이상
+  @include breakpoint('lg') {
+  }
+  // 1200px 이상 (Mobile -> PC)
+  @include breakpoint('pc') {
+  }
+  // 1200px 이상
+  @include breakpoint('xl') {
+  }
+  // 1200px 이상
+  @include breakpoint('2xl') {
+  }
+  ```
+
+- 유틸클래스를 활용하여 PC, 모바일별 비노출 처리 (`src/styles/global/_utils.scss`)
+
+  ```tsx
+  /* 모바일: 비노출, PC: 노출 */
+  <span classNames="visible-pc">텍스트</span>
+
+  /* 모바일: 노출, PC: 비노출 */
+  <span classNames="visible-mob">텍스트</span>
+  ```
+
+#### 커스텀훅 기반 반응형 (`matchMedia()`) (`src/libs/mediaQuery.ts`)
+
+- `matchMedia()`와 `useState()`를 사용하여 반응형 스타일을 정의.
+
+  ```tsx
+  import { useBreakpoint } from '@/libs/mediaQuery';
+
+  const Component = () => {
+    const isSm = useBreakpoint('sm');
+    const isMd = useBreakpoint('md');
+    const isLg = useBreakpoint('lg');
+    const isPc = useBreakpoint('pc');
+    const isXl = useBreakpoint('xl');
+    const is2Xl = useBreakpoint('2xl');
+
+    // ...
+  };
+  ```
+
+### 4.4 이미지 <a href="#sec4-4" id="sec4-4">#</a>
+
+#### 이미지 분류
+
+- CMS 관리 이미지: `public/@dummy`
+- 프로젝트 리소스 이미지: `public/img/[메뉴명]`
+
+#### 프로젝트 리소스 이미지
+
+- 정적 이미지: `.webp` 파일로만 관리.
+- 아이콘 이미지
+  - `.svg`: CSS속성인 `background-image`로 사용되는 이미지는 파일로써 관리.
+  - `src/components/icons/Icons.ui.tsx`: 아이콘의 동적 스타일을 구현하기 위해 컴포넌트로 관리.
+
+#### 아이콘 컴포넌트 관리
+
+- svg 요소의 width와 height 속성에 `1em`으로 설정하여 상속받은 `font-size` 기준으로 기본 사이즈 결정.
+- svg 하위 요소에 지정된 색상을 `currentColor`로 설정하여 상속받은 `color` 기분으로 기본 컬러 결정.
+
+```tsx
+export const RadioIcon = ({ size, style, className, ...rest }: IconProps) => {
+  const classNames = clsx(styles.icon, className);
+
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="1em" // 상속받은 font-size로 기본사이즈 설정
+        height="1em" // 상속받은 font-size로 기본사이즈 설정
+        viewBox="0 0 16 16"
+        className={classNames}
+        style={{
+          fontSize: size ?? undefined,
+          ...style,
+        }}
+        {...rest}
+      >
+        // 상속받은 color로 기본사이즈 설정
+        <g fill="currentColor" stroke="currentColor">
+          <circle cx="8" cy="8" r="8" stroke="none" />
+          <circle cx="8" cy="8" r="7.5" fill="none" />
+        </g>
+        <circle
+          cx="3"
+          cy="3"
+          r="3"
+          transform="translate(5 5)"
+          fill="currentColor" // 상속받은 color로 기본사이즈 설정
+        />
+      </svg>
+    </>
+  );
+};
+```
+
+#### Next.js Image 컴포넌트 사용
+
+```tsx
+<Image
+  priority // 페이지 상단에 위치한 이미지는 LCP(Largest Contentful Paint)로 인해 해당 속성을 추가
+  src={src}
+  alt={alt}
+  width={1600} // 원본 이미지의 실제 너비
+  height={300} // 원본 이미지의 실제 높이
+  sizes="(max-width: 1200px) 100vw, 1600px" // 뷰포트 너비에 따라 변환된 이미지 사용
+/>
+```
+
+### 4.5 컨텐츠 관리 <a href="#sec4-5" id="sec4-5">#</a>
+
+#### 에디터 컨텐츠 관리
+
+- 모든 에디터 컨텐츠에는 `.editor-content` 클래스를 가진 요소를 최상위 요소로 가짐. (`src/styles/global/_utils.scss`에 기본 스타일이 정의)
+- `.editor-content` 클래스를 통해 하위 요소의 스타일을 제한해야한다.
+- **게시판 상세 HTML 컨텐츠 가이드** (이벤트, 공지사항, 기획전 / `src/styles/global/_utils.scss`)
+    - 하나의 이미지로 PC, 모바일에서 모두 보이게 할 경우
+        ```html
+        <div class="img">
+            <img src="이미지경로">
+        </div>
+        ```
+    - 하나의 이미지(1400px)로 PC, 모바일에서 모두 보이며, 모바일에서 좌우가 크롭된 CSS스타일을 적용해야 하는 경우  
+        ```html
+        <div class="img">
+            <img src="이미지경로" class="crop-1400-img">
+        </div>
+        ```
+    - 하나의 이미지(1000px)로 PC, 모바일에서 모두 보이며, 모바일에서 좌우가 크롭된 CSS스타일을 적용해야 하는 경우  
+        ```html
+        <div class="img">
+            <img src="이미지경로" class="crop-1000-img">
+        </div>
+        ```
+    - PC이미지와 모바일이미지가 달라 분기처리가 필요한 경우
+        ```html
+        <div class="img">
+            <img src="PC 이미지경로" class="pc-img">
+            <img src="모바일 이미지경로" class="mob-img">
+        </div>
+        ```
+
+##### 상품설명
+
+: 상품상세 페이지의 제품상세, 특징, 사양, 배송/반품/교환 영역.
+
+- UI 경로: `src/features/products/productDetailContent/index.tsx`
+- CSS 경로: `src/features/products/productDetailContent/ProductDetailContent.module.scss`
+
+##### 기획전-설봉우체통
+
+- UI 경로: `src/app/(defaultLayout)/promotions/seolbong-postbox/page.tsx`
+- CSS 경로: `src/app/(defaultLayout)/promotions/[id]/_components/boardDetail/BoardDetail.module.scss`
+- 이미지 경로: `public/img/promotions`
+
+##### 기획전-신제품
+
+- UI 경로: `src/app/(defaultLayout)/promotions/new-products/page.tsx`
+- CSS 경로: `src/app/(defaultLayout)/promotions/[id]/_components/boardDetail/BoardDetail.module.scss`
+- 이미지 경로: `public/img/promotions`
+
+#### React.js 컴포넌트 관리
+
+##### 이벤트-우체통 캠페인
+
+- UI 경로: `src/app/(defaultLayout)/events/postbox-campaign/_components/postboxCampaignEvent/index.tsx`
+- CSS 경로: `src/app/(defaultLayout)/events/postbox-campaign/_components/postboxCampaignEvent/PostboxCampaignEvent.module.scss`
+- 이미지 경로: `public/img/events`
+
+##### 이벤트-리뉴얼
+
+- UI 경로: `src/app/(defaultLayout)/events/renewal/_components/renewalEvent/index.tsx`
+- CSS 경로: `src/app/(defaultLayout)/events/renewal/_components/renewalEvent/RenewalEvent.module.scss`
+- 이미지 경로: `public/img/events`
+
+##### 이벤트-스노우피크웨이
+
+- UI 경로: `src/app/(defaultLayout)/events/snowpeak-way/_components/boardContentDetail/index.tsx`
+- CSS 경로: `src/app/(defaultLayout)/events/snowpeak-way/_components/boardContentDetail/BoardContentDetail.module.scss`
+- 이미지 경로: `public/img/events`
+
+    </script>
+
+    <!-- markdown-it CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.0.0/dist/markdown-it.min.js"></script>
+    <!-- highlight.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    
+    <script>
+      // markdown-it 초기화 (highlight.js와 함께)
+      const md = window.markdownit({
+        html: true,
+        linkify: true,
+        typographer: true,
+        highlight: function (str, lang) {
+          if (lang && hljs.getLanguage(lang)) {
+            try {
+              return hljs.highlight(str, { language: lang }).value;
+            } catch (__) {}
+          }
+          return ''; // 기본 이스케이프 사용
+        }
+      });
+
+      // script 태그에서 마크다운 콘텐츠 가져오기
+      const markdownContent = document.getElementById('markdown-content').textContent;
+      
+      // 마크다운을 HTML로 변환하여 렌더링
+      document.getElementById('content').innerHTML = md.render(markdownContent);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .button-scroller {
+    --button-scroller-button-height: 3.3rem;
+    --button-scroller-button-font-size: 1.4rem;
+
+    width: 100%;
+
+    :global(.swiper-slide) {
+      &[data-clicked-slide='true'] {
+        font-weight: 500;
+        color: var(--black-color);
+      }
+    }
+
+    @include breakpoint(pc) {
+      --button-scroller-button-height: 3.8rem;
+      --button-scroller-button-font-size: 1.6rem;
+    }
+  }
+
+  .slide {
+    width: auto;
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--button-scroller-button-height);
+    padding: 0 1.4rem;
+    font-size: var(--button-scroller-button-font-size);
+    font-weight: 300;
+    color: var(--gray-700-color);
+    cursor: pointer;
+    background-color: var(--white-color);
+    border: 0.1rem solid var(--black-color);
+    border-radius: 3.8rem;
+
+    .button-scroller [data-clicked-slide='true'] & {
+      color: var(--white-color);
+      background-color: var(--black-color);
+    }
+  }
+}

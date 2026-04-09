@@ -1,0 +1,9 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .sidebar-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 18rem;
+  }
+}

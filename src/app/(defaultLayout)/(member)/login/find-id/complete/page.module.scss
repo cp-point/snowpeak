@@ -1,0 +1,29 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .result-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 2.4rem 0;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    text-align: center;
+    word-break: break-all;
+    border-top: 1px solid var(--gray-300-color);
+    border-bottom: 1px solid var(--gray-300-color);
+
+    @include breakpoint('pc') {
+      padding: 4rem 0;
+      font-size: 1.6rem;
+    }
+  }
+
+  .id-info {
+    font-weight: 500;
+    vertical-align: baseline;
+    color: var(--red-color);
+  }
+}

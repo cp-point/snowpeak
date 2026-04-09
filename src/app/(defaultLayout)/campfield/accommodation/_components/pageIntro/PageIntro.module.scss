@@ -1,0 +1,38 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .page-intro {
+    padding-top: 2rem;
+    margin-bottom: 1.4rem;
+    @include breakpoint(pc) {
+      padding-top: 1rem;
+      margin-bottom: 7rem;
+    }
+
+    .main {
+      font-family: var(--font-family-noto-serif-kr);
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1.56;
+
+      @include breakpoint(pc) {
+        font-size: 2.4rem;
+        line-height: 1.67;
+      }
+    }
+
+    .sub {
+      margin-top: 2rem;
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.71;
+      word-break: keep-all;
+
+      @include breakpoint(pc) {
+        margin-top: 2.8rem;
+        font-size: 1.8rem;
+        line-height: 1.67;
+      }
+    }
+  }
+}

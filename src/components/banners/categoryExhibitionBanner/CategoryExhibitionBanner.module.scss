@@ -1,0 +1,30 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .category-exhibition-banner {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 375 / 80;
+    overflow: hidden;
+
+    @include breakpoint('pc') {
+      aspect-ratio: 1600 / 160;
+    }
+  }
+
+  .img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    translate: -50% 0;
+
+    @include breakpoint('pc') {
+      left: 0;
+      width: 100%;
+      translate: 0 0;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .convenience-list {
+    padding-right: 4rem;
+    line-height: 1.71;
+    color: var(--gray-900-color);
+    @include breakpoint(pc) {
+      font-size: 1.6rem;
+      line-height: 2.25;
+    }
+  }
+
+  .convenience-item {
+    dd {
+      padding-left: 0.4rem;
+      word-break: keep-all;
+    }
+    @include breakpoint(pc) {
+      display: flex;
+      align-items: center;
+
+      dd {
+        padding-left: 0;
+      }
+    }
+  }
+
+  .label {
+    font-weight: 500;
+  }
+}

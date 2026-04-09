@@ -1,0 +1,13 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .info-list {
+    li {
+      & > div {
+        & > div {
+          text-align: left !important;
+        }
+      }
+    }
+  }
+}

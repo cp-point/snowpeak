@@ -1,0 +1,284 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .root {
+    --calendar-root-padding: 0;
+    --calendar-root-border-color: var(--gray-500-color);
+    --calendar-root-color: var(--black-color);
+    --calendar-root-font-weight: 300;
+    --calendar-accent-color: blue;
+    --calendar-accent-background-color: #f0f0ff;
+    --calendar-day-height: 3rem;
+    --calendar-day-width: 4.3rem;
+    --calendar-weekday-day-gap: 1rem;
+    --calendar-day-button-border-radius: 1.1rem;
+    --calendar-day-button-border: 0;
+    --calendar-day-button-width: 3rem;
+    --calendar-day-button-height: 2.3rem;
+    --calendar-day-font-size: 1.5rem;
+    --calendar-day-selected-font-weight: 600;
+    --calendar-day-outside-color: var(--gray-500-color);
+    --calendar-day-border-radius: 50%;
+    --calendar-day-font-weight: 300;
+    --calendar-disabled-opacity: 0.5;
+    --calendar-today-background-color: var(--black-color);
+    --calendar-today-color: var(--black-color);
+    --calendar-today-opacity: 0.3;
+    --calendar-saturday-color: var(--calendar-root-color);
+    --calendar-sunday-color: var(--calendar-root-color);
+    --calendar-selected-background-color: var(--gray-900-color);
+    --calendar-selected-color: var(--white-color);
+    --calendar-selected-opacity: 1;
+    --calendar-dropdown-gap: 0.5rem;
+    --calendar-months-gap: 2rem;
+    --calendar-month-caption-font-size: 1.8rem;
+    --calendar-nav-height: auto;
+    --calendar-nav-button-disabled-opacity: 0.5;
+    --calendar-nav-button-width: var(--calendar-nav-height);
+    --calendar-range-middle-background-color: var(
+      --calendar-accent-background-color
+    );
+    --calendar-range-middle-color: inherit;
+    --calendar-range-start-color: white;
+    --calendar-range-start-background: linear-gradient(
+      var(--calendar-gradient-direction),
+      transparent 50%,
+      var(--calendar-range-middle-background-color) 50%
+    );
+    --calendar-range-start-date-background-color: var(--calendar-accent-color);
+    --calendar-range-end-background: linear-gradient(
+      var(--calendar-gradient-direction),
+      var(--calendar-range-middle-background-color) 50%,
+      transparent 50%
+    );
+    --calendar-range-end-color: white;
+    --calendar-range-end-date-background-color: var(--calendar-accent-color);
+    --calendar-week-number-border-radius: 100%;
+    --calendar-week-number-border: 2px solid transparent;
+    --calendar-week-number-height: var(--calendar-day-height);
+    --calendar-week-number-opacity: 0.75;
+    --calendar-week-number-width: var(--calendar-day-width);
+    --calendar-week-number-text-align: center;
+    --calendar-weekday-black-color: var(--black-color);
+    --calendar-weekday-width: var(--calendar-day-button-width);
+    --calendar-weekday-height: var(--calendar-day-button-height);
+    --calendar-weekday-font-size: 1.7rem;
+    --calendar-weekday-font-weight: var(--calendar-root-font-weight);
+    --calendar-gradient-direction: 90deg;
+    --calendar-next-prev-button-border-color: transparent;
+
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--calendar-root-padding);
+    font-weight: var(--calendar-root-font-weight);
+    color: var(--calendar-root-color);
+    border-radius: 0;
+
+    @include breakpoint('pc') {
+      --calendar-day-font-size: 1.4rem;
+      --calendar-month-caption-font-size: 1.4rem;
+      --calendar-weekday-font-size: 1.4rem;
+    }
+  }
+
+  .day {
+    width: var(--calendar-day-width);
+    height: var(--calendar-day-height);
+    padding-top: 4px;
+    font-size: 0;
+    vertical-align: top;
+    text-align: center;
+    border-radius: var(--calendar-day-border-radius);
+    transition:
+      background-color var(--ui-transition-duration),
+      font-weight var(--ui-transition-duration),
+      color var(--ui-transition-duration);
+
+    &:first-child:not(.outside) {
+      color: var(--calendar-sunday-color);
+    }
+
+    &:last-child:not(.outside) {
+      color: var(--calendar-saturday-cxwolor);
+    }
+
+    &.today:not(.outside) {
+      font-weight: 600;
+      color: var(--calendar-today-color);
+      background-color: var(--white-color);
+    }
+
+    &.outside {
+      color: var(--calendar-day-outside-color);
+    }
+
+    &.selected {
+      position: relative;
+
+      &::before {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        width: 100%;
+        height: var(--calendar-day-button-height);
+        content: '';
+        background-color: var(--calendar-selected-background-color);
+      }
+
+      // &:is(.range-start, .range-end) {
+      //   &::before {
+      //     content: none;
+      //   }
+      // }
+
+      &.range-start:not(.range-end) {
+        &::before {
+          left: 50%;
+        }
+      }
+
+      &.range-end:not(.range-start) {
+        &::before {
+          left: -50%;
+        }
+      }
+
+      &.range-start.range-end {
+        &::before {
+          content: none;
+        }
+      }
+
+      &:first-child:not(.outside) {
+        color: var(--calendar-selected-color);
+      }
+
+      &:last-child:not(.outside) {
+        color: var(--calendar-selected-color);
+      }
+
+      // &.today:not(.outside) {
+      //   background-color: var(--calendar-selected-background-color);
+      //   opacity: var(--calendar-selected-opacity);
+      // }
+    }
+  }
+
+  .day-button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--calendar-day-button-width);
+    height: var(--calendar-day-button-height);
+    padding: 0 0 0.1rem;
+    margin: 0;
+    font: inherit;
+    font-size: var(--calendar-day-font-size);
+    font-weight: var(--calendar-day-font-weight);
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: var(--calendar-day-button-border);
+    border-radius: var(--calendar-day-button-border-radius);
+
+    &:hover {
+      background-color: var(--gray-400-color);
+    }
+
+    &:disabled {
+      cursor: revert;
+    }
+
+    .day.selected & {
+      font-weight: var(--calendar-day-selected-font-weight);
+      font-weight: 300;
+      color: var(--calendar-selected-color);
+      background-color: var(--calendar-selected-background-color);
+      opacity: var(--calendar-selected-opacity);
+    }
+
+    .day.selected.today:not(.outside) & {
+      background-color: var(--calendar-selected-background-color);
+      opacity: var(--calendar-selected-opacity);
+    }
+  }
+
+  .months {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 3rem;
+    }
+  }
+
+  .month-caption {
+    display: flex;
+    place-content: center center;
+    height: var(--calendar-nav-height);
+    margin-bottom: 2rem;
+    font-size: var(--calendar-month-caption-font-size);
+    font-weight: 300;
+  }
+
+  .month-grid {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .weekday {
+    width: var(--calendar-weekday-width);
+    height: var(--calendar-weekday-height);
+    padding-bottom: var(--calendar-weekday-day-gap);
+    font-size: var(--calendar-weekday-font-size);
+    font-weight: var(--calendar-weekday-font-weight);
+    color: var(--calendar-weekday-black-color);
+    text-align: center;
+    text-transform: var(--calendar-weekday-text-transform);
+  }
+
+  .week-number {
+    width: var(--calendar-week-number-width);
+    height: var(--calendar-week-number-height);
+    font-size: small;
+    font-weight: 400;
+    text-align: var(--calendar-week-number-text-align);
+    border: var(--calendar-week-number-border);
+    border-radius: var(--calendar-week-number-border-radius);
+    opacity: var(--calendar-week-number-opacity);
+  }
+
+  .disabled {
+    opacity: var(--calendar-disabled-opacity);
+  }
+
+  .hidden {
+    visibility: hidden;
+    color: var(--calendar-range-start-color);
+  }
+
+  .range-start {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .range-middle {
+  }
+
+  .range-end {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+
+    &.range-start {
+      border-radius: 0;
+    }
+  }
+
+  .focusable {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,86 @@
+@layer components {
+  .textarea {
+    --textarea-font-color: var(--input-text-color);
+    --textarea-border-color: var(--input-border-color);
+    --textarea-bg-color: var(--input-bg-color);
+    --textarea-min-width: 12rem;
+    --textarea-min-height: 15.6rem;
+    --textarea-padding: var(--input-medium-padding);
+    --textarea-border-width: 0.1rem;
+    --textarea-radius: 0;
+    --textarea-font-size: var(--input-medium-font-size);
+
+    min-width: var(--textarea-min-width);
+    min-height: var(--textarea-min-height);
+    padding: var(--textarea-padding);
+    font-family: 'SUIT', sans-serif;
+    font-size: var(--textarea-font-size);
+    font-weight: var(--input-font-weight);
+    vertical-align: middle;
+    color: var(--textarea-font-color);
+    resize: none;
+    background-color: var(--textarea-bg-color);
+    border: var(--textarea-border-width) solid var(--textarea-border-color);
+    border-radius: var(--textarea-radius);
+    transition: all var(--ui-transition-duration);
+
+    &::placeholder {
+      --textarea-font-color: var(--input-text-placeholder-color);
+    }
+
+    &:hover {
+      --textarea-border-color: var(--gray-500-color);
+    }
+
+    &:read-only {
+      --textarea-bg-color: var(--input-bg-disabled-color);
+
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    &:disabled {
+      --textarea-font-color: var(--input-text-disabled-color);
+      --textarea-bg-color: var(--input-bg-disabled-color);
+
+      cursor: not-allowed;
+    }
+  }
+
+  .is-valid {
+    --textarea-border-color: var(--input-valid-color);
+
+    &:hover {
+      --textarea-border-color: var(--input-valid-color);
+    }
+  }
+
+  .is-invalid {
+    --textarea-border-color: var(--input-invalid-color);
+
+    &:hover {
+      --textarea-border-color: var(--input-invalid-color);
+    }
+  }
+
+  .block {
+    flex: 1;
+    width: 100%;
+  }
+
+  .xsmall {
+    --textarea-field-height: var(--input-xsmall-height);
+    --textarea-field-padding: var(--input-xsmall-padding);
+    --textarea-field-font-size: var(--input-xsmall-font-size);
+  }
+
+  .small {
+    --textarea-padding: var(--input-small-padding);
+    --textarea-font-size: var(--input-small-font-size);
+  }
+
+  .large {
+    --textarea-padding: var(--input-large-padding);
+    --textarea-font-size: var(--input-large-font-size);
+  }
+}

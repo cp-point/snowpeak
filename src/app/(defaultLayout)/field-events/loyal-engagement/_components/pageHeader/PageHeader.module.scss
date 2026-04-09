@@ -1,0 +1,44 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer layouts {
+  .page-header {
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: flex-end;
+      margin-top: 5.5rem;
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .left {
+    @include breakpoint('pc') {
+      margin-right: auto;
+    }
+  }
+
+  .right {
+    @include breakpoint('pc') {
+      margin-left: auto;
+    }
+  }
+
+  .title {
+    font-family: 'AdobeGaramondPro', 'NotoSerifKR', sans-serif;
+    font-size: 3rem;
+    line-height: 1.05;
+    color: var(--black-color);
+    @include breakpoint('pc') {
+      &.is-size-1 {
+        font-size: 3rem;
+      }
+
+      &.is-size-2 {
+        font-size: 5rem;
+      }
+
+      &.is-size-3 {
+        font-size: 7rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    max-width: 52rem;
+    padding: 20rem var(--main-padding-inline);
+    margin: 0 auto;
+
+    @include breakpoint('pc') {
+      padding: 30rem 0;
+    }
+
+    & > section {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .title {
+    margin-bottom: 4rem;
+    font-size: 2.8rem;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 5rem;
+      font-size: 4rem;
+    }
+  }
+
+  .description {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    text-align: center;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 2.5rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid var(--gray-300-color);
+    border-bottom: 1px solid var(--gray-300-color);
+  }
+
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    & > li {
+      display: flex;
+      width: 100%;
+
+      &:not(:first-child) {
+        margin-top: 0.8rem;
+      }
+    }
+  }
+
+  .info-label {
+    position: relative;
+    width: 10rem;
+    padding-right: 1rem;
+    margin-right: 1rem;
+
+    &::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      color: var(--gray-700-color);
+      content: '|';
+    }
+
+    @include breakpoint('pc') {
+      width: 11.6rem;
+    }
+  }
+
+  .info-value {
+    font-weight: 300;
+    color: var(--gray-700-color);
+  }
+
+  .link {
+    margin-top: 4rem;
+    font-size: 1.6rem;
+
+    @include breakpoint('pc') {
+      margin-top: 5rem;
+    }
+  }
+}

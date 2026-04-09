@@ -1,0 +1,81 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .stepper {
+    --stepper-min-width: 10rem;
+    --stepper-height: 3.2rem;
+    --stepper-icon-size: 1.6rem;
+    --stepper-input-font-size: 1.6rem;
+
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--stepper-min-width);
+    height: var(--stepper-height);
+    padding: 0 1rem;
+    border: 0.1rem solid var(--gray-400-color);
+
+    &.small {
+      --stepper-min-width: 8.4rem;
+      --stepper-height: 2.6rem;
+      --stepper-input-font-size: 1.4rem;
+    }
+
+    &.is-valid {
+      border-color: var(--input-valid-color);
+    }
+
+    &.is-invalid {
+      border-color: var(--input-invalid-color);
+    }
+
+    :is(&:has(.input:disabled), &:has(.input:read-only)) {
+      background-color: var(--input-bg-disabled-color);
+    }
+
+    @include breakpoint('pc') {
+      --stepper-min-width: 10rem;
+      --stepper-height: 4.8rem;
+
+      &.small {
+        --stepper-min-width: 10rem;
+        --stepper-height: 3.2rem;
+      }
+    }
+  }
+
+  .button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--stepper-icon-size);
+    color: var(--black-color);
+    background-color: transparent;
+    border-radius: 0.4rem;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--gray-300-color);
+    }
+
+    &:disabled {
+      color: var(--input-text-disabled-color);
+      cursor: not-allowed;
+    }
+  }
+
+  .input {
+    flex-grow: 1;
+    font-size: var(--stepper-input-font-size);
+    font-weight: 500;
+    color: var(--gray-900-color);
+    text-align: center;
+    pointer-events: none;
+    background-color: transparent;
+    border: none;
+
+    .stepper:has(.input:disabled) & {
+      color: var(--input-text-disabled-color);
+    }
+  }
+}

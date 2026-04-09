@@ -1,0 +1,37 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# 퍼블리싱 가이드
+
+## 프로젝트 환경
+
+- Next.js(15.3.2), React.js(19.0.0)
+
+## 컴포넌트 구조
+
+component/
+├── index.ts
+├── Component.ui.tsx
+├── Component.module.scss
+├── Component.context.tsx
+├── Component.provider.tsx
+├── Component.types.ts
+└── Component.stories.tsx
+
+- index.ts: 외부에서 import 할 것만 export
+- ui.tsx: 컴포넌트 ui에 대한 정의
+- module.scss: kebab-case 표기법
+- context.tsx: react의 context api
+- provider.tsx: context의 provider
+- types.ts: 컴포넌트의 타입
+- stories.tsx: 컴포넌트의 스토리북관리
+
+
+## 아이콘 관리
+
+- 모든 아이콘은 SVG 컴포넌트로 정의.
+- 아이콘 컴포넌트는 `src/components/icon` 폴더에 저장.
+- 아이콘의 색상은 `currentColor`로 설정하여 부모 컴포넌트의 색상을 상속받도록 함.
+- 아이콘의 크기는 1em으로 설정하여 부모 컴포넌트의 폰트 크기에 맞게 자동으로 조정되도록 함.

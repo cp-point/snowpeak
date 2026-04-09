@@ -1,0 +1,54 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .field-sketch {
+    margin-top: 6rem;
+    overflow: hidden;
+
+    @include breakpoint('pc') {
+      width: 100%;
+    }
+
+    .inner {
+      --field-slide-width: 140rem;
+      @include breakpoint('pc') {
+        padding-left: calc((100% - var(--field-slide-width)) / 2);
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 5.8rem;
+    }
+  }
+
+  .title {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2.4rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 3.4rem;
+    }
+  }
+
+  .desc {
+    margin-top: 0.7rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+}

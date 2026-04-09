@@ -1,0 +1,100 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .container {
+    display: flex;
+  }
+
+  .text-scroller {
+    flex-grow: 1;
+    width: 100%;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      width: 5rem;
+      height: 100%;
+      pointer-events: none;
+      content: '';
+      background-image: linear-gradient(
+        to right,
+        var(--white-color) 10%,
+        #fff0
+      );
+      opacity: 1;
+      transition: opacity var(--ui-transition-duration);
+    }
+
+    &::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      width: 5rem;
+      height: 100%;
+      pointer-events: none;
+      content: '';
+      background-image: linear-gradient(to left, var(--white-color) 10%, #fff0);
+      opacity: 1;
+      transition: opacity var(--ui-transition-duration);
+    }
+
+    .container.is-reach-beginning & {
+      &::before {
+        opacity: 0;
+      }
+    }
+
+    .container.is-reach-end & {
+      &::after {
+        opacity: 0;
+      }
+    }
+
+    :global(.swiper-slide) {
+      font-weight: 300;
+      color: var(--gray-700-color);
+
+      &[data-clicked-slide='true'] {
+        font-weight: 500;
+        color: var(--black-color);
+      }
+
+      [role='button'] {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :is(.prev-button, .next-button) svg {
+    font-size: 2rem;
+    color: var(--black-color);
+    transition: color var(--ui-transition-duration);
+  }
+
+  .prev-button {
+    background-color: var(--white-color);
+
+    &:disabled svg {
+      color: var(--gray-300-color);
+    }
+  }
+
+  .next-button {
+    background-color: var(--white-color);
+
+    &:disabled svg {
+      color: var(--gray-300-color);
+    }
+  }
+}

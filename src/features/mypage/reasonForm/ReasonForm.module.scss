@@ -1,0 +1,36 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .delivery-form {
+    margin-top: 4rem;
+  }
+
+  .select {
+    width: 100%;
+    @include breakpoint('pc') {
+      width: 34rem;
+    }
+  }
+
+  .text-field {
+    margin-top: 1rem;
+
+    &.width {
+      @include breakpoint('pc') {
+        width: 34rem;
+      }
+    }
+  }
+
+  .text-heading {
+    margin-top: 3rem;
+  }
+
+  .guide-title {
+    font-size: 1.4rem;
+  }
+
+  .exchnage-list {
+    margin-top: 1rem;
+  }
+}

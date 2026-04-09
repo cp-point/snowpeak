@@ -1,0 +1,11 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .cart-explain-list {
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+}

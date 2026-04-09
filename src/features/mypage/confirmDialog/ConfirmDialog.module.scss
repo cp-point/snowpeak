@@ -1,0 +1,30 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content {
+    min-height: 21.4rem;
+  }
+
+  .dialog-desc {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+    text-align: center;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+
+    & > button {
+      @include breakpoint('pc') {
+        flex: none;
+        width: 15rem;
+      }
+    }
+  }
+}

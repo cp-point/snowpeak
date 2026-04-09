@@ -1,0 +1,93 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      width: 140rem;
+    }
+  }
+
+  .scroller {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .progress {
+    position: relative;
+    height: 0.1rem;
+    margin-top: 3rem;
+    overflow: hidden;
+    background-color: var(--gray-500-color);
+
+    @include breakpoint('pc') {
+      margin-top: 8.6rem;
+    }
+  }
+
+  .bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 0.2rem;
+    background-color: var(--black-color);
+    transition: translate var(--ui-transition-duration);
+
+    @include breakpoint('pc') {
+      height: 0.1rem;
+    }
+  }
+
+  .product {
+    max-width: 42rem;
+  }
+
+  .product-image {
+    position: relative;
+    width: 100%;
+    max-width: 42rem;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-image-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+  }
+
+  .product-info {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 2.4rem;
+    }
+  }
+
+  .product-info-type {
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+    line-height: 1.43;
+    color: var(--gray-700-color);
+  }
+
+  .product-info-title {
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.7;
+
+    @include ellipsis(2);
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+      line-height: 1.5;
+    }
+  }
+
+  .slide {
+    max-width: 42rem;
+  }
+}

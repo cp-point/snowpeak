@@ -1,0 +1,124 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .board-list {
+    --board-list-type-width: 3.8rem;
+
+    width: 100%;
+  }
+
+  .item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: 100%;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      padding: 1.8rem;
+    }
+  }
+
+  .number {
+    @include ellipsis(1);
+
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 2.6rem;
+    margin-top: 0.1rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      align-self: center;
+      width: 8.4rem;
+      padding-right: 0.5rem;
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+  }
+
+  .category {
+    @include ellipsis(1);
+
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      width: 14.5rem;
+      padding-right: 0.5rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .title-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: calc(100% - 7rem);
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 0;
+      align-items: center;
+      width: calc(100% - 35rem);
+    }
+  }
+
+  .name-box {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 1.4rem;
+      width: 100%;
+    }
+  }
+
+  .name {
+    font-size: 1.4rem;
+
+    @include ellipsis(1);
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .product-number {
+    flex-shrink: 0;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.9rem;
+    color: var(--gray-700-color);
+    border: 1px solid var(--gray-700-color);
+    border-radius: 0.8rem;
+
+    @include breakpoint('pc') {
+      font-size: 1.2rem;
+      border-radius: 1.1rem;
+    }
+  }
+
+  .download {
+    flex-shrink: 0;
+    margin-left: auto;
+
+    & > span {
+      @include breakpoint('pc') {
+        font-size: 1.6rem;
+        font-weight: 300;
+      }
+    }
+
+    @include breakpoint('pc') {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+  }
+}

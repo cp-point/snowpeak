@@ -1,0 +1,77 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@keyframes loading-motion {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .loading {
+    --loading-dot-gap: 0.5em;
+    --loading-transition-duration: var(--ui-transition-duration);
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--loading-transition-duration);
+  }
+
+  .loading-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    background-color: var(--button-font-color);
+    border-radius: 50%;
+    animation-name: loading-motion;
+    animation-duration: 1.6s;
+    animation-iteration-count: infinite;
+
+    &:not(:first-child) {
+      margin-left: var(--loading-dot-gap);
+    }
+
+    &:first-child {
+      animation-delay: 0;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.8s;
+    }
+
+    // .button:disabled & {
+    //   background-color: var(--ui-disabled-text-color);
+    // }
+
+    // .button:disabled.outline & {
+    //   background-color: var(--ui-disabled-text-color);
+    // }
+
+    // .button:disabled.primary.outline & {
+    //   background-color: var(--primary-color);
+    // }
+  }
+
+  .is-active {
+    z-index: auto;
+    opacity: 1;
+  }
+}

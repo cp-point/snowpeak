@@ -1,0 +1,2 @@
+export const SWIPER_COMMON_SPEED = 1200;
+export const SWIPER_COMMON_DELAY = 3000;

@@ -1,0 +1,34 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    width: 100%;
+    max-width: 140rem;
+    padding: 0 var(--main-padding-inline);
+    margin: 6rem auto 20rem;
+
+    @include breakpoint('pc') {
+      padding: 0;
+    }
+  }
+
+  .validation-list {
+    display: grid;
+    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fit, minmax(32.6rem, 1fr));
+    gap: 5rem 3.2rem;
+
+    & > li {
+      & > a {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+    }
+  }
+
+  .validation-item-name {
+    font-size: 2rem;
+    color: var(--white-color);
+  }
+}

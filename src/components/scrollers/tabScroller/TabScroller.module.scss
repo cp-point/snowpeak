@@ -1,0 +1,112 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .container {
+    --tabs-list-border-color: var(--black-color);
+    --tabs-list-border-width: 0.1rem;
+    --tabs-trigger-flex: none;
+    --tabs-trigger-font-size: 1.4rem;
+    --tabs-trigger-height: 6rem;
+    --tabs-trigger-padding: 0 0;
+    --tabs-trigger-bg-color: var(--white-color);
+    --tabs-trigger-font-color: var(--gray-700-color);
+    --tabs-trigger-font-weight: 300;
+    --tabs-trigger-border-width: 0.3rem;
+    --tabs-trigger-border-color: transparent;
+
+    display: flex;
+    border-bottom: var(--tabs-list-border-width) solid
+      var(--tabs-list-border-color);
+
+    @include breakpoint('pc') {
+      --tabs-trigger-font-size: 2rem;
+      --tabs-trigger-height: 7rem;
+    }
+  }
+
+  .tab-scroller {
+    flex-grow: 1;
+    width: 100%;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      width: 5rem;
+      height: 100%;
+      pointer-events: none;
+      content: '';
+      background-image: linear-gradient(
+        to right,
+        var(--white-color) 10%,
+        #fff0
+      );
+      opacity: 1;
+      transition: opacity var(--ui-transition-duration);
+    }
+
+    &::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      width: 5rem;
+      height: 100%;
+      pointer-events: none;
+      content: '';
+      background-image: linear-gradient(to left, var(--white-color) 10%, #fff0);
+      opacity: 1;
+      transition: opacity var(--ui-transition-duration);
+    }
+
+    .container.is-reach-beginning & {
+      &::before {
+        opacity: 0;
+      }
+    }
+
+    .container.is-reach-end & {
+      &::after {
+        opacity: 0;
+      }
+    }
+
+    :global(.swiper-slide) {
+      position: relative;
+      display: flex;
+      flex: var(--tabs-trigger-flex);
+      align-items: center;
+      justify-content: center;
+      height: var(--tabs-trigger-height);
+      padding: var(--tabs-trigger-padding);
+      font-size: var(--tabs-trigger-font-size);
+      font-weight: var(--tabs-trigger-font-weight);
+      color: var(--tabs-trigger-font-color);
+      cursor: pointer;
+      background-color: var(--tabs-trigger-bg-color);
+      transition: all var(--ui-transition-duration);
+
+      &::after {
+        position: absolute;
+        bottom: -0.1rem;
+        left: 0;
+        width: 100%;
+        height: var(--tabs-trigger-border-width);
+        content: '';
+        background-color: var(--tabs-trigger-border-color);
+      }
+
+      &:hover {
+        --tabs-trigger-font-color: var(--black-color);
+        --tabs-trigger-font-weight: 500;
+      }
+
+      &[data-clicked-slide='true'] {
+        --tabs-trigger-border-color: var(--black-color);
+        --tabs-trigger-font-color: var(--black-color);
+        --tabs-trigger-font-weight: 500;
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .heading {
+    margin: 1.6666em 0 0.8333em;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &.is-default-font-family {
+      font-family: 'NotoSansCJKKR', sans-serif;
+    }
+
+    &.is-size-2 {
+      font-size: 1.6rem;
+    }
+
+    &.is-size-3 {
+      font-size: 1.8rem;
+    }
+
+    &.is-size-4 {
+      font-size: 2.4rem;
+    }
+
+    &.is-size-5 {
+      font-size: 3rem;
+    }
+
+    &.is-size-6 {
+      font-size: 4rem;
+    }
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+
+      &.is-size-2 {
+        font-size: 2.2rem;
+      }
+
+      &.is-size-3 {
+        font-size: 2.6rem;
+      }
+
+      &.is-size-4 {
+        font-size: 4rem;
+      }
+
+      &.is-size-5 {
+        font-size: 5rem;
+      }
+
+      &.is-size-6 {
+        font-size: 6rem;
+      }
+    }
+  }
+}

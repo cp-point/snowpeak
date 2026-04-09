@@ -1,0 +1,9 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--black-color);
+  }
+}

@@ -1,0 +1,161 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .breadcrumb {
+    & > li {
+      a,
+      svg {
+        color: var(--white-color);
+      }
+    }
+  }
+
+  .main {
+    --z-index-fixed-container: -1;
+    --z-index-dim: 0;
+    --z-index-flow-container: 1;
+    --z-index-sticky-container: 2;
+    --padding-mobile: 4rem;
+    --text-width: 29rem;
+
+    padding: 0;
+
+    @include breakpoint('sm') {
+      --text-width: 45rem;
+    }
+
+    @include breakpoint('lg') {
+      --text-width: 58rem;
+    }
+
+    @include breakpoint('pc') {
+      --text-width: 70rem;
+    }
+  }
+
+  .fixed-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-fixed-container);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    pointer-events: none;
+
+    & > img {
+      object-fit: cover;
+      opacity: 0;
+    }
+  }
+
+  .dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-dim);
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 0.7);
+    opacity: 0;
+  }
+
+  .title {
+    max-width: 140rem;
+    padding: 0 var(--main-padding-inline);
+    margin: 0 auto;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 5rem;
+    color: var(--white-color);
+  }
+
+  .sticky-container {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-sticky-container);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0 var(--padding-mobile);
+
+    @include breakpoint('pc') {
+      position: relative;
+      top: unset;
+      padding: 0;
+    }
+  }
+
+  .section-intro {
+    position: relative;
+    height: 250vh;
+    height: 250dvh;
+    padding-top: 30vh;
+    padding-top: 30dvh;
+
+    @include breakpoint('pc') {
+      height: auto;
+      padding-top: 0;
+      margin-top: 20vh;
+    }
+  }
+
+  .intro-content {
+    width: var(--text-width);
+    margin: 0 auto;
+  }
+
+  .intro-text01 {
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 1.4rem;
+    line-height: 4.8rem;
+    color: var(--white-color);
+
+    @include breakpoint('pc') {
+      font-size: 2rem;
+      line-height: 3.2rem;
+    }
+  }
+
+  .intro-text02 {
+    margin-top: 3rem;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 2rem;
+    line-height: 3.6rem;
+    color: var(--white-color);
+
+    @include breakpoint('pc') {
+      margin-top: 6.8rem;
+      font-size: 3.8rem;
+      line-height: 6rem;
+    }
+  }
+
+  .intro-text03 {
+    margin-top: 4rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    line-height: 2.4rem;
+    color: var(--white-color);
+
+    @include breakpoint('pc') {
+      margin-top: 8.4rem;
+      font-size: 1.8rem;
+      line-height: 3.4rem;
+    }
+  }
+
+  .section-padding {
+    z-index: 5;
+    width: 100%;
+    height: 6.8rem;
+    background-color: var(--white-color);
+
+    @include breakpoint('pc') {
+      height: 17.2rem;
+    }
+  }
+}

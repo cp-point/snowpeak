@@ -1,0 +1,22 @@
+@layer components {
+  .more-button {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--gray-700-color);
+
+    &.black {
+      color: var(--black-color);
+    }
+
+    &.small {
+      font-size: 1.2rem;
+    }
+
+    &.large {
+      font-size: 1.6rem;
+    }
+  }
+}

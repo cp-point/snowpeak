@@ -1,0 +1,140 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .button {
+    --button-font-color: var(--white-color);
+    --button-border-color: var(--gray-950-color);
+    --button-bg-color: var(--gray-950-color);
+    --button-min-width: 7rem;
+    --button-height: var(--input-medium-height);
+    --button-padding: 0 1em;
+    --button-font-size: 1.4rem;
+    --button-border-width: 0.1rem;
+    --button-line-height: calc(
+      var(--button-height) + var(--button-border-width) * 2
+    );
+    --button-radius: 0;
+    --button-transition-duration: var(--ui-transition-duration);
+
+    position: relative;
+    display: inline-flex;
+    gap: 0.25em;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--button-min-width);
+    height: var(--button-height);
+    padding: var(--button-padding);
+    font-size: var(--button-font-size);
+    font-weight: 400;
+    line-height: var(--button-line-height);
+    vertical-align: middle;
+    color: var(--button-font-color);
+    text-align: center;
+    white-space: nowrap;
+    background-color: var(--button-bg-color);
+    border: var(--button-border-width) solid var(--button-border-color);
+    border-radius: var(--button-radius);
+    transition: all var(--button-transition-duration);
+
+    &:hover {
+      --button-bg-color: var(--black-color);
+    }
+
+    &:active {
+      --button-bg-color: #323232;
+    }
+
+    &:is(&:disabled, &.is-disabled) {
+      --button-font-color: var(--gray-500-color);
+      --button-border-color: var(--gray-200-color);
+      --button-bg-color: var(--gray-200-color);
+
+      cursor: not-allowed;
+
+      &:hover {
+        --button-border-hover-color: var(--gray-200-color);
+      }
+    }
+  }
+
+  .block {
+    display: flex;
+    flex: 1;
+    width: 100%;
+  }
+
+  .xsmall {
+    --button-min-width: auto;
+    --button-height: var(--input-xsmall-height);
+    --button-font-size: 1.2rem;
+  }
+
+  .small {
+    --button-min-width: auto;
+    --button-height: var(--input-small-height);
+  }
+
+  .large {
+    --button-min-width: 8rem;
+    --button-height: var(--input-large-height);
+    --button-font-size: 1.6rem;
+  }
+
+  .long {
+    --button-min-width: 20rem;
+    --button-font-size: 1.4rem;
+
+    height: 4rem;
+    @include breakpoint('pc') {
+      height: var(--button-height);
+
+      --button-min-width: 23.5rem;
+      --button-font-size: 1.6rem;
+    }
+  }
+
+  .gray {
+    --button-font-color: var(--black-color);
+    --button-border-color: var(--gray-300-color);
+    --button-bg-color: var(--gray-300-color);
+
+    &:hover {
+      --button-border-color: #d6d6d6;
+      --button-bg-color: #d6d6d6;
+    }
+
+    &:active {
+      --button-border-color: #f0f0f0;
+      --button-bg-color: #f0f0f0;
+    }
+  }
+
+  .outline {
+    --button-font-color: var(--black-color);
+    --button-border-color: var(--gray-900-color);
+    --button-bg-color: var(--white-color);
+
+    &:hover {
+      --button-bg-color: #f5f5f5;
+    }
+
+    &:active {
+      --button-bg-color: var(--white-color);
+    }
+
+    :is(&:disabled, &.is-disabled) {
+      --button-font-color: var(--input-disabled-text-color);
+      --button-border-color: var(--input-disabled-line-color);
+      --button-bg-color: var(--input-white-bg-color);
+    }
+  }
+
+  .icon {
+    --button-min-width: var(--button-height);
+    --button-padding: 0;
+  }
+
+  .is-loading {
+    position: relative;
+  }
+}

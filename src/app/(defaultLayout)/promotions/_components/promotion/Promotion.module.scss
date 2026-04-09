@@ -1,0 +1,13 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .action {
+    display: flex;
+    justify-content: center;
+    margin-top: 4rem;
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+}

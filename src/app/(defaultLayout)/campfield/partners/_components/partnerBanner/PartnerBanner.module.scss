@@ -1,0 +1,25 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .banner-wrap {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 8rem;
+    margin-top: 5rem;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--white-color);
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: cover;
+
+    @include breakpoint('pc') {
+      height: 16rem;
+      margin-top: 8.3rem;
+      font-size: 2.6rem;
+    }
+  }
+}

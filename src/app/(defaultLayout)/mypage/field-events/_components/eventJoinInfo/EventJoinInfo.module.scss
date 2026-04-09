@@ -1,0 +1,21 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .info-list {
+    li {
+      & > div {
+        & > div {
+          text-align: left !important;
+        }
+      }
+    }
+  }
+
+  .content-header {
+    margin-top: 2rem;
+
+    @include breakpoint('pc') {
+      margin-top: 5rem;
+    }
+  }
+}

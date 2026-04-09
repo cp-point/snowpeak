@@ -1,0 +1,146 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .board-detail {
+    width: 100%;
+
+    @include breakpoint('pc') {
+      padding: 3rem 0 0;
+    }
+  }
+
+  .header {
+    padding-bottom: 1.3rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      position: relative;
+      padding-bottom: 0;
+      margin-bottom: 2.4rem;
+      border-bottom: 0;
+    }
+  }
+
+  .header-top {
+    margin-bottom: 0.3rem;
+
+    @include breakpoint('pc') {
+      margin-bottom: 1.4rem;
+    }
+  }
+
+  .title {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    font-size: 1.6rem;
+    line-height: 1.13;
+
+    @include breakpoint('pc') {
+      position: static;
+      font-size: 2.2rem;
+    }
+  }
+
+  .sub-title {
+    width: 100%;
+    margin-top: 0.4rem;
+    font-size: 1.4rem;
+    line-height: 1.29;
+
+    @include breakpoint('pc') {
+      width: auto;
+      margin-left: 1.4rem;
+      font-size: 1.6rem;
+      font-weight: 300;
+    }
+  }
+
+  .date {
+    margin-top: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      margin-top: 1.9rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .share-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 2.4rem;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      top: auto;
+      bottom: 0;
+      font-size: 3.2rem;
+    }
+  }
+
+  .content-area {
+    min-height: 320px;
+
+    @include breakpoint('pc') {
+      min-height: 400px;
+    }
+
+    // 신제품 스타일
+    :global(.products-swiper) {
+      position: relative;
+
+      :global(.swiper-slide) {
+        img {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1400 / 930;
+          object-fit: cover;
+        }
+      }
+
+      :global(.swiper-button-prev) {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        z-index: 1;
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+        background-image: url('/img/common/swiper-left-chevron.webp');
+        background-position: center;
+        background-size: cover;
+        transform: translateY(-50%);
+
+        @include breakpoint('pc') {
+          width: 7rem;
+          height: 7rem;
+        }
+      }
+
+      :global(.swiper-button-next) {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        z-index: 1;
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+        background-image: url('/img/common/swiper-right-chevron.webp');
+        background-position: center;
+        background-size: cover;
+        transform: translateY(-50%);
+
+        @include breakpoint('pc') {
+          width: 7rem;
+          height: 7rem;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .top-area {
+    @include breakpoint('pc') {
+      height: 0;
+      padding-top: 0;
+    }
+  }
+
+  .intro {
+    position: relative;
+    left: calc(var(--main-padding-inline) * -1);
+    width: calc(100% + var(--main-padding-inline) * 2);
+    height: 66.7rem;
+
+    @include breakpoint('pc') {
+      position: static;
+      width: 100%;
+      height: 108rem;
+    }
+  }
+
+  .video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 66.7rem;
+    overflow: hidden;
+
+    @include breakpoint('pc') {
+      height: 108rem;
+    }
+
+    video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      translate: -50% -50%;
+
+      @include breakpoint('pc') {
+        // aspect-ratio: 1920 / 1080;
+      }
+    }
+  }
+}

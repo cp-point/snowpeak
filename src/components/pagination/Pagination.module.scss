@@ -1,0 +1,42 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .container {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+
+    @include breakpoint('pc') {
+      width: fit-content;
+      margin: 0 auto;
+    }
+  }
+
+  .arrow-button {
+    font-size: 1.4rem;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+
+    &:disabled {
+      color: var(--gray-500-color);
+      cursor: not-allowed;
+    }
+  }
+
+  .pages-container {
+    display: flex;
+    gap: 2rem;
+    margin: 0 auto;
+  }
+
+  .page-button {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.4rem;
+
+    &.active {
+      font-weight: 700;
+    }
+  }
+}

@@ -1,0 +1,121 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .member-info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    letter-spacing: -0.05em;
+  }
+
+  .title-wrap {
+    display: flex;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 1.6rem;
+      align-items: baseline;
+    }
+  }
+
+  .title {
+    --member-info-font-size: 2rem;
+    --member-info-font-size-pc: 3.4rem;
+
+    font-size: var(--member-info-font-size);
+    font-weight: 400;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: var(--member-info-font-size-pc);
+    }
+  }
+
+  .text {
+    --member-info-font-size: 1.4rem;
+    --member-info-font-size-pc: 1.8rem;
+
+    margin-top: 0.5rem;
+    font-size: var(--member-info-font-size);
+    font-weight: 200;
+    line-height: 1.5;
+    color: var(--black-color);
+
+    @include breakpoint('pc') {
+      font-size: var(--member-info-font-size-pc);
+    }
+  }
+
+  .btn-text {
+    --member-info-font-size: 1.2rem;
+    --member-info-font-size-pc: 1.6rem;
+
+    margin-top: 0.5rem;
+    font-size: var(--member-info-font-size);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--gray-700-color);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    @include breakpoint('pc') {
+      margin-top: 0;
+      font-size: var(--member-info-font-size-pc);
+      text-align: center;
+    }
+  }
+
+  .dialog-box {
+    padding-bottom: 11rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      font-size: 1.4rem;
+      text-align: center;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 1.4rem 0.8rem;
+      border-top: 1px solid var(--black-color);
+      border-bottom: 1px solid var(--black-color);
+    }
+
+    tbody td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--gray-400-color);
+
+      &:not(:first-child) {
+        font-weight: 300;
+        color: var(--gray-900-color);
+      }
+    }
+
+    tbody td:first-child {
+      text-align: left;
+    }
+
+    td,
+    th {
+      white-space: nowrap;
+    }
+  }
+
+  .dialog-foot {
+    width: 16rem;
+    margin: 0 auto;
+  }
+
+  .dialog-title {
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+}

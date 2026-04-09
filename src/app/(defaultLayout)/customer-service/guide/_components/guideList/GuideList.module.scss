@@ -1,0 +1,66 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .container {
+    --gap: 1.3rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    width: 100%;
+    padding-bottom: 2rem;
+
+    @include breakpoint('pc') {
+      --gap: 3.2rem;
+
+      padding-bottom: 4rem;
+    }
+  }
+
+  .item {
+    flex: 0 0 calc(50% - var(--gap) / 2);
+
+    @include breakpoint('pc') {
+      flex: 0 0 calc(25% - var(--gap) * 3 / 4);
+    }
+  }
+
+  .figure {
+    position: relative;
+  }
+
+  .img {
+    width: 100%;
+    height: auto;
+  }
+
+  .tag {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  .title {
+    margin-top: 1rem;
+    font-size: 1.3rem;
+
+    @include breakpoint('pc') {
+      margin-top: 1.4rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .date {
+    margin-top: 0.2rem;
+    font-size: 1.2rem;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+
+  .empty {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,14 @@
+@layer components {
+  .icon-button {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--black-color);
+
+    &:disabled {
+      color: var(--gray-500-color);
+      cursor: not-allowed;
+    }
+  }
+}

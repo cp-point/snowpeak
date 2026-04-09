@@ -1,0 +1,33 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .scroller {
+    width: 100%;
+  }
+
+  .progress {
+    position: relative;
+    height: 0.1rem;
+    margin-top: 2.8rem;
+    overflow: hidden;
+    background-color: var(--gray-500-color);
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+
+  .bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 0.2rem;
+    background-color: var(--black-color);
+    transition: translate var(--ui-transition-duration);
+
+    @include breakpoint('pc') {
+      height: 0.1rem;
+    }
+  }
+}

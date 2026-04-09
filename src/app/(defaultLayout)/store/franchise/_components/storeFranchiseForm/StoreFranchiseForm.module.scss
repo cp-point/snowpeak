@@ -1,0 +1,66 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .form {
+    padding: 2rem 0;
+    border-top: 1px solid var(--black-color);
+
+    @include breakpoint('pc') {
+      padding: 4rem 0;
+    }
+  }
+
+  .agreement {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      gap: 1rem;
+    }
+  }
+
+  .agreement-label {
+    display: inline-block;
+    margin-top: -0.3rem;
+    font-size: 1.1rem;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+
+  .policy-trigger {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    text-decoration: underline;
+
+    @include breakpoint('pc') {
+      font-size: 1.4rem;
+    }
+  }
+
+  .actions {
+    margin-top: 3rem;
+
+    & > button {
+      display: block;
+      flex: none;
+      width: 100%;
+      margin: 0 auto;
+
+      @include breakpoint('pc') {
+        width: 23.5rem;
+      }
+    }
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+}

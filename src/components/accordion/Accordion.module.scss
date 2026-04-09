@@ -1,0 +1,119 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  @keyframes slide-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes slid-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  .accordion {
+    --accordion-item-height: 6rem;
+    --accordion-content-padding-inline: 1.1rem;
+    --accordion-content-padding-block: 2rem;
+    --accordion-font-size: 1.6rem;
+
+    width: 100%;
+
+    @include breakpoint('pc') {
+      --accordion-item-height: 7rem;
+      --accordion-content-padding-inline: 2rem;
+      --accordion-font-size: 1.8rem;
+    }
+  }
+
+  .item {
+    position: relative;
+    border-bottom: 0.1rem solid var(--gray-400-color);
+  }
+
+  .header {
+    position: relative;
+  }
+
+  .trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--accordion-item-height);
+    padding: 1.1rem 4rem 1.1rem 1.1rem;
+    font-size: var(--accordion-font-size);
+    font-weight: 500;
+    line-height: 1.33;
+    text-align: left;
+
+    &:disabled {
+      color: var(--input-text-disabled-color);
+    }
+  }
+
+  .icon {
+    position: absolute;
+    top: calc(50% - 0.8rem);
+    right: 2rem;
+    width: 1rem;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 0.2rem;
+      background-color: var(--black-color);
+      rotate: 0deg;
+      translate: -50% -50%;
+      transition: rotate var(--ui-transition-duration);
+
+      &:first-child {
+        rotate: 90deg;
+      }
+    }
+
+    .trigger[data-state='open'] + & {
+      span {
+        &:first-child {
+          rotate: 0deg;
+        }
+      }
+    }
+
+    .trigger:disabled + & {
+      span {
+        background-color: var(--input-text-disabled-color);
+      }
+    }
+  }
+
+  .content {
+    overflow: hidden;
+
+    &[data-state='open'] {
+      animation: slide-down var(--ui-transition-duration);
+    }
+
+    &[data-state='closed'] {
+      animation: slid-up var(--ui-transition-duration);
+    }
+  }
+
+  .inner {
+    padding: var(--accordion-content-padding-block)
+      var(--accordion-content-padding-inline);
+  }
+}

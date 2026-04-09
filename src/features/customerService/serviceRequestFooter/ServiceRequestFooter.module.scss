@@ -1,0 +1,44 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 6rem;
+    margin-top: 3rem;
+  }
+
+  .link-prev {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex: 1;
+    gap: 1.6rem;
+    align-items: center;
+    font-size: 2rem;
+  }
+
+  .link-next {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex: 1;
+    gap: 1.6rem;
+    align-items: center;
+    font-size: 2rem;
+  }
+
+  .cta {
+    width: 16rem;
+    margin: 0 0 0 auto;
+
+    @include breakpoint('pc') {
+      width: 23.5rem;
+      margin: 0 auto;
+    }
+  }
+}

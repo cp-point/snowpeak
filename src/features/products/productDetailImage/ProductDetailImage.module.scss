@@ -1,0 +1,87 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .product-detail-image {
+    position: relative;
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-left: calc(var(--main-padding-inline) * -1);
+
+    @include breakpoint('pc') {
+      position: relative;
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  .slide {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .thumbnail-list {
+    @include breakpoint('pc') {
+      position: absolute;
+      top: 0;
+      left: 1rem;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: center;
+      max-height: 100%;
+    }
+
+    @include breakpoint('2xl') {
+      left: 0;
+      translate: calc(-100% - 2rem) 0;
+    }
+  }
+
+  .thumbnail-button {
+    font-size: 2rem;
+    color: var(--black-color);
+
+    &:disabled {
+      color: var(--input-text-disabled-color);
+      cursor: not-allowed;
+    }
+  }
+
+  .thumbnail-swiper {
+    @include breakpoint('pc') {
+      height: 100%;
+    }
+  }
+
+  .thumbnail-item {
+    height: auto;
+    font-size: 0;
+  }
+
+  .thumbnail {
+    @include breakpoint('pc') {
+      position: relative;
+      width: 6rem;
+      aspect-ratio: 1 / 1;
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}

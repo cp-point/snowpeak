@@ -1,0 +1,84 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .content-header {
+    gap: 1rem;
+    align-items: center;
+    margin: 0 0 2rem;
+
+    @include breakpoint('pc') {
+      gap: 6rem;
+      margin: 0 0 4rem;
+    }
+  }
+
+  .page-header {
+    display: none;
+    width: 100%;
+
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: flex-end;
+      margin: 0 0 1rem;
+    }
+  }
+
+  .page-header-right {
+    @include breakpoint('pc') {
+      margin-left: auto;
+    }
+  }
+
+  .content-header-left {
+    width: calc(100% - 1rem);
+
+    @include breakpoint('pc') {
+      width: 100%;
+    }
+  }
+
+  .content-header-right {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .search-icon-button {
+    font-size: 0;
+
+    svg {
+      font-size: 2.4rem;
+      color: var(--black-color);
+    }
+  }
+
+  .search-box {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin: 0 0 2rem;
+    margin-left: calc(-1 * var(--main-padding-inline));
+  }
+
+  .result {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+
+    & > strong {
+      font-weight: 500;
+    }
+
+    @include breakpoint('pc') {
+      font-size: 1.6rem;
+    }
+  }
+
+  .pagination {
+    margin-top: 1rem;
+
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+    }
+  }
+}

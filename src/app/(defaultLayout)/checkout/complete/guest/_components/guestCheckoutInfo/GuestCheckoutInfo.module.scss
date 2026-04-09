@@ -1,0 +1,37 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .info-list {
+    padding: 1.7rem 1rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      display: flex;
+      gap: 2.4rem;
+      padding: 2rem 1rem;
+    }
+  }
+
+  .info-list-item {
+    display: flex;
+    font-size: 1.4rem;
+    color: var(--black-color);
+
+    &:not(:first-child) {
+      margin-top: 0.8rem;
+
+      @include breakpoint('pc') {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .info-list-title {
+    margin-right: 0.8rem;
+    font-weight: 300;
+  }
+
+  .info-list-content {
+    font-weight: 500;
+  }
+}

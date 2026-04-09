@@ -1,0 +1,67 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .search-form {
+    display: flex;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .left {
+    order: 2;
+    margin-top: 3.7rem;
+
+    @include breakpoint('pc') {
+      order: 1;
+      margin-top: 0;
+      margin-right: auto;
+    }
+  }
+
+  .right {
+    position: relative;
+    left: calc(var(--main-padding-inline) * -1);
+    order: 1;
+    width: calc(100% + var(--main-padding-inline) * 2);
+
+    @include breakpoint('pc') {
+      position: static;
+      left: 0;
+      order: 2;
+      width: auto;
+      margin-left: auto;
+    }
+  }
+
+  .title {
+    font-size: 2.2rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      font-size: 3rem;
+    }
+
+    span {
+      font-weight: 500;
+      vertical-align: baseline;
+    }
+  }
+
+  .scroller {
+    margin-top: 1rem;
+
+    @include breakpoint('pc') {
+      margin-top: 2rem;
+    }
+  }
+
+  .search-box {
+    @include breakpoint('pc') {
+      width: 32.6rem;
+    }
+  }
+}

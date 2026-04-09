@@ -1,0 +1,24 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .title {
+    margin-top: 1rem;
+
+    @include breakpoint('pc') {
+      margin-top: 5rem;
+    }
+  }
+
+  .title-main {
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 2.4rem;
+    color: var(--black-color);
+  }
+
+  .title-sub {
+    margin-top: 1.4rem;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--black-color);
+  }
+}

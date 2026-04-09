@@ -1,0 +1,26 @@
+@layer pages {
+  .table-wrapper {
+    margin-top: 6rem;
+
+    & > .row {
+      margin-bottom: 6rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .more-button {
+    margin: 6rem auto 0;
+  }
+
+  .guide-link {
+    margin-top: 6rem;
+    font-weight: 400;
+    vertical-align: baseline;
+    color: var(--blue-color);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+}

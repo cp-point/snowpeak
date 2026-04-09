@@ -1,0 +1,81 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .new-products {
+    :global(.img) {
+      display: flex;
+      justify-content: center;
+      container: img-container / inline-size;
+      overflow: hidden;
+
+      a {
+        display: flex;
+        justify-content: center;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        min-width: 140rem;
+        max-width: none !important;
+      }
+
+      @container img-container (width <= 80rem) {
+        img {
+          min-width: calc(1400 / 800 * 100%);
+        }
+      }
+    }
+
+    :global(.products-swiper) {
+      position: relative;
+
+      :global(.swiper-slide) {
+        img {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1400 / 930;
+          object-fit: cover;
+        }
+      }
+
+      :global(.swiper-button-prev) {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        z-index: 1;
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+        background-image: url('/img/common/swiper-left-chevron.webp');
+        background-position: center;
+        background-size: cover;
+        transform: translateY(-50%);
+
+        @include breakpoint('pc') {
+          width: 7rem;
+          height: 7rem;
+        }
+      }
+
+      :global(.swiper-button-next) {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        z-index: 1;
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+        background-image: url('/img/common/swiper-right-chevron.webp');
+        background-position: center;
+        background-size: cover;
+        transform: translateY(-50%);
+
+        @include breakpoint('pc') {
+          width: 7rem;
+          height: 7rem;
+        }
+      }
+    }
+  }
+}

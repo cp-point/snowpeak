@@ -1,0 +1,68 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .md-pick {
+    --md-pick-box-width: 100%;
+    --md-pick-gap: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-pick-gap);
+    margin-top: 1.7rem;
+
+    @include breakpoint('pc') {
+      --md-pick-box-width: 32.6rem;
+      --md-pick-gap: 3.2rem;
+
+      flex-direction: row;
+      align-items: flex-start;
+      margin-top: 3.3rem;
+    }
+  }
+
+  .box {
+    width: var(--md-pick-box-width);
+    padding: 1.8rem 3rem;
+    background-color: var(--black-color);
+
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      aspect-ratio: 1 / 1;
+      padding: 4rem;
+    }
+  }
+
+  .title {
+    margin-bottom: 0.1rem;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--white-color);
+
+    @include breakpoint('pc') {
+      font-size: 3rem;
+    }
+  }
+
+  .description {
+    margin-top: 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--white-color);
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+
+    @include breakpoint('pc') {
+      width: calc(100% - var(--md-pick-box-width) - var(--md-pick-gap));
+    }
+  }
+}

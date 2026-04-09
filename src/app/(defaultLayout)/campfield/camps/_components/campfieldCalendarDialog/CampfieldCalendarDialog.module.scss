@@ -1,0 +1,24 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .title {
+    @include breakpoint('pc') {
+      @include hide;
+    }
+  }
+
+  .noti {
+    margin-top: 3rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-900-color);
+    text-align: center;
+  }
+
+  .button {
+    @include breakpoint('pc') {
+      max-width: 10rem;
+      margin: 0 auto;
+    }
+  }
+}

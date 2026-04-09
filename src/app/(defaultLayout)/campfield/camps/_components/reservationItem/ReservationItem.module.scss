@@ -1,0 +1,222 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .camp-item {
+    --camp-item-img-width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      --camp-item-img-width: calc(640 / 1400 * 100%);
+
+      flex-direction: row;
+    }
+  }
+
+  .item-img {
+    position: relative;
+
+    @include breakpoint('pc') {
+      flex-shrink: 0;
+      width: var(--camp-item-img-width);
+    }
+  }
+
+  .img-alot-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    cursor: pointer;
+    background-color: var(--dim-color);
+    border-radius: 100%;
+    transition: all 0.2s ease-in;
+
+    @include breakpoint('pc') {
+      top: 1rem;
+      right: 1rem;
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+
+  .item-info {
+    display: flex;
+    flex-direction: column;
+    padding: 2.4rem 1.6rem 0;
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      width: calc(100% - var(--camp-item-img-width));
+      padding: 4rem 7rem;
+    }
+  }
+
+  .item-title {
+    @include ellipsis(1);
+
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+
+    @include breakpoint('pc') {
+      font-size: 3.2rem;
+    }
+  }
+
+  .item-desc {
+    @include ellipsis(1);
+
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      margin-top: 2.4rem;
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .item-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+    font-size: 1.4rem;
+
+    @include breakpoint('pc') {
+      flex-flow: row wrap;
+      gap: 1rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .info {
+    position: relative;
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    @include breakpoint('pc') {
+      flex-wrap: wrap;
+      padding-left: 1rem;
+
+      &.standard {
+        padding-left: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+
+      &::before {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 0.1rem;
+        height: 1.6rem;
+        content: '';
+        background-color: var(--black-color);
+        transform: translate(0, -50%);
+      }
+    }
+
+    dt {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    dd {
+      font-weight: 300;
+    }
+  }
+
+  .item-price {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    margin-top: 2rem;
+    font-weight: 300;
+    @include breakpoint('pc') {
+      margin-top: auto;
+    }
+  }
+
+  .day {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 1.4rem;
+
+    &::after {
+      width: 0.1rem;
+      height: 1.4rem;
+      content: '';
+      background-color: var(--black-color);
+      transform: rotate(15deg);
+    }
+  }
+
+  .number {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      font-size: 2.6rem;
+    }
+  }
+
+  .unit {
+    position: relative;
+    top: 0.2rem;
+    font-family: initial;
+    font-family: 'NotoSansCJKKR', sans-serif;
+    font-size: 1.6rem;
+  }
+
+  .item-btn-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 2rem;
+
+    .btn-item {
+      width: calc((100% - 1rem) / 2);
+    }
+    @include breakpoint('pc') {
+      justify-content: flex-start;
+
+      .btn-item {
+        width: 18rem;
+      }
+    }
+  }
+
+  .swiper-wrapper {
+    @include breakpoint('pc') {
+      height: 40rem;
+    }
+  }
+
+  .banner {
+    aspect-ratio: 375 / 234 !important;
+    pointer-events: none;
+    @include breakpoint('lg') {
+      aspect-ratio: 600 / 400 !important;
+    }
+  }
+}

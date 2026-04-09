@@ -1,0 +1,12 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer features {
+  .foot {
+    justify-content: center;
+  }
+
+  .button {
+    flex: none;
+    width: 15rem;
+  }
+}

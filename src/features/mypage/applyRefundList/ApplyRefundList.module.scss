@@ -1,0 +1,399 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .apply-refund-list {
+    --order-list-font-size-12: 1.2rem;
+    --order-list-font-size-14: 1.4rem;
+    --order-list-font-size-16: 1.6rem;
+
+    width: 100%;
+  }
+
+  .list-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-self: center;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+
+  .list-li {
+    margin-bottom: 4rem;
+
+    &:first-child {
+      margin-top: 2rem;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @include breakpoint('pc') {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    @include breakpoint('pc') {
+      justify-content: stretch;
+      margin-bottom: 0;
+
+      &:not(:last-child) {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .reverse {
+    flex-flow: row-reverse;
+    gap: 1rem;
+    width: 100%;
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      flex-flow: row;
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  .col {
+    flex-shrink: 0;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      flex-grow: 1;
+      padding-right: 2rem;
+    }
+  }
+
+  .col-row {
+    flex-shrink: 0;
+    flex-direction: column;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .checkbox-wrap {
+    @include breakpoint('pc') {
+      margin-right: 1.4rem;
+    }
+  }
+
+  .img-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    align-items: flex-end;
+  }
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-left: 1.4rem;
+    }
+  }
+
+  .title-wrap {
+    margin-bottom: 1rem;
+    font-size: var(--order-list-font-size-16);
+    font-weight: 400;
+    color: var(--black-color);
+    word-break: break-all;
+
+    @include breakpoint('pc') {
+      padding-right: 2rem;
+
+      // margin-bottom: 0;
+    }
+  }
+
+  .title {
+    display: block;
+    @include breakpoint('pc') {
+      display: inline-block;
+      cursor: pointer;
+    }
+  }
+
+  .sub-title {
+    margin-right: 0.6rem;
+    font-size: var(--order-list-font-size-14);
+    font-weight: 300;
+    vertical-align: baseline;
+    color: var(--black-color);
+  }
+
+  .option {
+    font-size: var(--order-list-font-size-14);
+    font-weight: 300;
+    color: var(--gray-900-color);
+
+    & > span {
+      display: inline-block;
+      vertical-align: baseline;
+    }
+
+    & > span:not(:last-child) {
+      margin-right: 1.5rem;
+    }
+  }
+
+  .img {
+    border: 1px solid var(--gray-400-color);
+
+    & ~ div {
+      margin-top: 1rem;
+    }
+  }
+
+  .mob-content-wrap {
+    margin-top: 1rem;
+  }
+
+  .reason {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 1.4rem;
+    @include breakpoint('pc') {
+      display: block;
+      width: 15rem;
+      text-align: center;
+    }
+  }
+
+  .price {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 1.4rem;
+    font-weight: 300;
+    @include breakpoint('pc') {
+      display: block;
+      width: 15rem;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    .num {
+      margin-right: 0.3rem;
+      font-weight: 400;
+    }
+
+    .str {
+      font-weight: 400;
+      vertical-align: baseline;
+    }
+
+    .unit {
+      font-weight: 300;
+      vertical-align: baseline;
+    }
+  }
+
+  .str {
+    font-weight: 400;
+    vertical-align: baseline;
+  }
+
+  .sppt {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0.5rem;
+    font-size: 1.4rem;
+    @include breakpoint('pc') {
+      display: block;
+      width: 15rem;
+      text-align: center;
+    }
+  }
+
+  .sppt-label {
+    margin-left: 0;
+    font-weight: 300;
+  }
+
+  .reason-label {
+    font-weight: 300;
+  }
+
+  .price-label {
+    font-weight: 300;
+  }
+
+  .gift-wrap {
+    padding: 2rem 1.6rem;
+    margin-top: 3rem;
+    background-color: #f8f8f8;
+
+    @include breakpoint('pc') {
+      padding: 2rem 3rem;
+      padding-right: 0;
+    }
+
+    .title-wrap {
+      @include breakpoint('pc') {
+        margin-bottom: 0;
+      }
+    }
+
+    .list-wrap {
+      border-bottom: 0;
+    }
+
+    .list-li {
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    .gift-title {
+      display: none;
+      @include breakpoint('pc') {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 7rem;
+        font-size: var(--order-list-font-size-16);
+        color: var(--black-color);
+      }
+    }
+
+    .reverse {
+      gap: 3rem;
+
+      @include breakpoint('pc') {
+        gap: unset;
+      }
+    }
+
+    .content {
+      .gift-title {
+        display: block;
+        font-size: var(--order-list-font-size-16);
+        @include breakpoint('pc') {
+          display: none;
+        }
+      }
+    }
+
+    .title {
+      display: inline-block;
+      word-break: keep-all;
+    }
+
+    .tooltip-wrap {
+      display: inline-block;
+      vertical-align: bottom;
+    }
+
+    .price {
+      margin-top: 0.5rem;
+      @include breakpoint('pc') {
+        width: 15rem;
+        min-width: unset;
+        margin-top: 0;
+      }
+    }
+
+    .point-wrap {
+      @include breakpoint('pc') {
+        width: 15rem;
+        min-width: unset;
+      }
+    }
+
+    .col {
+      margin-bottom: 0;
+      @include breakpoint('pc') {
+        flex: 1;
+      }
+    }
+
+    .price-num {
+      width: 100%;
+      font-size: 1.4rem;
+      text-align: left;
+      @include breakpoint('pc') {
+        text-align: center;
+      }
+
+      & > span {
+        font-size: 1.2rem;
+        font-weight: 300;
+        vertical-align: baseline;
+      }
+    }
+
+    .img-wrap {
+      .img {
+        border: 1px solid var(--gray-400-color);
+      }
+    }
+
+    .text-status {
+      font-size: 1.4rem;
+    }
+
+    .tag {
+      font-size: 1.4rem;
+      font-weight: 300;
+    }
+
+    .option {
+      margin-top: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .reason {
+      font-weight: 300;
+    }
+
+    .price {
+      font-weight: 400;
+
+      .unit {
+        font-weight: 300;
+        vertical-align: baseline;
+      }
+    }
+
+    .sppt {
+      .unit {
+        margin-left: 0.3rem;
+        font-weight: 300;
+        vertical-align: baseline;
+      }
+    }
+  }
+}

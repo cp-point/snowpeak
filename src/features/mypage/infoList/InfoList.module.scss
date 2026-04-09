@@ -1,0 +1,71 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer components {
+  .table {
+    --info-list-grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+
+    display: block;
+
+    @include breakpoint('pc') {
+      display: grid;
+      grid-template-columns: var(--info-list-grid-template-columns);
+      border-bottom: 1px solid var(--gray-400-color);
+    }
+  }
+
+  .row {
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      border-bottom: 0;
+    }
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: flex-start;
+    padding: 1.4rem 0;
+
+    @include breakpoint('pc') {
+      gap: 0;
+      padding: 0;
+    }
+  }
+
+  .label {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 100%;
+    font-weight: 400;
+    word-break: keep-all;
+
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 6rem;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--gray-400-color);
+    }
+  }
+
+  .value {
+    flex: 1;
+    width: 100%;
+    font-weight: 300;
+    word-break: break-all;
+    overflow-wrap: break-word;
+
+    @include breakpoint('pc') {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 6rem;
+      padding: 1rem 0.5rem;
+      text-align: center;
+    }
+  }
+}

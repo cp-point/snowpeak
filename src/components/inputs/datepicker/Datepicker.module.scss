@@ -1,0 +1,30 @@
+@layer components {
+  .container {
+    position: relative;
+    display: inline-block;
+
+    &.block {
+      width: 100%;
+    }
+  }
+
+  .calendar {
+    position: absolute;
+    z-index: 10000;
+    background-color: white;
+
+    // border: 1px solid #e2e8f0;
+    // border-radius: 0.4rem;
+  }
+
+  .text-field {
+    background-image: url('/img/common/calendar-icon.svg');
+    background-repeat: no-repeat;
+    background-position: calc(100% - 2rem) center;
+    background-size: 2.4rem;
+
+    &:disabled {
+      background-image: url('/img/common/calendar-gray-icon.svg');
+    }
+  }
+}

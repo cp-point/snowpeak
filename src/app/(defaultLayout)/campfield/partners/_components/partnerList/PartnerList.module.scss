@@ -1,0 +1,22 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .partner-list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem 0;
+    @include breakpoint('pc') {
+      flex-flow: row wrap;
+      gap: 3.2rem 6rem;
+    }
+  }
+
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    margin-top: 4rem;
+    @include breakpoint('pc') {
+      margin-top: 7rem;
+    }
+  }
+}

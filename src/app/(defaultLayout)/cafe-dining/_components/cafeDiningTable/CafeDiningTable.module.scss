@@ -1,0 +1,62 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .table-list {
+    border-top: 0;
+  }
+
+  .row {
+    padding: 1.8rem 0;
+
+    @include breakpoint('pc') {
+      padding: 0;
+    }
+  }
+
+  .type {
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      justify-content: flex-start;
+      padding: 1rem;
+      margin-bottom: 0;
+      font-size: 1.8rem;
+    }
+  }
+
+  .title {
+    font-size: 1.4rem;
+    line-height: 1.4;
+
+    @include breakpoint('pc') {
+      justify-content: flex-start;
+      padding: 1rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  .date {
+    margin-top: 0.8rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+
+    @include breakpoint('pc') {
+      justify-content: center;
+      padding: 1rem;
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+  }
+
+  .link {
+    display: block;
+    width: 100%;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

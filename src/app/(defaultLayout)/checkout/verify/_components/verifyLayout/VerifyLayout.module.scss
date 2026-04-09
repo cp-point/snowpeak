@@ -1,0 +1,61 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .verify-layout {
+    width: 100%;
+    max-width: 48rem;
+    padding: 20rem 2rem;
+    margin: 0 auto;
+
+    @include breakpoint('pc') {
+      padding: 30rem 0;
+    }
+  }
+
+  .title {
+    margin-bottom: 4rem;
+    font-size: 2.8rem;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 5rem;
+      font-size: 4rem;
+    }
+  }
+
+  .sub-title {
+    margin-bottom: 1.6rem;
+    font-size: 1.8rem;
+    text-align: center;
+
+    @include breakpoint('pc') {
+      margin-bottom: 2rem;
+      font-size: 2.2rem;
+    }
+  }
+
+  .description {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gray-700-color);
+    text-align: center;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .action-box {
+    display: flex;
+    gap: 1rem;
+    margin-top: 5rem;
+
+    & > button {
+      flex: 1;
+    }
+
+    @include breakpoint('pc') {
+      margin-top: 6rem;
+    }
+  }
+}

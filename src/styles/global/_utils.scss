@@ -1,0 +1,157 @@
+@use '@/styles/helpers/index.scss' as *;
+
+.hide {
+  @include hide;
+}
+
+.visible-pc {
+  display: none;
+
+  @include breakpoint('pc') {
+    display: block;
+  }
+}
+
+.visible-mob {
+  display: block;
+
+  @include breakpoint('pc') {
+    display: none;
+  }
+}
+
+// 에디터 내용물 출력개선을 위해서 수정
+// dangerouslySetInnerHTML을 사용하는 모든 곳에서 사용
+.editor-content {
+  overflow: auto hidden;
+  word-break: break-word;
+  word-wrap: break-word;
+
+  // 에디터 내용물 출력개선을 위해서 수정
+  // 하위 모든 요소가 상위 컨테이너 폭을 넘지 않도록 제한
+  * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  // 이미지가 컨테이너를 넘지 않도록 설정
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  // 테이블이 컨테이너를 넘지 않도록 설정
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    word-break: break-word;
+    table-layout: fixed;
+  }
+
+  // iframe, video, embed 등의 미디어 요소 제한
+  iframe,
+  video,
+  embed,
+  object {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  // pre, code 블록의 가로 스크롤 방지
+  pre,
+  code {
+    max-width: 100%;
+    overflow-x: auto;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+  }
+
+  // 긴 단어나 URL이 컨테이너를 넘지 않도록 처리
+  p,
+  div,
+  span,
+  a {
+    word-break: break-word;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+// 게시판상세 HTML컨텐츠 영역 스타일 (기획전, 이벤트, 공지사항)
+.board-editor-content {
+  img {
+    width: 100%;
+    min-width: auto;
+    max-width: none;
+  }
+
+  // PC화면일때 보여지는 이미지
+  img.pc-img {
+    display: none;
+
+    @include breakpoint('pc') {
+      display: block;
+    }
+  }
+
+  // 모바일화면일때 보여지는 이미지
+  img.mob-img {
+    display: block;
+
+    @include breakpoint('pc') {
+      display: none;
+    }
+  }
+
+  // 1400너비의 이미지를 모바일에서 800너비로 크롭
+  .img:has(img.crop-1400-img) {
+    display: flex;
+    justify-content: center;
+    container: img-container / inline-size;
+    overflow: hidden;
+
+    a {
+      display: flex;
+      justify-content: center;
+    }
+
+    img.crop-1400-img {
+      display: block;
+      width: 100%;
+      min-width: 140rem;
+      max-width: none !important;
+    }
+
+    @container img-container (width <= 80rem) {
+      img.crop-1400-img {
+        min-width: calc(1400 / 800 * 100%);
+      }
+    }
+  }
+
+  // 1000너비의 이미지를 모바일에서 800너비로 크롭
+  .img:has(img.crop-1000-img) {
+    display: flex;
+    justify-content: center;
+    container: img-container / inline-size;
+    overflow: hidden;
+
+    a {
+      display: flex;
+      justify-content: center;
+    }
+
+    img.crop-1000-img {
+      display: block;
+      width: 100%;
+      min-width: 100rem;
+      max-width: none !important;
+    }
+
+    @container img-container (width <= 80rem) {
+      img.crop-1000-img {
+        min-width: calc(1000 / 800 * 100%);
+      }
+    }
+  }
+}

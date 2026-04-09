@@ -1,0 +1,62 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .list-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 2rem 0;
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 2.4rem;
+      padding: 2rem 1rem;
+    }
+  }
+
+  .list-info-item {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+
+    @include breakpoint('pc') {
+      margin-top: 0;
+    }
+  }
+
+  .info-title {
+    margin-right: 0.8rem;
+    font-weight: 300;
+  }
+
+  .order-date,
+  .btn-order-num {
+    font-weight: 400;
+  }
+
+  .btn-order-num {
+    // color: var(--blue-color);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .restock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 6rem;
+      padding: 2rem 1rem;
+    }
+
+    .desc {
+      font-weight: 300;
+    }
+  }
+}

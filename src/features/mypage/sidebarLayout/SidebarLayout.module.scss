@@ -1,0 +1,99 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .sidebar-wrap {
+    --online-font-size-20: 2rem;
+
+    position: relative;
+    display: block;
+    height: 100%;
+    margin-top: 5rem;
+
+    @include breakpoint('pc') {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22rem;
+    }
+  }
+
+  .slide {
+    width: auto;
+  }
+
+  .left {
+    @include breakpoint('pc') {
+      display: block;
+      flex-shrink: 0;
+      width: 25.4rem;
+    }
+
+    &.sticky {
+      @include breakpoint('pc') {
+        position: sticky;
+        top: 6rem;
+        height: 55rem;
+      }
+    }
+  }
+
+  .sidebar-content {
+    .title {
+      margin-bottom: 3.7rem;
+      font-family: 'NotoSerifKR', serif;
+      font-size: 5rem;
+      letter-spacing: -0.03rem;
+    }
+  }
+
+  .sidebar-menu {
+    .item {
+      font-size: 2rem;
+      font-weight: 300;
+
+      &:not(:last-child) {
+        margin-bottom: 3rem;
+      }
+
+      &.active {
+        font-weight: 500;
+      }
+    }
+  }
+
+  .right {
+    width: 100%;
+    @include breakpoint('pc') {
+      width: 100rem;
+    }
+  }
+
+  .mob-sidebar-list {
+    width: 100%;
+  }
+
+  .tab-list {
+    margin-bottom: 2rem;
+  }
+
+  .cs-area {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6rem;
+  }
+
+  .cs-title {
+    font-size: 1.6rem;
+  }
+
+  .cs-desc {
+    margin-top: 0.5rem;
+    font-size: 3rem;
+    font-weight: 400;
+  }
+
+  .cs-time {
+    margin-top: 0.5rem;
+    font-size: 1.6rem;
+    font-weight: 300;
+  }
+}

@@ -1,0 +1,255 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .main {
+    --z-index-fixed-container: -1;
+    --z-index-dim: 0;
+    --z-index-flow-container: 1;
+    --z-index-sticky-container: 2;
+    --padding-mobile: 4rem;
+    --text-width: 29rem;
+
+    padding: 0 0 9rem;
+
+    @include breakpoint('sm') {
+      --text-width: 45rem;
+    }
+
+    @include breakpoint('lg') {
+      --text-width: 58rem;
+    }
+
+    @include breakpoint('pc') {
+      --text-width: 70rem;
+
+      padding: 0 0 14rem;
+    }
+  }
+
+  .sticky-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+    }
+  }
+
+  .dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-index-dim);
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 0.7);
+    opacity: 0;
+  }
+
+  .sticky-container {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-sticky-container);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0 var(--padding-mobile);
+
+    @include breakpoint('pc') {
+      position: relative;
+      top: unset;
+      padding: 0;
+    }
+  }
+
+  .sticky-content {
+    width: var(--text-width);
+    margin: 0 auto;
+
+    h3 {
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 3.6rem;
+      color: var(--white-color);
+      word-break: keep-all;
+
+      @include breakpoint('pc') {
+        font-size: 3.8rem;
+        line-height: 6rem;
+      }
+    }
+
+    p {
+      margin-top: 4rem;
+      font-family: 'NotoSerifKR', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 200;
+      line-height: 2.4rem;
+      color: var(--white-color);
+      word-break: keep-all;
+
+      @include breakpoint('pc') {
+        margin-top: 9rem;
+        font-size: 1.8rem;
+        line-height: 3.2rem;
+      }
+    }
+  }
+
+  .section01 {
+    position: relative;
+    height: 250vh;
+    height: 250dvh;
+    padding-top: 100vh;
+    padding-top: 100dvh;
+
+    @include breakpoint('pc') {
+      height: auto;
+      padding-top: 0;
+    }
+  }
+
+  .section-container {
+    padding-top: 21rem;
+    background-color: var(--white-color);
+  }
+
+  .sticky-area {
+    display: grid;
+    grid-template-columns: auto calc(1260 / 1920 * 100%);
+  }
+
+  .sticky-aside {
+    position: sticky;
+    top: calc(var(--header-height) + 5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-self: start;
+    width: fit-content;
+    margin: 0 18rem 0 auto;
+
+    a,
+    button {
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--black-color);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+
+      &:hover {
+        font-weight: 400;
+      }
+
+      &.is-active {
+        font-weight: 500;
+      }
+    }
+  }
+
+  .sticky-wrap {
+    overflow: hidden;
+  }
+
+  .csv-section {
+    &:not(:first-of-type) {
+      margin-top: 19.5rem;
+    }
+  }
+
+  .csv-section-img {
+    height: 62rem;
+    margin-bottom: 12rem;
+
+    img {
+      width: auto;
+      height: 100%;
+      aspect-ratio: 1260 / 620;
+    }
+  }
+
+  .csv-section-sub-title {
+    margin-bottom: 1.6rem;
+    font-family: 'AdobeGaramondPro', sans-serif;
+    font-size: 2rem;
+  }
+
+  .csv-section-title {
+    margin-bottom: 5rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 300;
+    line-height: 1.58;
+  }
+
+  .csv-section-description {
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 200;
+    line-height: 1.89;
+  }
+
+  .csv-section-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8rem;
+    max-width: 100rem;
+    padding-top: 6rem;
+    margin-top: 5.4rem;
+    border-top: 1px solid var(--black-color);
+
+    li {
+      display: flex;
+      gap: 8rem;
+    }
+  }
+
+  .csv-section-list-image {
+    flex-shrink: 0;
+    width: 44rem;
+  }
+
+  .csv-section-list-content {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .csv-section-list-title {
+    margin-bottom: 2rem;
+    font-family: 'NotoSerifKR', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+  }
+
+  .csv-section-list-description {
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.44;
+    letter-spacing: -0.015em;
+  }
+
+  .csv-section-list-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 5.4rem;
+  }
+
+  .csv-section-list-anchor {
+    padding: 0 2rem;
+  }
+}

@@ -1,0 +1,100 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .form {
+    padding-top: 4rem;
+    margin-top: 6rem;
+    border-top: 1px solid var(--gray-400-color);
+  }
+
+  .survey-title {
+    width: 100%;
+    margin-bottom: 3rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.3rem;
+    font-weight: 300;
+    white-space: nowrap;
+
+    @include breakpoint('pc') {
+      margin-bottom: 4rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .textarea {
+    min-height: 12.8rem;
+
+    @include breakpoint('pc') {
+      min-height: 14rem;
+    }
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+
+    @include breakpoint('pc') {
+      font-size: 1.8rem;
+    }
+  }
+
+  .radio-group {
+    gap: 2.4rem;
+
+    @include breakpoint('pc') {
+      gap: 1.4rem;
+    }
+  }
+
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+
+    @include breakpoint('pc') {
+      gap: 1.4rem;
+    }
+  }
+
+  .rating-group {
+    flex-direction: column;
+    gap: 2.4rem;
+
+    @include breakpoint('pc') {
+      flex-direction: row;
+      gap: 3.2rem;
+    }
+  }
+
+  .survey-message {
+    margin: 3rem 0;
+    font-size: 1.3rem;
+    font-weight: 300;
+
+    @include breakpoint('pc') {
+      margin: 4rem 0;
+      font-size: 1.6rem;
+    }
+  }
+
+  .actions {
+    padding-top: 4rem;
+    border-top: 1px solid var(--gray-400-color);
+
+    @include breakpoint('pc') {
+      padding-top: 6rem;
+    }
+
+    & > button {
+      margin: 0 auto;
+
+      @include breakpoint('pc') {
+        flex: none;
+        width: 23rem;
+      }
+    }
+  }
+}

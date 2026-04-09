@@ -1,0 +1,7 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .image-wrap {
+    max-width: 116rem;
+  }
+}

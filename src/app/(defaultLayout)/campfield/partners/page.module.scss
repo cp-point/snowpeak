@@ -1,0 +1,60 @@
+@use '@/styles/helpers/index.scss' as *;
+
+@layer pages {
+  .partners-content-wrap {
+    margin-top: 2rem;
+    @include breakpoint('pc') {
+      margin-top: 3.2rem;
+    }
+  }
+
+  .partner-search-box {
+    width: calc(100% + var(--main-padding-inline) * 2);
+    margin-left: calc(-1 * var(--main-padding-inline));
+
+    @include breakpoint('pc') {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  .search-box {
+    width: 100%;
+
+    input {
+      border-top: 0;
+      border-right: 0;
+      border-left: 0;
+    }
+
+    @include breakpoint('pc') {
+      width: 27.6rem;
+
+      input {
+        border: 1px solid var(--gray-400-color);
+      }
+    }
+  }
+
+  .partner-tabs {
+    position: relative;
+  }
+
+  .search-icon-button {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-size: 2.4rem;
+    transform: translate(0, -50%);
+
+    @include breakpoint('pc') {
+      display: none;
+    }
+  }
+
+  .sub-category {
+    margin-top: 2rem;
+  }
+}
